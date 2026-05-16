@@ -1,0 +1,30 @@
+## [ Archivos de Configuración Personal ]
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+## [ Directorios de Compilación de .NET ]
+**/bin/
+**/obj/
+
+## [ Visual Studio ]
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.lscache
+
+## [ VS Code ]
+.vscode/
+
+## [ Docker ]
+.dockerignore
+
+## [ Archivos de sistema y basura ]
+Thumbs.db
+.DS_Store
+
+## [ Paquetes NuGet ]
+*.nupkg
