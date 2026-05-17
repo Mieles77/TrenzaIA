@@ -1,6 +1,5 @@
 
-
-namespace TrenzaIA.Domain.Entities
+namespace TrenzaIA.Domain.Interfaces
 {
     public interface IEntity
     {

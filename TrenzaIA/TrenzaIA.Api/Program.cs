@@ -3,8 +3,19 @@ using TrenzaIA.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Load environment variables from .env file 
-DotNetEnv.Env.Load();
+// Load environment variables from .env file (checking parent directories for EF migrations support)
+if (System.IO.File.Exists(".env"))
+{
+    DotNetEnv.Env.Load();
+}
+else if (System.IO.File.Exists("../.env"))
+{
+    DotNetEnv.Env.Load("../.env");
+}
+else
+{
+    DotNetEnv.Env.TraversePath().Load();
+}
 builder.Configuration.AddEnvironmentVariables();
 
 // Delegar la configuración de la Base de Datos a la capa de Infraestructura

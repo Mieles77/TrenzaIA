@@ -13,5 +13,7 @@ namespace TrenzaIA.Domain.Entities
         public Usuario Usuario { get; set; }
 
         public int tiempoSegundos { get; set; }
+        public int SimulacroId { get; set; }
+        public Simulacro Simulacro { get; set; }
     }
 }
