@@ -35,10 +35,17 @@ namespace TrenzaIA.Infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task DeleteAsync(T entity)
+        public async Task DeleteAsync(int id)
         {
+            var entity = await GetByIdAsync(id);
+            if (entity == null) return;
             _context.Set<T>().Remove(entity);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task CreateAsync(T entity)
+        {
+            await AddAsync(entity);
         }
     }
 }

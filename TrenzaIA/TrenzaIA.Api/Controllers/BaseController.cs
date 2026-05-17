@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WhatsReport.Application.Interfaces;
-using WhatsReport.Domain.Interfaces;
+using TrenzaIA.Application.Interfaces;
+using TrenzaIA.Domain.Interfaces;
 
 namespace TrenzaIA.Api.Controllers
 {
@@ -34,8 +34,8 @@ namespace TrenzaIA.Api.Controllers
         public virtual async Task<IActionResult> Create([FromBody] T entity)
         {
             if (entity == null) return BadRequest();
-            var createdEntity = await _repository.CreateAsync(entity);
-            return CreatedAtAction(nameof(GetById), new { id = createdEntity.Id }, createdEntity);
+            await _repository.CreateAsync(entity);
+            return CreatedAtAction(nameof(GetById), new { id = entity.Id }, entity);
         }
 
         [HttpPut("{id}")]
