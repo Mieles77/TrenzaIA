@@ -4,7 +4,7 @@ using TrenzaIA.Infrastructure.Persistencia;
 
 namespace TrenzaIA.Infrastructure.Repositories
 {
-    public class BaseRepository<T> where T : class, IRepository<T>
+    public class BaseRepository<T> where T : class
     {
         protected readonly TrenzaIADbContext _context;
 
