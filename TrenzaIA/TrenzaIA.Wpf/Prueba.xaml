@@ -1,4 +1,4 @@
-﻿<Window x:Class="GUI.Prueba"
+﻿<Window x:Class="TrenzaIA.Wpf.Prueba"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="GreenAuth" Height="650" Width="1000"

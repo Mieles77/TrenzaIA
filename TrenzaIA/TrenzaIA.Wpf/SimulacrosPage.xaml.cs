@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace GUI
+namespace TrenzaIA.Wpf
 {
     /// <summary>
     /// Lógica de interacción para SimulacrosPage.xaml

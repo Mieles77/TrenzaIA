@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 
 
-namespace GUI
+namespace TrenzaIA.Wpf
 {
     public partial class AreaProgress : UserControl
     {

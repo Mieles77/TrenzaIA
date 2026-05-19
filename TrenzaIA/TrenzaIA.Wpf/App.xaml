@@ -1,7 +1,7 @@
-﻿<Application x:Class="GUI.App"
+﻿<Application x:Class="TrenzaIA.Wpf.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:GUI"
+             xmlns:local="clr-namespace:TrenzaIA.Wpf"
              StartupUri="Prueba.xaml">
     <Application.Resources>
 
