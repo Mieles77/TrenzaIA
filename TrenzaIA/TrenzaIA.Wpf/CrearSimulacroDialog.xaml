@@ -1,0 +1,179 @@
+﻿<Window x:Class="GUI.CrearSimulacroDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Crear simulacro"
+        Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="GoldButton" TargetType="Button">
+            <Setter Property="Background" Value="#C8962A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="24,11"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#B07820"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="OutlineButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#374151"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="24,11"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F9FAFB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModeButtonActive" TargetType="Button">
+            <Setter Property="Background" Value="#C8962A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModeButtonInactive" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#374151"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FEF3C7"/>
+                                <Setter Property="BorderBrush" Value="#C8962A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Fondo semitransparente que cubre la ventana owner -->
+    <Grid>
+        <!-- Overlay oscuro (clic cierra) -->
+        <Border Background="#80000000" MouseDown="Overlay_MouseDown"/>
+
+        <!-- Tarjeta del modal -->
+        <Border Background="White" CornerRadius="16" Padding="36,32"
+                Width="480" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Margin="0,60,0,60">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="40" ShadowDepth="8" Opacity="0.18" Color="#000000"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <TextBlock Text="Crear nuevo simulacro"
+                           FontSize="22" FontWeight="Bold" Foreground="#111827" Margin="0,0,0,8"/>
+                <TextBlock Text="Configura tu simulacro según lo que quieres practicar hoy."
+                           FontSize="13" Foreground="#6B7280" TextWrapping="Wrap" Margin="0,0,0,28"/>
+
+                <!-- Tipo -->
+                <TextBlock Text="Tipo de simulacro" FontSize="12" FontWeight="SemiBold"
+                           Foreground="#9C8455" Margin="0,0,0,8"/>
+                <ComboBox x:Name="TipoSimulacro" Height="44" FontSize="14"
+                          Padding="12,10" BorderBrush="#D1D5DB" Margin="0,0,0,24">
+                    <ComboBoxItem IsSelected="True">Completo — todas las áreas (90 preguntas)</ComboBoxItem>
+                    <ComboBoxItem>Parcial — Matemáticas (25 preguntas)</ComboBoxItem>
+                    <ComboBoxItem>Parcial — Lectura crítica (25 preguntas)</ComboBoxItem>
+                    <ComboBoxItem>Parcial — Ciencias naturales (20 preguntas)</ComboBoxItem>
+                    <ComboBoxItem>Parcial — C. sociales (20 preguntas)</ComboBoxItem>
+                    <ComboBoxItem>Parcial — Inglés (25 preguntas)</ComboBoxItem>
+                    <ComboBoxItem>Personalizado</ComboBoxItem>
+                </ComboBox>
+
+                <!-- Modo -->
+                <TextBlock Text="Modo" FontSize="12" FontWeight="SemiBold"
+                           Foreground="#9C8455" Margin="0,0,0,10"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,32">
+                    <Button x:Name="BtnTemporizador" Content="⏱  Con temporizador"
+                            Style="{StaticResource ModeButtonActive}"
+                            Click="BtnTemporizador_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="BtnSinLimite" Content="📖  Sin límite de tiempo"
+                            Style="{StaticResource ModeButtonInactive}"
+                            Click="BtnSinLimite_Click"/>
+                </StackPanel>
+
+                <!-- Acciones -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Cancelar"
+                            Style="{StaticResource OutlineButton}"
+                            HorizontalAlignment="Left"
+                            Click="Cancelar_Click"/>
+                    <Button Grid.Column="2" Content="Crear y revisar →"
+                            Style="{StaticResource GoldButton}"
+                            Click="CrearYRevisar_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
