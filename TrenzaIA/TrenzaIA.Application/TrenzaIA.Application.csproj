@@ -13,27 +13,19 @@
     <ProjectReference Include="..\TrenzaIA.Domain\TrenzaIA.Domain.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="MLModelMatematicas.mlnet">
+    <None Update="RedNeuronal\MLModelMatematicas.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup Label="MLModelngles">
-    <None Include="MLModelngles.mlnet">
+    <None Update="RedNeuronal\MLModelEspañol.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup Label="MLModelEspañol">
-    <None Include="MLModelEspañol.mlnet">
+    <None Update="RedNeuronal\MLModelNaturales.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup Label="MLModelSociales">
-    <None Include="MLModelSociales.mlnet">
+    <None Update="RedNeuronal\MLModelngles.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup Label="MLModelNaturales">
-    <None Include="MLModelNaturales.mlnet">
+    <None Update="RedNeuronal\MLModelSociales.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
