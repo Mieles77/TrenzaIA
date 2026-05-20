@@ -1,5 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
-
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -7,17 +6,16 @@
     <UserSecretsId>79f68b92-1cf4-481e-91e3-e81bdfa75a23</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
   </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="DotNetEnv" Version="3.2.0" />
+    <PackageReference Include="Microsoft.ML" Version="4.0.0" />
+    <PackageReference Include="Microsoft.ML.FastTree" Version="4.0.0" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\TrenzaIA.Application\TrenzaIA.Application.csproj" />
     <ProjectReference Include="..\TrenzaIA.Infrastructure\TrenzaIA.Infrastructure.csproj" />
     <ProjectReference Include="..\TrenzaIA.Shared\TrenzaIA.Shared.csproj" />
   </ItemGroup>
-
 </Project>
