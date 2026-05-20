@@ -29,7 +29,6 @@ namespace TrenzaIA.Wpf
 
         private void NuevoSimulacro_Click(object sender, RoutedEventArgs e)
         {
-            ModalService.AbrirCrearSimulacro(this);
         }
         private void btnInicio_Click(object sender, RoutedEventArgs e)
         {

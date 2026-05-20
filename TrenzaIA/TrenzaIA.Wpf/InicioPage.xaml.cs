@@ -26,12 +26,10 @@ namespace TrenzaIA.Wpf
         }
         private void AbrirModal_Click(object sender, RoutedEventArgs e)
         {
-            ModalService.AbrirCrearSimulacro(Window.GetWindow(this));
         }
         // Botón "Iniciar simulacro" de la tarjeta pendiente
         private void IniciarSimulacro_Click(object sender, RoutedEventArgs e)
         {
-            ModalService.AbrirIniciarSimulacro(Window.GetWindow(this), numeroSiguiente: 9);
         }
     }
 }

@@ -15,11 +15,11 @@ using System.Windows.Shapes;
 namespace TrenzaIA.Wpf
 {
     /// <summary>
-    /// Lógica de interacción para Prueba.xaml
+    /// Lógica de interacción para LoginSignIn.xaml
     /// </summary>
-    public partial class Prueba : Window
+    public partial class LoginSignIn : Window
     {
-        public Prueba()
+        public LoginSignIn()
         {
             InitializeComponent();
         }

@@ -27,12 +27,10 @@ namespace TrenzaIA.Wpf
 
         private void AbrirModal_Click(object sender, RoutedEventArgs e)
         {
-            ModalService.AbrirCrearSimulacro(Window.GetWindow(this));
         }
         // Botón "Iniciar simulacro" de la tarjeta pendiente
         private void IniciarSimulacro_Click(object sender, RoutedEventArgs e)
         {
-            ModalService.AbrirIniciarSimulacro(Window.GetWindow(this), numeroSiguiente: 9);
         }
         // Overlay y cancelar — ya no se usan (los maneja el dialog)
         private void Overlay_MouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e) { }        

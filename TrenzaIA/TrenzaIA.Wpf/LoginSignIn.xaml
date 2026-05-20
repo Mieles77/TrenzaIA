@@ -1,4 +1,4 @@
-﻿<Window x:Class="TrenzaIA.Wpf.Prueba"
+﻿<Window x:Class="TrenzaIA.Wpf.LoginSignIn"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="GreenAuth" Height="650" Width="1000"
@@ -380,23 +380,18 @@
                         <Grid Margin="0,0,0,32">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
-                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" CornerRadius="12" BorderThickness="1.5" BorderBrush="#DDF0E6"
+                            <Border Grid.Column="0" Height="1" Background="#DDF0E6" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" CornerRadius="12" BorderThickness="1.5" BorderBrush="#DDF0E6"
                                     Background="White" Height="44" Cursor="Hand">
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" >
                                     <TextBlock Text="G" FontFamily="Segoe UI Black" FontSize="16" Foreground="#34A853"/>
                                     <TextBlock Text="Google" FontFamily="Segoe UI Semibold" FontSize="13" Foreground="#0D2B1A"/>
                                 </StackPanel>
                             </Border>
-                            <Border Grid.Column="2" CornerRadius="12" BorderThickness="1.5" BorderBrush="#DDF0E6"
-                                    Background="White" Height="44" Cursor="Hand">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Text="in" FontFamily="Segoe UI Black" FontSize="14" Foreground="#0077B5"/>
-                                    <TextBlock Text="LinkedIn" FontFamily="Segoe UI Semibold" FontSize="13" Foreground="#0D2B1A"/>
-                                </StackPanel>
-                            </Border>
+                            <Border Grid.Column="2" Height="1" Background="#DDF0E6" VerticalAlignment="Center"/>
                         </Grid>
 
                         <!-- Switch to Register -->
