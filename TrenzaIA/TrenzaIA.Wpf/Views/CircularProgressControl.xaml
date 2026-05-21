@@ -1,0 +1,11 @@
+<UserControl x:Class="TrenzaIA.Wpf.Views.CircularProgressControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Canvas x:Name="ProgressCanvas" Width="72" Height="72"/>
+        <TextBlock x:Name="LabelText"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   FontSize="13" FontWeight="Bold"
+                   Foreground="#2D5A3D"/>
+    </Grid>
+</UserControl>

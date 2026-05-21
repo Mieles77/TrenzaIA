@@ -1,17 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
+using TrenzaIA.Wpf.Converters;
+using TrenzaIA.Wpf.Views;
 
 namespace TrenzaIA.Wpf
 {
-    /// <summary>
-    /// Lógica de interacción para App.xaml
-    /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            // Register converters programmatically to avoid designer resolution issues
+            Resources.Add("PctWidthConverter", new PercentageToWidthConverter());
+            Resources.Add("PctAngleConverter", new PercentageToAngleConverter());
+            Resources.Add("ScoreHeightConverter", new ScoreToHeightConverter());
+            Resources.Add("CircularProgressControl", new CircularProgressControl());
+            Resources.Add("LineChartControl", new LineChartControl());
+        }
     }
 }

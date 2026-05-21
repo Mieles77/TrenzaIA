@@ -1,0 +1,470 @@
+<Window x:Class="TrenzaIA.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:TrenzaIA.Wpf.Views"
+        Title="Zenu - Dashboard" Height="860" Width="1340"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="CanResize">
+
+    <!-- Outer border for rounded window -->
+    <Border CornerRadius="12" ClipToBounds="True">
+        <Grid>          
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ══════════════════════════════════════
+                 SIDEBAR
+                 ══════════════════════════════════════ -->
+            <Border Grid.Column="0" Background="{StaticResource PrimaryDarkBrush}" CornerRadius="12,0,0,12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Logo -->
+                    <StackPanel Grid.Row="0" Margin="24,28,24,24">
+                        <TextBlock Text="🌿 Zenu" FontSize="26" FontWeight="Bold"
+                                   Foreground="White" FontFamily="Segoe UI"/>
+                        <TextBlock Text="Prepárate, progresa, alcanza&#x0a;tu mejor versión."
+                                   FontSize="11" Foreground="{StaticResource SidebarTextBrush}"
+                                   LineHeight="18" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <!-- Navigation -->
+                    <StackPanel Grid.Row="1" Margin="12,0">
+                        <!-- Active item -->
+                        <Button Style="{StaticResource ActiveNavItemStyle}" Margin="0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⌂" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Inicio" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}" Margin="0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📋" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Simulacros" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}" Margin="0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🎯" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Práctica por áreas" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}" Margin="0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📊" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Resultados" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}" Margin="0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📈" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Progreso" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}" Margin="0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚠️" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Debilidades" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}" Margin="0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🕐" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Histórico" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- User profile -->
+                    <Border Grid.Row="2" Margin="12,0,12,20" Padding="12" CornerRadius="10"
+                            Background="#2A4A36">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Avatar -->
+                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="19"
+                                    Background="{StaticResource AccentGreenBrush}">
+                                <TextBlock Text="{Binding UserInitials, Mode=OneWay}" Foreground="White"
+                                           FontSize="13" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding UserName, Mode=OneWay}" Foreground="White"
+                                           FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding UserRole, Mode=OneWay}" Foreground="{StaticResource SidebarTextBrush}"
+                                           FontSize="11"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2" Text="⌃" Foreground="{StaticResource SidebarTextBrush}"
+                                       VerticalAlignment="Center" FontSize="14"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ══════════════════════════════════════
+                 MAIN CONTENT
+                 ══════════════════════════════════════ -->
+            <Grid Grid.Column="1" Background="{StaticResource BackgroundBrush}">
+                <!-- Custom title bar -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title bar with window controls -->
+                <Grid Grid.Row="0" Background="{StaticResource BackgroundBrush}"
+                      MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                VerticalAlignment="Center" Margin="0,0,16,0">
+                        <Button Content="─" Width="28" Height="28" FontSize="14"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Click="MinimizeButton_Click" Cursor="Hand"/>
+                        <Button Content="□" Width="28" Height="28" FontSize="14"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Click="MaximizeButton_Click" Cursor="Hand"/>
+                        <Button Content="✕" Width="28" Height="28" FontSize="14"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Click="CloseButton_Click" Cursor="Hand"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Scrollable Content -->
+                <ScrollViewer Grid.Row="1" Padding="28,0,28,28">
+                    <StackPanel>
+
+                        <!-- Header row: title + next simulacro -->
+                        <Grid Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{Binding WelcomeText, Mode=OneWay}"
+                                           FontSize="28" FontWeight="Bold"
+                                           Foreground="{StaticResource TextDarkBrush}"
+                                           FontFamily="Segoe UI"/>
+                                <TextBlock Text="Este es tu progreso actual"
+                                           FontSize="14" Foreground="{StaticResource TextMutedBrush}"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+
+                            <!-- Next simulacro card -->
+                            <Border Grid.Column="1" Style="{StaticResource CardStyle}"
+                                    Padding="16,12" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="36" Height="36" CornerRadius="8"
+                                            Background="#EAF5EE" Margin="0,0,12,0">
+                                        <TextBlock Text="📅" FontSize="18"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Próximo simulacro"
+                                                   FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                                        <TextBlock Text="{Binding NextSimulacroDate, Mode=OneWay}"
+                                                   FontSize="13" FontWeight="Bold"
+                                                   Foreground="{StaticResource AccentGreenBrush}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="›" FontSize="20" Margin="16,0,0,0"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- ── Stat Cards Row ── -->
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Global Score Card -->
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Puntaje Global"
+                                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}"/>
+                                        <TextBlock Text="{Binding GlobalScoreText, Mode=OneWay}"
+                                                   FontSize="38" FontWeight="Bold"
+                                                   Foreground="{StaticResource TextDarkBrush}"
+                                                   Margin="0,4,0,2"/>
+                                        <TextBlock Text="{Binding MaxScoreText, Mode=OneWay}"
+                                                   FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                                    </StackPanel>
+                                    <!-- Circular progress -->
+                                    <ContentControl x:Name="CircularProgressHost"
+                                        Grid.Column="1"
+                                        Width="72" Height="72"
+                                        VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- Percentil Card -->
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Percentil"
+                                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}"/>
+                                        <TextBlock Text="{Binding PercentileText, Mode=OneWay}"
+                                                   FontSize="38" FontWeight="Bold"
+                                                   Foreground="{StaticResource TextDarkBrush}"
+                                                   Margin="0,4,0,2"/>
+                                        <TextBlock Text="{Binding PercentileDesc, Mode=OneWay}"
+                                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <!-- Trend arrow indicator -->
+                                    <Canvas Grid.Column="1" Width="60" Height="40" VerticalAlignment="Center">
+                                        <Polyline Points="0,38 12,28 24,22 36,14 48,6 60,2"
+                                                  Stroke="{StaticResource AccentGreenBrush}"
+                                                  StrokeThickness="2.5"
+                                                  StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Grid>
+                            </Border>
+
+                            <!-- Simulacros Card -->
+                            <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Simulacros realizados"
+                                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}"/>
+                                        <TextBlock Text="{Binding SimulacrosText, Mode=OneWay}"
+                                                   FontSize="38" FontWeight="Bold"
+                                                   Foreground="{StaticResource TextDarkBrush}"
+                                                   Margin="0,4,0,2"/>
+                                        <TextBlock Text="{Binding SimulacrosDesc, Mode=OneWay}"
+                                                   FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Width="44" Height="44" CornerRadius="22"
+                                            Background="#EAF5EE" VerticalAlignment="Center">
+                                        <TextBlock Text="📝" FontSize="22"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Streak Card -->
+                            <Border Grid.Column="6" Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Racha de práctica"
+                                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}"/>
+                                        <TextBlock Text="{Binding StreakText, Mode=OneWay}"
+                                                   FontSize="38" FontWeight="Bold"
+                                                   Foreground="{StaticResource TextDarkBrush}"
+                                                   Margin="0,4,0,2"/>
+                                        <TextBlock Text="días consecutivos"
+                                                   FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Width="44" Height="44" CornerRadius="22"
+                                            Background="#FFF3E0" VerticalAlignment="Center">
+                                        <TextBlock Text="🔥" FontSize="22"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- ── Middle Row: Area Performance + Progress Chart ── -->
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Area Performance -->
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,16">
+                                        <TextBlock Text="Desempeño por áreas"
+                                                   FontSize="16" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextDarkBrush}"/>
+                                        <Button Content="Ver detalle" HorizontalAlignment="Right"
+                                                Style="{StaticResource OutlineButtonStyle}"/>
+                                    </Grid>
+
+                                    <!-- Area Items -->
+                                    <ItemsControl ItemsSource="{Binding AreaPerformances, Mode=OneWay}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,16">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="30"/>
+                                                        <ColumnDefinition Width="140"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="80"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0" Text="{Binding Icon, Mode=OneWay}"
+                                                               FontSize="16" VerticalAlignment="Center"
+                                                               HorizontalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding AreaName, Mode=OneWay}"
+                                                               FontSize="13" VerticalAlignment="Center"
+                                                               Foreground="{StaticResource TextDarkBrush}"
+                                                               Margin="4,0,12,0"/>
+                                                    <ProgressBar Grid.Column="2"
+                                                                 Value="{Binding Percentage, Mode=OneWay}"
+                                                                 Maximum="100"
+                                                                 Style="{StaticResource AreaProgressBar}"
+                                                                 VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="3" Margin="12,0,0,0"
+                                                                HorizontalAlignment="Right">
+                                                        <TextBlock Text="{Binding PercentageText, Mode=OneWay}"
+                                                                   FontSize="13" FontWeight="Bold"
+                                                                   Foreground="{StaticResource AccentGreenBrush}"
+                                                                   HorizontalAlignment="Right"/>
+                                                        <TextBlock Text="{Binding ScoreText, Mode=OneWay}"
+                                                                   FontSize="10" Foreground="{StaticResource TextMutedBrush}"
+                                                                   HorizontalAlignment="Right"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Progress Chart -->
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,16">
+                                        <TextBlock Text="Tu progreso"
+                                                   FontSize="16" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextDarkBrush}"/>
+                                        <Border HorizontalAlignment="Right" CornerRadius="6"
+                                                BorderBrush="#DDEAE0" BorderThickness="1" Padding="8,4">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Últimos 6 simulacros"
+                                                           FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                                                           VerticalAlignment="Center"/>
+                                                <TextBlock Text=" ⌄" FontSize="11"
+                                                           Foreground="{StaticResource TextMutedBrush}"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Custom Line Chart -->
+                                    <ContentControl x:Name="LineChartHost"
+                                        Height="220"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- ── Bottom Row: Motivation + Recommendation ── -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Sigue así -->
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="44" Height="44" CornerRadius="22"
+                                            Background="#EAF5EE" Margin="0,0,14,0"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="🎯" FontSize="22"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="¡Sigue así!"
+                                                   FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextDarkBrush}"/>
+                                        <TextBlock Text="Vas por buen camino. Continúa practicando y&#x0a;enfócate en tus áreas de oportunidad."
+                                                   FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                                                   TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Recomendación -->
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="44" Height="44" CornerRadius="22"
+                                            Background="#FFFDE7" Margin="0,0,14,0"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="💡" FontSize="22"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Recomendación para ti"
+                                                   FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextDarkBrush}"/>
+                                        <TextBlock Text="Te sugerimos practicar más preguntas de&#x0a;Matemáticas y Ciencias Naturales."
+                                                   FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                                                   TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- CTA Button -->
+                            <Button Grid.Column="4" Style="{StaticResource PrimaryButtonStyle}"
+                                    VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Ir a práctica por áreas"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text=" ›" FontSize="16" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
