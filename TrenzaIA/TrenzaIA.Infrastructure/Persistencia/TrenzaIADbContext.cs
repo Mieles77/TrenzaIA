@@ -194,34 +194,34 @@ namespace TrenzaIA.Infrastructure.Persistencia
             // 4. Opciones (Usando objetos anónimos con 1 y 0 para asegurar compatibilidad de tipos con Oracle 18c en la siembra)
             modelBuilder.Entity<Opcion>().HasData(
                 // Pregunta 1
-                new { Id = 1, PreguntaId = 1, Texto = "Introducir no linealidades en el modelo", EsCorrecta = 1, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 2, PreguntaId = 1, Texto = "Normalizar los pesos a cero", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 3, PreguntaId = 1, Texto = "Reducir la dimensión de los datos", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 4, PreguntaId = 1, Texto = "Acelerar únicamente el entrenamiento por lotes", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 1, PreguntaId = 1, Texto = "Introducir no linealidades en el modelo", EsCorrecta = true, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 2, PreguntaId = 1, Texto = "Normalizar los pesos a cero", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 3, PreguntaId = 1, Texto = "Reducir la dimensión de los datos", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 4, PreguntaId = 1, Texto = "Acelerar únicamente el entrenamiento por lotes", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
 
                 // Pregunta 2
-                new { Id = 5, PreguntaId = 2, Texto = "Lematización", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 6, PreguntaId = 2, Texto = "Tokenización", EsCorrecta = 1, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 7, PreguntaId = 2, Texto = "Stemming", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 8, PreguntaId = 2, Texto = "Parsing sintáctico", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 5, PreguntaId = 2, Texto = "Lematización", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 6, PreguntaId = 2, Texto = "Tokenización", EsCorrecta = true, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 7, PreguntaId = 2, Texto = "Stemming", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 8, PreguntaId = 2, Texto = "Parsing sintáctico", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
 
                 // Pregunta 3
-                new { Id = 9, PreguntaId = 3, Texto = "Carga Diferida (Lazy Loading)", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 10, PreguntaId = 3, Texto = "Carga Ansiosa (Eager Loading)", EsCorrecta = 1, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 11, PreguntaId = 3, Texto = "Carga Explícita (Explicit Loading)", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 12, PreguntaId = 3, Texto = "Carga bajo demanda", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 9, PreguntaId = 3, Texto = "Carga Diferida (Lazy Loading)", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 10, PreguntaId = 3, Texto = "Carga Ansiosa (Eager Loading)", EsCorrecta = true, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 11, PreguntaId = 3, Texto = "Carga Explícita (Explicit Loading)", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 12, PreguntaId = 3, Texto = "Carga bajo demanda", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
 
                 // Pregunta 4
-                new { Id = 13, PreguntaId = 4, Texto = "Action<int, int>", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 14, PreguntaId = 4, Texto = "Predicate<int, int>", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 15, PreguntaId = 4, Texto = "Func<int, int, bool>", EsCorrecta = 1, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 16, PreguntaId = 4, Texto = "Func<bool, int, int>", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 13, PreguntaId = 4, Texto = "Action<int, int>", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 14, PreguntaId = 4, Texto = "Predicate<int, int>", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 15, PreguntaId = 4, Texto = "Func<int, int, bool>", EsCorrecta = true, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 16, PreguntaId = 4, Texto = "Func<bool, int, int>", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
 
                 // Pregunta 5
-                new { Id = 17, PreguntaId = 5, Texto = "Trigger a nivel de instrucción (Statement-level)", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 18, PreguntaId = 5, Texto = "Trigger de fila (Row-level trigger) con FOR EACH ROW", EsCorrecta = 1, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 19, PreguntaId = 5, Texto = "Trigger de base de datos (Database-level)", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate },
-                new { Id = 20, PreguntaId = 5, Texto = "Trigger de esquema (Schema-level)", EsCorrecta = 0, CreatedAt = seedDate, UpdatedAt = seedDate }
+                new { Id = 17, PreguntaId = 5, Texto = "Trigger a nivel de instrucción (Statement-level)", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 18, PreguntaId = 5, Texto = "Trigger de fila (Row-level trigger) con FOR EACH ROW", EsCorrecta = true, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 19, PreguntaId = 5, Texto = "Trigger de base de datos (Database-level)", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate },
+                new { Id = 20, PreguntaId = 5, Texto = "Trigger de esquema (Schema-level)", EsCorrecta = false, CreatedAt = seedDate, UpdatedAt = seedDate }
             );
 
             // 5. Usuarios

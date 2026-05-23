@@ -1,5 +1,7 @@
 using TrenzaIA.Domain.Entities;
 using TrenzaIA.Application.Interfaces;
+using TrenzaIA.Infrastructure.Persistencia;
+using Microsoft.EntityFrameworkCore;
 
 namespace TrenzaIA.Infrastructure.Repositories
 {
@@ -9,5 +11,9 @@ namespace TrenzaIA.Infrastructure.Repositories
         {
         }
 
+        public async Task<IEnumerable<Subtema>> GetSubtemasByMateriaIdAsync(int materiaId)
+        {
+            return await _context.Subtemas.Where(s => s.MateriaId == materiaId).ToListAsync();
+        }
     }
 }

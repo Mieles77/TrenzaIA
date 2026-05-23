@@ -83,7 +83,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TIMESTAMP(7)");
 
-                    b.Property<int>("EsCorrecta")
+                    b.Property<bool>("EsCorrecta")
                         .HasColumnType("NUMBER(1)");
 
                     b.Property<int>("PreguntaId")
@@ -108,7 +108,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 1,
+                            EsCorrecta = true,
                             PreguntaId = 1,
                             Texto = "Introducir no linealidades en el modelo",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -117,7 +117,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 1,
                             Texto = "Normalizar los pesos a cero",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -126,7 +126,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 3,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 1,
                             Texto = "Reducir la dimensión de los datos",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -135,7 +135,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 4,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 1,
                             Texto = "Acelerar únicamente el entrenamiento por lotes",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -144,7 +144,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 5,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 2,
                             Texto = "Lematización",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -153,7 +153,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 6,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 1,
+                            EsCorrecta = true,
                             PreguntaId = 2,
                             Texto = "Tokenización",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -162,7 +162,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 7,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 2,
                             Texto = "Stemming",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -171,7 +171,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 8,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 2,
                             Texto = "Parsing sintáctico",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -180,7 +180,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 9,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 3,
                             Texto = "Carga Diferida (Lazy Loading)",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -189,7 +189,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 10,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 1,
+                            EsCorrecta = true,
                             PreguntaId = 3,
                             Texto = "Carga Ansiosa (Eager Loading)",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -198,7 +198,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 11,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 3,
                             Texto = "Carga Explícita (Explicit Loading)",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -207,7 +207,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 12,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 3,
                             Texto = "Carga bajo demanda",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -216,7 +216,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 13,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 4,
                             Texto = "Action<int, int>",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -225,7 +225,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 14,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 4,
                             Texto = "Predicate<int, int>",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -234,7 +234,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 15,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 1,
+                            EsCorrecta = true,
                             PreguntaId = 4,
                             Texto = "Func<int, int, bool>",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -243,7 +243,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 16,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 4,
                             Texto = "Func<bool, int, int>",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -252,7 +252,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 17,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 5,
                             Texto = "Trigger a nivel de instrucción (Statement-level)",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -261,7 +261,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 18,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 1,
+                            EsCorrecta = true,
                             PreguntaId = 5,
                             Texto = "Trigger de fila (Row-level trigger) con FOR EACH ROW",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -270,7 +270,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 19,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 5,
                             Texto = "Trigger de base de datos (Database-level)",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -279,7 +279,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         {
                             Id = 20,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            EsCorrecta = 0,
+                            EsCorrecta = false,
                             PreguntaId = 5,
                             Texto = "Trigger de esquema (Schema-level)",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)

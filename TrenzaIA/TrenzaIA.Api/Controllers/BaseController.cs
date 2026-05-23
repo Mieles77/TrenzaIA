@@ -1,11 +1,10 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrenzaIA.Application.Interfaces;
 using TrenzaIA.Domain.Interfaces;
 
 namespace TrenzaIA.Api.Controllers
 {
-    [Authorize]
+    [Route("api/[controller]")]
     [ApiController]
     public class BaseController<T, TRepository> : ControllerBase where T : class, IEntity where TRepository : IRepository<T>
     {

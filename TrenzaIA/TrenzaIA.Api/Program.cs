@@ -1,5 +1,7 @@
 using DotNetEnv;
 using TrenzaIA.Infrastructure;
+using TrenzaIA.Infrastructure.Repositories;
+using TrenzaIA.Application.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +24,16 @@ builder.Configuration.AddEnvironmentVariables();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddControllers();
+
+// ── Repositorios & Servicios ──────────────────────────────────────────────────
+builder.Services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<ISubtemaRepository, SubtemaRepository>();
+builder.Services.AddScoped<IMateriaRepository, MateriaRepository>();
+builder.Services.AddScoped<IOpcionRepository, OpcionRepository>();
+builder.Services.AddScoped<IPreguntaRepository, PreguntaRepository>();
+builder.Services.AddScoped<IRespuestaEstudianteRepository, RespuestaEstudianteRepository>();
+builder.Services.AddScoped<ISimulacroRepository, SimulacroRepository>();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

@@ -4,6 +4,6 @@ namespace TrenzaIA.Application.Interfaces
 {
     public interface ISubtemaRepository : IRepository<Subtema>
     {
-        Task<IEnumerable<Subtema>> GetSubtemasByTemaIdAsync(int temaId);
+        Task<IEnumerable<Subtema>> GetSubtemasByMateriaIdAsync(int materiaId);
     }
 }

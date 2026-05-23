@@ -1,8 +1,8 @@
-
+using TrenzaIA.Domain.Interfaces;
 
 namespace TrenzaIA.Domain.Entities
 {
-    public class Pregunta : BaseEntity
+    public class Pregunta : BaseEntity, IEntity
     {
         public int SubtemaId { get; set; }
         public Subtema Subtema { get; set; }
