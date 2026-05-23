@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using TrenzaIA.Wpf.Views;
 
 namespace TrenzaIA.Wpf
 {
@@ -27,11 +28,15 @@ namespace TrenzaIA.Wpf
 
         private void AbrirModal_Click(object sender, RoutedEventArgs e)
         {
+            SimulacroWindow simulacroWindow = new SimulacroWindow();
+            simulacroWindow.ShowDialog ();
+
         }
         // Botón "Iniciar simulacro" de la tarjeta pendiente
         private void IniciarSimulacro_Click(object sender, RoutedEventArgs e)
         {
         }
+
         // Overlay y cancelar — ya no se usan (los maneja el dialog)
         private void Overlay_MouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e) { }        
         private void Cancelar_Click(object sender, RoutedEventArgs e) { }

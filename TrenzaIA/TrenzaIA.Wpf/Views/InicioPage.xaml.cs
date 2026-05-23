@@ -5,15 +5,10 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using TrenzaIA.Wpf.ViewModels;
 
-namespace TrenzaIA.Wpf
+namespace TrenzaIA.Wpf.Views
 {
     /// <summary>
     /// Lógica de interacción para InicialPage.xaml
@@ -23,13 +18,28 @@ namespace TrenzaIA.Wpf
         public InicialPage()
         {
             InitializeComponent();
+
+            var vm = new MainViewModel();
+            DataContext = vm;
+
+            // Inject custom controls programmatically to avoid designer namespace errors
+            var circularProgress = new CircularProgressControl
+            {
+                Width = 72,
+                Height = 72,
+                VerticalAlignment = VerticalAlignment.Center,
+                Percentage = vm.GlobalPercentage,
+                Label = vm.GlobalPercentageLabel
+            };
+            CircularProgressHost.Content = circularProgress;
+
+            var lineChart = new LineChartControl
+            {
+                Height = 220,
+                DataPoints = vm.ProgressHistory
+            };
+            LineChartHost.Content = lineChart;
         }
-        private void AbrirModal_Click(object sender, RoutedEventArgs e)
-        {
-        }
-        // Botón "Iniciar simulacro" de la tarjeta pendiente
-        private void IniciarSimulacro_Click(object sender, RoutedEventArgs e)
-        {
-        }
+
     }
 }

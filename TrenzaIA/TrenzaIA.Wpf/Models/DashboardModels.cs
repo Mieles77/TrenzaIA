@@ -44,7 +44,7 @@ namespace TrenzaIA.Wpf.Models
 
         public List<SimulacroScore> ProgressHistory { get; set; } = new()
         {
-            new() { Label = "Simulacro 1", Score = 210 },
+            new() { Label = "Simulacro 1", Score = 400 },
             new() { Label = "Simulacro 2", Score = 245 },
             new() { Label = "Simulacro 3", Score = 278 },
             new() { Label = "Simulacro 4", Score = 289 },

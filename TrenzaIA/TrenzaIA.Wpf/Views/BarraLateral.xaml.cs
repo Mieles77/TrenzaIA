@@ -12,30 +12,32 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using TrenzaIA.Wpf.ViewModels;
 
-namespace TrenzaIA.Wpf
+namespace TrenzaIA.Wpf.Views
 {
     /// <summary>
-    /// Lógica de interacción para MainWindow.xaml
+    /// Lógica de interacción para BarraLateral.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class BarraLateral : Window
     {
-        public MainWindow()
+        public BarraLateral()
         {
             InitializeComponent();
 
             MainFrame.Navigate(new InicialPage());
+
+            var vm = new MainViewModel();
+            DataContext = vm;
         }
 
-        private void NuevoSimulacro_Click(object sender, RoutedEventArgs e)
-        {
-        }
+        // Navegación entre páginas: Permite a los usuarios navegar entre diferentes páginas dentro de la aplicación.
         private void btnInicio_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new InicialPage());
         }
 
-        private void btnSimulatros_Click(object sender, RoutedEventArgs e)
+        private void btnSimulacros_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new SimulacrosPage());
         }
@@ -50,29 +52,24 @@ namespace TrenzaIA.Wpf
             MainFrame.Navigate(new ChatPage());
         }
 
-        private void btnMatematicas_Click(object sender, RoutedEventArgs e)
-        {
 
+        //Barras de título personalizadas: Permiten a los usuarios arrastrar la ventana haciendo clic en la barra de título personalizada.
+        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ButtonState == MouseButtonState.Pressed)
+                DragMove();
         }
 
-        private void btnLectura_Click(object sender, RoutedEventArgs e)
-        {
+        // Botones de control de ventana: Permiten a los usuarios cerrar, minimizar o maximizar la ventana.
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
-        }
+        private void MinimizeButton_Click(object sender, RoutedEventArgs e)
+            => WindowState = WindowState.Minimized;
 
-        private void btnCienNaturales_Click(object sender, RoutedEventArgs e)
-        {
+        private void MaximizeButton_Click(object sender, RoutedEventArgs e)
+            => WindowState = WindowState == WindowState.Maximized
+                ? WindowState.Normal
+                : WindowState.Maximized;
 
-        }
-
-        private void btnCienSociales_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void btnIngles_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
     }
 }

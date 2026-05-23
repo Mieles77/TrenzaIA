@@ -53,9 +53,10 @@
             <!-- ── Banner oscuro ── -->
             <Border Grid.Row="2" CornerRadius="14" ClipToBounds="True">
                 <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#1A1208" Offset="0"/>
-                        <GradientStop Color="#2C1E0A" Offset="1"/>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="{StaticResource PrimaryDarkColor}" Offset="0"/>
+                        <GradientStop Color="{StaticResource PrimaryGreenColor}" Offset="0.5"/>
+                        <GradientStop Color="{StaticResource ActiveMenuColor}" Offset="1"/>
                     </LinearGradientBrush>
                 </Border.Background>
                 <Grid Margin="32,26">
@@ -67,21 +68,27 @@
                     <!-- Left: puntaje -->
                     <StackPanel>
                         <TextBlock Text="PUNTAJE GLOBAL OBTENIDO" FontSize="10" FontWeight="Bold"
-                               Foreground="#9C8455" Margin="0,0,0,10"/>
+                       Foreground="{StaticResource LightGreenBrush}" Margin="0,0,0,10"/>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
                             <TextBlock Text="324" FontSize="72" FontWeight="Bold"
-                                   Foreground="#C8962A" LineHeight="72"/>
+                           Foreground="{StaticResource SidebarTextBrush}" LineHeight="72"/>
                         </StackPanel>
                         <TextBlock Text="de 500 puntos totales" FontSize="13"
-                               Foreground="#9CA3AF" Margin="0,6,0,18"/>
+                       Foreground="{StaticResource LightGreenBrush}" Margin="0,6,0,18" Opacity="0.8"/>
                         <!-- Badge mejor marca -->
-                        <Border Background="#2C1E0A" BorderBrush="#4A3520" BorderThickness="1"
-                            CornerRadius="8" Padding="16,8" HorizontalAlignment="Left">
+                        <Border BorderThickness="1" CornerRadius="8" Padding="14,8" HorizontalAlignment="Left">
+                            <Border.Background>
+                                <SolidColorBrush Color="{StaticResource AccentGreenColor}" Opacity="0.15"/>
+                            </Border.Background>
+                            <Border.BorderBrush>
+                                <SolidColorBrush Color="{StaticResource AccentGreenColor}" Opacity="0.35"/>
+                            </Border.BorderBrush>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↑ " Foreground="#C8962A" FontSize="13"/>
-                                <TextBlock Foreground="#C8962A" FontSize="13">
-                                <Run Text="26 pts vs simulacro anterior · "/>
-                                <Run Text="Mejor marca" FontWeight="SemiBold"/>
+                                <TextBlock Text="↑ " Foreground="{StaticResource AccentGreenBrush}" FontSize="13"/>
+                                <TextBlock Foreground="{StaticResource LightGreenBrush}" FontSize="13">
+                        <Run Text="26 pts vs simulacro anterior · "/>
+                        <Run Text="Mejor marca" FontWeight="SemiBold"
+                             Foreground="{StaticResource SidebarTextBrush}"/>
                                 </TextBlock>
                             </StackPanel>
                         </Border>
@@ -89,36 +96,45 @@
 
                     <!-- Right: percentil + correctas/incorrectas -->
                     <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <TextBlock Text="¡Muy buen avance!" FontSize="26" FontWeight="Bold"
-                               Foreground="#C8962A" HorizontalAlignment="Right" Margin="0,0,0,6"/>
+                        <TextBlock Text="¡Muy buen avance!" FontSize="24" FontWeight="Bold"
+                       Foreground="{StaticResource SidebarTextBrush}"
+                       HorizontalAlignment="Right" Margin="0,0,0,4"/>
                         <TextBlock Text="Estás en el percentil 68 nacional"
-                               FontSize="13" Foreground="#9CA3AF" HorizontalAlignment="Right"
-                               Margin="0,0,0,24"/>
+                       FontSize="13" Foreground="{StaticResource LightGreenBrush}"
+                       HorizontalAlignment="Right" Margin="0,0,0,24" Opacity="0.85"/>
                         <Grid HorizontalAlignment="Right">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="1"/>
                                 <ColumnDefinition Width="32"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
+                            <!-- Correctas -->
                             <StackPanel Grid.Column="0" HorizontalAlignment="Right">
-                                <TextBlock Text="CORRECTAS" FontSize="10" Foreground="#9C8455"
-                                       FontWeight="SemiBold"
-                                       HorizontalAlignment="Right"/>
+                                <TextBlock Text="CORRECTAS" FontSize="10"
+                               Foreground="{StaticResource LightGreenBrush}"
+                               FontWeight="SemiBold" HorizontalAlignment="Right"/>
                                 <TextBlock Text="67" FontSize="36" FontWeight="Bold"
-                                       Foreground="#C8962A" HorizontalAlignment="Right"/>
+                               Foreground="{StaticResource AccentGreenBrush}"
+                               HorizontalAlignment="Right"/>
                             </StackPanel>
-                            <StackPanel Grid.Column="2" HorizontalAlignment="Right">
-                                <TextBlock Text="INCORRECTAS" FontSize="10" Foreground="#9C8455"
-                                       FontWeight="SemiBold"
-                                       HorizontalAlignment="Right"/>
+                            <!-- Separador -->
+                            <Rectangle Grid.Column="1" Width="1" Margin="0,4"
+                           VerticalAlignment="Stretch" Opacity="0.25"
+                           Fill="{StaticResource LightGreenBrush}"/>
+                            <!-- Incorrectas -->
+                            <StackPanel Grid.Column="3" HorizontalAlignment="Right">
+                                <TextBlock Text="INCORRECTAS" FontSize="10"
+                               Foreground="{StaticResource LightGreenBrush}"
+                               FontWeight="SemiBold" HorizontalAlignment="Right"/>
                                 <TextBlock Text="23" FontSize="36" FontWeight="Bold"
-                                       Foreground="#DC4040" HorizontalAlignment="Right"/>
+                               Foreground="#F09595" HorizontalAlignment="Right"/>
                             </StackPanel>
                         </Grid>
                     </StackPanel>
                 </Grid>
             </Border>
-
+            
             <!-- ── Tarjetas de área (2 filas x 3 col) ── -->
             <Grid Grid.Row="4">
                 <Grid.ColumnDefinitions>

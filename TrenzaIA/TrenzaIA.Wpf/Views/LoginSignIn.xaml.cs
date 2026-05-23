@@ -12,7 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace TrenzaIA.Wpf
+namespace TrenzaIA.Wpf.Views
 {
     /// <summary>
     /// Lógica de interacción para LoginSignIn.xaml
@@ -72,8 +72,8 @@ namespace TrenzaIA.Wpf
             // TODO: Conectar con tu lógica de autenticación real
             // Simulación de login exitoso
             ShowMessage($"¡Bienvenido, {email}! Sesión iniciada correctamente.", isError: false);
-            var MainWindow = new MainWindow();
-            MainWindow.Show();
+            var barraLateral   = new BarraLateral();
+            barraLateral.Show();
             Close();
         }
 

@@ -1,70 +1,142 @@
-﻿<Window x:Class="TrenzaIA.Wpf.MainWindow"
+﻿<Window x:Class="TrenzaIA.Wpf.Views.BarraLateral"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="" Height="700" Width="1000" >
+        Title="" Height="860" Width="1340" 
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="CanResize">
+
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="240"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Sidebar -->
-        <Grid Grid.Column="0">
+        <!-- Barra Lateral -->
+        <Border Grid.Column="0" Background="{StaticResource PrimaryDarkBrush}" CornerRadius="12,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="71*"/>
+                    <ColumnDefinition Width="169*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-            <!-- Fondo base -->
-            <Grid Background="#133526">
+                <!-- Logo -->
+                <StackPanel Grid.Row="0" Margin="24,28,24,222" Grid.ColumnSpan="2">
+                    <TextBlock Text="🌿 Zenu" FontSize="26" FontWeight="Bold"
+                   Foreground="White" FontFamily="Segoe UI"/>
+                    <TextBlock Text="Prepárate, progresa, alcanza&#x0a;tu mejor versión."
+                   FontSize="11" Foreground="{StaticResource SidebarTextBrush}"
+                   LineHeight="18" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
 
-                <!-- Textura encima -->
-                <Grid>
+                <!-- Navigation -->
+                <StackPanel Margin="12,129,12,0" Grid.ColumnSpan="2" Grid.RowSpan="2">
+                    <!-- Active item -->
+                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnInicio" Click="btnInicio_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⌂" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Inicio" FontSize="14" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
 
+                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnSimulacros" Click="btnSimulacros_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📋" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Simulacros" FontSize="14" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
 
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
+                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnResultados" Click="btnResultados_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Resultados" FontSize="14" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
 
-                    <!-- Imagen -->
-                    <Image Grid.Row="0"
-                           Margin="74,23,74,23"
-                           Source="/iconDemo_3.png"/>
+                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnChat" Click="btnChat_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📝" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Chat" FontSize="14" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
 
-                    <!-- Botones -->
-                    <StackPanel Grid.Row="1">
-                        <Label Content="Principal" FontSize="14" Foreground="#ECFDF5" Margin="10,0,0,0"/>
-                        <Button Content="Inicio" Style="{StaticResource BotonHover}" AutomationProperties.Name="btnInicio" Click="btnInicio_Click"/>
-                        <Button Content="Simulatros" Style="{StaticResource BotonHover}"  AutomationProperties.Name="btnSimulatros" Click="btnSimulatros_Click"/>
-                        <Button Content="Resultados" Style="{StaticResource BotonHover}"  AutomationProperties.Name="btnResultados" Click="btnResultados_Click"/>
-                        <Button Content="Chat" Style="{StaticResource BotonHover}"  AutomationProperties.Name="btnChat" Click="btnChat_Click"/>
-                        <Label Content="Areas" FontSize="14" Foreground="#ECFDF5" Margin="10,0,0,0"/>
-                        <Button Content="Matemáticas" Style="{StaticResource BotonHover}"  AutomationProperties.Name="btnMatematicas" Click="btnMatematicas_Click"/>
-                        <Button Content="Lectura Crítica" Style="{StaticResource BotonHover}"  AutomationProperties.Name="btnLectura" Click="btnLectura_Click" />
-                        <Button Content="Ciencias naturales" Style="{StaticResource BotonHover}" AutomationProperties.Name="btnCienNaturales" Click="btnCienNaturales_Click" />
-                        <Button Content="Ciencias Sociales" Style="{StaticResource BotonHover}" AutomationProperties.Name="btnCienSociales" Click="btnCienSociales_Click" />
-                        <Button Content="Inglés" Style="{StaticResource BotonHover}"  AutomationProperties.Name="btnIngles" Click="btnIngles_Click"/>
-                    </StackPanel>
+                </StackPanel>
 
+                <!-- User profile -->
+                <Border Grid.Row="2" Margin="12,0,12,20" Padding="12" CornerRadius="10"
+            Background="#2A4A36" Grid.ColumnSpan="2">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <!-- Botón abajo -->
-                    <Button Grid.Row="2"
-                    Content="Configuración"
-                    Style="{StaticResource BotonHover}"
-                    Margin="15,15,15,15"
-                    />
+                        <!-- Avatar -->
+                        <Border Grid.Column="0" Width="38" Height="38" CornerRadius="19"
+                    Background="{StaticResource AccentGreenBrush}">
+                            <TextBlock Text="{Binding UserInitials, Mode=OneWay}" Foreground="White"
+                           FontSize="13" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
 
-                </Grid>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding UserName, Mode=OneWay}" Foreground="White"
+                           FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding UserRole, Mode=OneWay}" Foreground="{StaticResource SidebarTextBrush}"
+                           FontSize="11"/>
+                        </StackPanel>
 
+                        <TextBlock Grid.Column="2" Text="⌃" Foreground="{StaticResource SidebarTextBrush}"
+                       VerticalAlignment="Center" FontSize="14"/>
+                    </Grid>
+                </Border>
             </Grid>
+        </Border>
+
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Barra con los botones de pagina Window-->
+            <Grid Grid.Row="0" Background="{StaticResource BackgroundBrush}"
+                      MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                VerticalAlignment="Center" Margin="0,0,16,0">
+                    <Button Content="─" Width="28" Height="28" FontSize="14"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Click="MinimizeButton_Click" Cursor="Hand"/>
+                    <Button Content="□" Width="28" Height="28" FontSize="14"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Click="MaximizeButton_Click" Cursor="Hand"/>
+                    <Button Content="✕" Width="28" Height="28" FontSize="14"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Click="CloseButton_Click" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Zona principal -->
+            <Frame x:Name="MainFrame"
+            Grid.Row="1"
+            NavigationUIVisibility="Hidden"
+            Background="{StaticResource BackgroundBrush}"/>
+
         </Grid>
 
-        <!-- Zona principal -->
-        <Frame x:Name="MainFrame"
-       Grid.Column="1"
-       NavigationUIVisibility="Hidden"
-       Background="#F1FFF9"/>
     </Grid>
+
 </Window>
