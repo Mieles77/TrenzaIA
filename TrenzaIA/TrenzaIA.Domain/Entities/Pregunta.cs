@@ -5,7 +5,7 @@ namespace TrenzaIA.Domain.Entities
     public class Pregunta : BaseEntity, IEntity
     {
         public int SubtemaId { get; set; }
-        public Subtema Subtema { get; set; }
+        public Subtema? Subtema { get; set; }
         public string Enunciado { get; set; }
         public string justificacion { get; set; }
 
