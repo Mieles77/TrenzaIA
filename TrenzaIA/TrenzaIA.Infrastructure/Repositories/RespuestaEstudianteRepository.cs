@@ -19,5 +19,16 @@ namespace TrenzaIA.Infrastructure.Repositories
 
             return respuestaEstudiante?.Opcion;
         }
+
+        public async Task<IEnumerable<RespuestaEstudiante>> GetRespuestaBySimulacroIdAsync(int simulacroId)
+        {
+            return await _context.RespuestasEstudiantes.Where(re => re.SimulacroId == simulacroId).ToListAsync();
+        }
+
+        public async Task<RespuestaEstudiante> GetRespuestaByPreguntaByPreguntaIdAndUsuarioIdAsync(int preguntaId, int usuarioId)
+        {
+            return await _context.RespuestasEstudiantes
+                .FirstOrDefaultAsync(re => re.PreguntaId == preguntaId && re.UsuarioId == usuarioId);
+        }
     }
 }

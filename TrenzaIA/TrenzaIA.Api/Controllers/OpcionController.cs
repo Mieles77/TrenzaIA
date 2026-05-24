@@ -1,5 +1,6 @@
 using TrenzaIA.Domain.Entities;
 using TrenzaIA.Application.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 namespace TrenzaIA.Api.Controllers
 {
@@ -9,6 +10,18 @@ namespace TrenzaIA.Api.Controllers
         public OpcionController(IOpcionRepository repository) : base(repository)
         {
            _repository = repository; 
+        }
+
+        [HttpGet]
+        [Route("pregunta/{preguntaId}")]
+        public async Task<IActionResult> GetByPreguntaId(int preguntaId)
+        {
+            var opciones = await _repository.GetByPreguntaIdAsync(preguntaId);
+            if (opciones == null || !opciones.Any())
+            {
+                return NotFound();
+            }
+            return Ok(opciones);
         }
     }
 }
