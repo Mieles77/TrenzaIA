@@ -15,5 +15,11 @@ namespace TrenzaIA.Infrastructure.Repositories
         {
             return await _context.Subtemas.Where(s => s.MateriaId == materiaId).ToListAsync();
         }
+
+        public async Task<Materia> GetMateriaBySubtemaIdAsync(int subtemaId)
+        {
+            var subtema = await _context.Subtemas.Include(s => s.Materia).FirstOrDefaultAsync(s => s.Id == subtemaId);
+            return subtema?.Materia;
+        }
     }
 }

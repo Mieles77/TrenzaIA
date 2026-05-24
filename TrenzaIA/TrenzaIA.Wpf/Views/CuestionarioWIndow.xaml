@@ -110,6 +110,18 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- ══ LOADING OVERLAY ══ -->
+        <Border Grid.RowSpan="3" Panel.ZIndex="100"
+                Background="#F5F0E8"
+                Visibility="{Binding EstaCargando, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="⏳" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                <TextBlock Text="{Binding MensajeCarga}"
+                           FontFamily="Segoe UI" FontSize="16"
+                           Foreground="#5C4420" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
         <!-- ══ HEADER ══ -->
         <Border Grid.Row="0" Background="White"
                 BorderBrush="#E8E0D0" BorderThickness="0,0,0,1"

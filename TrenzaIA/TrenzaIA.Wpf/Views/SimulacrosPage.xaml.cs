@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,6 +21,9 @@ namespace TrenzaIA.Wpf
     /// </summary>
     public partial class SimulacrosPage : Page
     {
+        // TODO: obtener estos IDs del sistema de sesión/login cuando esté disponible
+        private int _usuarioId = 1;
+
         public SimulacrosPage()
         {
             InitializeComponent();
@@ -28,13 +31,18 @@ namespace TrenzaIA.Wpf
 
         private void AbrirModal_Click(object sender, RoutedEventArgs e)
         {
-            SimulacroWindow simulacroWindow = new SimulacroWindow();
-            simulacroWindow.ShowDialog ();
-
+            // Abre la ventana del cuestionario con un simulacro por defecto
+            // TODO: implementar flujo de creación de simulacro antes de abrir
+            var simulacroWindow = new SimulacroWindow(simulacroId: 1, usuarioId: _usuarioId);
+            simulacroWindow.ShowDialog();
         }
+
         // Botón "Iniciar simulacro" de la tarjeta pendiente
         private void IniciarSimulacro_Click(object sender, RoutedEventArgs e)
         {
+            // TODO: obtener el simulacroId del item seleccionado cuando se implemente la lista dinámica
+            var simulacroWindow = new SimulacroWindow(simulacroId: 1, usuarioId: _usuarioId);
+            simulacroWindow.ShowDialog();
         }
 
         // Overlay y cancelar — ya no se usan (los maneja el dialog)

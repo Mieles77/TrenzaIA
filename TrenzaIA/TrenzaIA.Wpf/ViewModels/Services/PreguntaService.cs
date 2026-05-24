@@ -50,5 +50,21 @@ namespace TrenzaIA.Wpf.ViewModels.Services
                 return new Pregunta();
             }
         }
+
+        public async Task<List<Pregunta>> ObtenerPreguntas()
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync("Pregunta");
+                response.EnsureSuccessStatusCode();
+                var preguntas = await response.Content.ReadFromJsonAsync<List<Pregunta>>();
+                return preguntas ?? new List<Pregunta>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener preguntas: {ex.Message}");
+                return new List<Pregunta>();
+            }
+        }
     }
 }

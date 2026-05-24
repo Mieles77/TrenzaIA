@@ -66,5 +66,21 @@ namespace TrenzaIA.Wpf.ViewModels.Services
                 return new List<Subtema>();
             }
         }
+
+        public async Task<Materia> ObtenerMateriaPorSubtemaId(int subtemaId)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"Subtema/{subtemaId}/materia");
+                response.EnsureSuccessStatusCode();
+                var materia = await response.Content.ReadFromJsonAsync<Materia>();
+                return materia ?? new Materia();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener materia por subtema ID: {ex.Message}");
+                return new Materia();
+            }
+        }
     }
 }

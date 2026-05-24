@@ -14,9 +14,9 @@ namespace TrenzaIA.Wpf.ViewModels.Services
     {
         private readonly HttpClient _httpClient;
 
-        public SimulacroService(HttpClient httpClient)
+        public SimulacroService()
         {
-            _httpClient = httpClient;
+            _httpClient = new HttpClient { BaseAddress = new Uri("http://localhost:5121/api/") };
         }
         public async Task<List<Simulacro>> GetSimulacrosByUsuarioIdAsync(int usuarioId)
         {
