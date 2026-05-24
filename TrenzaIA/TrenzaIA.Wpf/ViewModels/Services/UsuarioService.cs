@@ -37,7 +37,7 @@ namespace TrenzaIA.Wpf.ViewModels.Services
         {
             try
             {
-                var response = await _httpClient.PostAsJsonAsync("Usuario", usuario);
+                var response = await _httpClient.PostAsJsonAsync("Usuario/login", usuario);
                 return response.IsSuccessStatusCode;
             }
             catch (Exception ex)
