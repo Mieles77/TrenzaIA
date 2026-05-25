@@ -24,9 +24,17 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Imagenes\hat.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Model\" />
     <Folder Include="ViewModel\" />
     <Folder Include="View\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Imagenes\hat.png" />
   </ItemGroup>
 
 </Project>

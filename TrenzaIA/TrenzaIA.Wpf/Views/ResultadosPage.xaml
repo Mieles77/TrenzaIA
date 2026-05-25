@@ -106,27 +106,26 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="1"/>
-                                <ColumnDefinition Width="32"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="13"/>
+                                <ColumnDefinition Width="72"/>
+                                <ColumnDefinition Width="13"/>
                             </Grid.ColumnDefinitions>
                             <!-- Correctas -->
-                            <StackPanel Grid.Column="0" HorizontalAlignment="Right">
+                            <StackPanel HorizontalAlignment="Center" Width="63">
                                 <TextBlock Text="CORRECTAS" FontSize="10"
                                Foreground="{StaticResource LightGreenBrush}"
-                               FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                               FontWeight="SemiBold" HorizontalAlignment="Right" Width="63"/>
                                 <TextBlock Text="67" FontSize="36" FontWeight="Bold"
-                               Foreground="{StaticResource AccentGreenBrush}"
-                               HorizontalAlignment="Right"/>
+                               Foreground="{StaticResource AccentGreenBrush}" Width="40"/>
                             </StackPanel>
                             <!-- Separador -->
-                            <Rectangle Grid.Column="1" Width="1" Margin="0,4"
-                           VerticalAlignment="Stretch" Opacity="0.25"
+                            <Rectangle Grid.Column="1" Margin="0,4,0,4" Opacity="0.25"
                            Fill="{StaticResource LightGreenBrush}"/>
                             <!-- Incorrectas -->
-                            <StackPanel Grid.Column="3" HorizontalAlignment="Right">
+                            <StackPanel Grid.Column="3" HorizontalAlignment="Center" Width="66">
                                 <TextBlock Text="INCORRECTAS" FontSize="10"
                                Foreground="{StaticResource LightGreenBrush}"
-                               FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                               FontWeight="SemiBold" HorizontalAlignment="Right" Width="65"/>
                                 <TextBlock Text="23" FontSize="36" FontWeight="Bold"
                                Foreground="#F09595" HorizontalAlignment="Right"/>
                             </StackPanel>
@@ -134,7 +133,7 @@
                     </StackPanel>
                 </Grid>
             </Border>
-            
+
             <!-- ── Tarjetas de área (2 filas x 3 col) ── -->
             <Grid Grid.Row="4">
                 <Grid.ColumnDefinitions>
@@ -264,7 +263,7 @@
                     </StackPanel>
                 </Border>
             </Grid>
-            
+
         </Grid>
     </ScrollViewer>
 </Page>
