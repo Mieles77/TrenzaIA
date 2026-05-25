@@ -25,6 +25,7 @@ namespace TrenzaIA.Wpf
             Resources.Add("DotColorConverter", new DotColorConverter());
             Resources.Add("DotSizeConverter", new DotSizeConverter());
             Resources.Add("ProgresoWidthConverter", new ProgresoWidthConverter());
+            Resources.Add("MessageTemplateSelector", new MessageTemplateSelector());
         }
     }
 }

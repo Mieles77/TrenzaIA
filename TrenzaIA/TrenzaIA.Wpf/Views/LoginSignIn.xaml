@@ -253,13 +253,13 @@
                                    Margin="0,0,0,50"/>
 
                         <!-- Feature Pills -->
-                        <StackPanel >
+                        <StackPanel>
                             <Border CornerRadius="20" Padding="14,8" HorizontalAlignment="Center">
                                 <Border.Background>
                                     <SolidColorBrush Color="#18FFFFFF"/>
                                 </Border.Background>
-                                <StackPanel Orientation="Horizontal" >
-                                    <TextBlock Text="✓" Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="✓ " Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
                                     <TextBlock Text="Acceso seguro y encriptado" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
                                 </StackPanel>
                             </Border>
@@ -267,8 +267,8 @@
                                 <Border.Background>
                                     <SolidColorBrush Color="#18FFFFFF"/>
                                 </Border.Background>
-                                <StackPanel Orientation="Horizontal" >
-                                    <TextBlock Text="✓" Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="✓ " Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
                                     <TextBlock Text="Gestión de sesiones activa" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
                                 </StackPanel>
                             </Border>
@@ -277,7 +277,7 @@
                                     <SolidColorBrush Color="#18FFFFFF"/>
                                 </Border.Background>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="✓" Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
+                                    <TextBlock Text="✓ " Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
                                     <TextBlock Text="Verificación en dos pasos" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
                                 </StackPanel>
                             </Border>
@@ -312,7 +312,9 @@
                         </Button>
                     </Border>
 
-                    <!-- LOGIN PANEL -->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- LOGIN PANEL                                      -->
+                    <!-- ═══════════════════════════════════════════════ -->
                     <StackPanel x:Name="LoginPanel"
                                 VerticalAlignment="Center"
                                 Margin="60,0,60,0"
@@ -337,7 +339,12 @@
                                    Margin="2,0,0,8"/>
                         <TextBox x:Name="LoginEmail"
                                  Style="{StaticResource ModernTextBox}"
-                                 Margin="0,0,0,20"/>
+                                 Margin="0,0,0,4"/>
+                        <TextBlock x:Name="LoginEmailError"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="#E24B4A"
+                                   Visibility="Collapsed"
+                                   Margin="4,0,0,12"/>
 
                         <!-- Password -->
                         <TextBlock Text="CONTRASEÑA"
@@ -347,7 +354,12 @@
                                    Margin="2,0,0,8"/>
                         <PasswordBox x:Name="LoginPassword"
                                      Style="{StaticResource ModernPasswordBox}"
-                                     Margin="0,0,0,12"/>
+                                     Margin="0,0,0,4"/>
+                        <TextBlock x:Name="LoginPasswordError"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="#E24B4A"
+                                   Visibility="Collapsed"
+                                   Margin="4,0,0,4"/>
 
                         <!-- Forgot Password -->
                         <Button Content="¿Olvidaste tu contraseña?"
@@ -386,8 +398,8 @@
                             <Border Grid.Column="0" Height="1" Background="#DDF0E6" VerticalAlignment="Center"/>
                             <Border Grid.Column="1" CornerRadius="12" BorderThickness="1.5" BorderBrush="#DDF0E6"
                                     Background="White" Height="44" Cursor="Hand">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" >
-                                    <TextBlock Text="G" FontFamily="Segoe UI Black" FontSize="16" Foreground="#34A853"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="G " FontFamily="Segoe UI Black" FontSize="16" Foreground="#34A853"/>
                                     <TextBlock Text="Google" FontFamily="Segoe UI Semibold" FontSize="13" Foreground="#0D2B1A"/>
                                 </StackPanel>
                             </Border>
@@ -405,7 +417,9 @@
                         </StackPanel>
                     </StackPanel>
 
-                    <!-- REGISTER PANEL -->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- REGISTER PANEL                                   -->
+                    <!-- ═══════════════════════════════════════════════ -->
                     <StackPanel x:Name="RegisterPanel"
                                 VerticalAlignment="Center"
                                 Margin="60,0,60,0"
@@ -423,7 +437,7 @@
                                    Margin="0,0,0,30"/>
 
                         <!-- Name Row -->
-                        <Grid Margin="0,0,0,16">
+                        <Grid Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
                                 <ColumnDefinition Width="12"/>
@@ -434,35 +448,60 @@
                                            FontFamily="Segoe UI Semibold" FontSize="10"
                                            Foreground="#6B9E82" Margin="2,0,0,6"/>
                                 <TextBox x:Name="RegFirstName" Style="{StaticResource ModernTextBox}"/>
+                                <TextBlock x:Name="RegFirstNameError"
+                                           FontFamily="Segoe UI" FontSize="11"
+                                           Foreground="#E24B4A"
+                                           Visibility="Collapsed"
+                                           Margin="4,2,0,0"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="APELLIDO"
                                            FontFamily="Segoe UI Semibold" FontSize="10"
                                            Foreground="#6B9E82" Margin="2,0,0,6"/>
                                 <TextBox x:Name="RegLastName" Style="{StaticResource ModernTextBox}"/>
+                                <TextBlock x:Name="RegLastNameError"
+                                           FontFamily="Segoe UI" FontSize="11"
+                                           Foreground="#E24B4A"
+                                           Visibility="Collapsed"
+                                           Margin="4,2,0,0"/>
                             </StackPanel>
                         </Grid>
 
                         <!-- Email -->
                         <TextBlock Text="CORREO ELECTRÓNICO"
                                    FontFamily="Segoe UI Semibold" FontSize="10"
-                                   Foreground="#6B9E82" Margin="2,0,0,6"/>
-                        <TextBox x:Name="RegEmail" Style="{StaticResource ModernTextBox}" Margin="0,0,0,16"/>
+                                   Foreground="#6B9E82" Margin="2,12,0,6"/>
+                        <TextBox x:Name="RegEmail" Style="{StaticResource ModernTextBox}" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="RegEmailError"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="#E24B4A"
+                                   Visibility="Collapsed"
+                                   Margin="4,0,0,8"/>
 
                         <!-- Password -->
                         <TextBlock Text="CONTRASEÑA"
                                    FontFamily="Segoe UI Semibold" FontSize="10"
                                    Foreground="#6B9E82" Margin="2,0,0,6"/>
-                        <PasswordBox x:Name="RegPassword" Style="{StaticResource ModernPasswordBox}" Margin="0,0,0,16"/>
+                        <PasswordBox x:Name="RegPassword" Style="{StaticResource ModernPasswordBox}" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="RegPasswordError"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="#E24B4A"
+                                   Visibility="Collapsed"
+                                   Margin="4,0,0,8"/>
 
                         <!-- Confirm Password -->
                         <TextBlock Text="CONFIRMAR CONTRASEÑA"
                                    FontFamily="Segoe UI Semibold" FontSize="10"
                                    Foreground="#6B9E82" Margin="2,0,0,6"/>
-                        <PasswordBox x:Name="RegConfirmPassword" Style="{StaticResource ModernPasswordBox}" Margin="0,0,0,16"/>
+                        <PasswordBox x:Name="RegConfirmPassword" Style="{StaticResource ModernPasswordBox}" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="RegConfirmPasswordError"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="#E24B4A"
+                                   Visibility="Collapsed"
+                                   Margin="4,0,0,8"/>
 
                         <!-- Terms -->
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,4">
                             <CheckBox x:Name="AcceptTerms" VerticalAlignment="Center" Margin="0,0,8,0">
                                 <CheckBox.Style>
                                     <Style TargetType="CheckBox">
@@ -475,11 +514,16 @@
                                 <Run Text="Términos y Condiciones" Foreground="#1A7A4A" FontWeight="SemiBold"/>
                             </TextBlock>
                         </StackPanel>
+                        <TextBlock x:Name="RegTermsError"
+                                   FontFamily="Segoe UI" FontSize="11"
+                                   Foreground="#E24B4A"
+                                   Visibility="Collapsed"
+                                   Margin="4,0,0,12"/>
 
                         <!-- Register Button -->
                         <Button Content="Crear Cuenta"
                                 Style="{StaticResource PrimaryButton}"
-                                Margin="0,0,0,20"
+                                Margin="0,16,0,20"
                                 Click="Register_Click"/>
 
                         <!-- Switch to Login -->

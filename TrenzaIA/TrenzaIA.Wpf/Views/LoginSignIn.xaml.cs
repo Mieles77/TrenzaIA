@@ -1,57 +1,40 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using TrenzaIA.Wpf.Helpers;
 
 namespace TrenzaIA.Wpf.Views
 {
-    /// <summary>
-    /// Lógica de interacción para LoginSignIn.xaml
-    /// </summary>
     public partial class LoginSignIn : Window
     {
-        public LoginSignIn()
-        {
-            InitializeComponent();
-        }
+        public LoginSignIn() => InitializeComponent();
+
+        // ─── Barra de título ─────────────────────────────────────────────────────
+
         private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (e.ClickCount == 2)
-            {
                 WindowState = WindowState == WindowState.Maximized
-                    ? WindowState.Normal
-                    : WindowState.Maximized;
-            }
+                    ? WindowState.Normal : WindowState.Maximized;
             else
-            {
                 DragMove();
-            }
         }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
         // ─── Panel Switching ─────────────────────────────────────────────────────
 
         private void ShowRegister_Click(object sender, RoutedEventArgs e)
         {
+            ClearLoginErrors();
             LoginPanel.Visibility = Visibility.Collapsed;
             RegisterPanel.Visibility = Visibility.Visible;
         }
 
         private void ShowLogin_Click(object sender, RoutedEventArgs e)
         {
+            ClearRegisterErrors();
             RegisterPanel.Visibility = Visibility.Collapsed;
             LoginPanel.Visibility = Visibility.Visible;
         }
@@ -60,19 +43,28 @@ namespace TrenzaIA.Wpf.Views
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
+            ClearLoginErrors();
+            bool hasError = false;
+
             string email = LoginEmail.Text.Trim();
             string password = LoginPassword.Password;
 
-            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            if (!AutoValidador.IsValidEmail(email))
             {
-                ShowMessage("Por favor, completa todos los campos.", isError: true);
-                return;
+                SetError(LoginEmailError, "Ingresa un correo electrónico válido.");
+                hasError = true;
             }
 
+            if (string.IsNullOrEmpty(password))
+            {
+                SetError(LoginPasswordError, "La contraseña no puede estar vacía.");
+                hasError = true;
+            }
+
+            if (hasError) return;
+
             // TODO: Conectar con tu lógica de autenticación real
-            // Simulación de login exitoso
-            ShowMessage($"¡Bienvenido, {email}! Sesión iniciada correctamente.", isError: false);
-            var barraLateral   = new BarraLateral();
+            var barraLateral = new BarraLateral();
             barraLateral.Show();
             Close();
         }
@@ -81,33 +73,54 @@ namespace TrenzaIA.Wpf.Views
 
         private void Register_Click(object sender, RoutedEventArgs e)
         {
+            ClearRegisterErrors();
+            bool hasError = false;
+
             string firstName = RegFirstName.Text.Trim();
             string lastName = RegLastName.Text.Trim();
             string email = RegEmail.Text.Trim();
             string password = RegPassword.Password;
             string confirm = RegConfirmPassword.Password;
 
-            if (string.IsNullOrEmpty(firstName) || string.IsNullOrEmpty(lastName) ||
-                string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrWhiteSpace(firstName))
             {
-                ShowMessage("Por favor, completa todos los campos.", isError: true);
-                return;
+                SetError(RegFirstNameError, "Ingresa tu nombre.");
+                hasError = true;
             }
 
-            if (password != confirm)
+            if (string.IsNullOrWhiteSpace(lastName))
             {
-                ShowMessage("Las contraseñas no coinciden.", isError: true);
-                return;
+                SetError(RegLastNameError, "Ingresa tu apellido.");
+                hasError = true;
             }
 
-            if (!AcceptTerms.IsChecked == true)
+            if (!AutoValidador.IsValidEmail(email))
             {
-                ShowMessage("Debes aceptar los términos y condiciones.", isError: true);
-                return;
+                SetError(RegEmailError, "Ingresa un correo electrónico válido.");
+                hasError = true;
             }
+
+            var (passwordOk, passwordMsg) = AutoValidador.ValidatePassword(password);
+            if (!passwordOk)
+            {
+                SetError(RegPasswordError, passwordMsg);
+                hasError = true;
+            }
+            else if (password != confirm)
+            {
+                SetError(RegConfirmPasswordError, "Las contraseñas no coinciden.");
+                hasError = true;
+            }
+
+            if (AcceptTerms.IsChecked != true)
+            {
+                SetError(RegTermsError, "Debes aceptar los términos y condiciones.");
+                hasError = true;
+            }
+
+            if (hasError) return;
 
             // TODO: Conectar con tu lógica de registro real
-            ShowMessage($"¡Cuenta creada para {firstName}! Ya puedes iniciar sesión.", isError: false);
             ShowLogin_Click(sender, e);
         }
 
@@ -115,17 +128,41 @@ namespace TrenzaIA.Wpf.Views
 
         private void ForgotPassword_Click(object sender, RoutedEventArgs e)
         {
-            ShowMessage("Función de recuperación próximamente.", isError: false);
+            string email = LoginEmail.Text.Trim();
+
+            if (!AutoValidador.IsValidEmail(email))
+            {
+                SetError(LoginEmailError, "Ingresa tu correo antes de recuperar la contraseña.");
+                return;
+            }
+
+            // TODO: Enviar email de recuperación
+            MessageBox.Show($"Se envió un correo de recuperación a {email}.",
+                "Recuperar contraseña", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        // ─── Helper ──────────────────────────────────────────────────────────────
+        // ─── Helpers ─────────────────────────────────────────────────────────────
 
-        private void ShowMessage(string message, bool isError)
+        private static void SetError(TextBlock block, string message)
         {
-            MessageBox.Show(message,
-                isError ? "Error" : "GreenAuth",
-                MessageBoxButton.OK,
-                isError ? MessageBoxImage.Warning : MessageBoxImage.Information);
+            block.Text = message;
+            block.Visibility = Visibility.Visible;
+        }
+
+        private void ClearLoginErrors()
+        {
+            LoginEmailError.Visibility = Visibility.Collapsed;
+            LoginPasswordError.Visibility = Visibility.Collapsed;
+        }
+
+        private void ClearRegisterErrors()
+        {
+            RegFirstNameError.Visibility = Visibility.Collapsed;
+            RegLastNameError.Visibility = Visibility.Collapsed;
+            RegEmailError.Visibility = Visibility.Collapsed;
+            RegPasswordError.Visibility = Visibility.Collapsed;
+            RegConfirmPasswordError.Visibility = Visibility.Collapsed;
+            RegTermsError.Visibility = Visibility.Collapsed;
         }
     }
 }

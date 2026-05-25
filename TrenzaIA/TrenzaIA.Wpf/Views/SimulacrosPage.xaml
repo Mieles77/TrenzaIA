@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TrenzaIA.Wpf"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="860" d:DesignWidth="1100"
       Title="SimulacrosPage">
     <Page.Resources>
 
@@ -55,7 +55,7 @@
                            FontSize="13" Foreground="#6B7280" Margin="0,4,0,0"/>
                 </StackPanel>
                 <Button Grid.Column="1" Content="+ Crear simulacro"
-                    Style="{StaticResource GreenButton}" VerticalAlignment="Center" Click="AbrirModal_Click"/>
+                    Style="{StaticResource GreenButton}" VerticalAlignment="Center" Click="AbrirCrearCuestionario_Click"/>
             </Grid>
 
             <!-- ── PENDIENTES ── -->
@@ -91,7 +91,7 @@
 
                     <!-- Action -->
                     <Button Grid.Column="2" Content="Iniciar simulacro"
-                        Style="{StaticResource GreenButton}" VerticalAlignment="Center" Click="IniciarSimulacro_Click"/>
+                        Style="{StaticResource GreenButton}" VerticalAlignment="Center" Click="AbrirIniciarCuestionario_Click"/>
                 </Grid>
             </Border>
 

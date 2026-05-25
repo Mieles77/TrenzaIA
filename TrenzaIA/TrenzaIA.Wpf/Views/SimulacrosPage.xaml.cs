@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using TrenzaIA.Wpf.Overlay;
 using TrenzaIA.Wpf.Views;
 
 namespace TrenzaIA.Wpf
@@ -22,37 +23,28 @@ namespace TrenzaIA.Wpf
     public partial class SimulacrosPage : Page
     {
         // TODO: obtener estos IDs del sistema de sesión/login cuando esté disponible
-        private int _usuarioId = 1;
+
 
         public SimulacrosPage()
         {
             InitializeComponent();
         }
 
-        private void AbrirModal_Click(object sender, RoutedEventArgs e)
+        private void AbrirCrearCuestionario_Click(object sender, RoutedEventArgs e)
         {
-            // Abre la ventana del cuestionario con un simulacro por defecto
-            // TODO: implementar flujo de creación de simulacro antes de abrir
-            var simulacroWindow = new SimulacroWindow(simulacroId: 1, usuarioId: _usuarioId);
-            simulacroWindow.ShowDialog();
+
+            var ventana = Window.GetWindow(this);
+            OverlayService.AbrirCrearCuestionario(ventana);
         }
 
-        // Botón "Iniciar simulacro" de la tarjeta pendiente
-        private void IniciarSimulacro_Click(object sender, RoutedEventArgs e)
+        // Botón "Iniciar cuestionario" de la tarjeta pendiente
+        private void AbrirIniciarCuestionario_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: obtener el simulacroId del item seleccionado cuando se implemente la lista dinámica
-            var simulacroWindow = new SimulacroWindow(simulacroId: 1, usuarioId: _usuarioId);
-            simulacroWindow.ShowDialog();
-        }
 
-        // Overlay y cancelar — ya no se usan (los maneja el dialog)
-        private void Overlay_MouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e) { }        
-        private void Cancelar_Click(object sender, RoutedEventArgs e) { }
-        private void CancelarIniciar_Click(object sender, RoutedEventArgs e) { }
-        private void BtnTemporizador_Click(object sender, RoutedEventArgs e) { }
-        private void BtnSinLimite_Click(object sender, RoutedEventArgs e) { }
-        private void CrearSimulacro_Click(object sender, RoutedEventArgs e) { }
-        private void Comenzar_Click(object sender, RoutedEventArgs e) { }
+            var ventana = Window.GetWindow(this);
+            OverlayService.AbrirIniciarCuestionario(ventana, numeroSiguiente: 9);
+
+        }
        
     }
 
