@@ -1,14 +1,34 @@
 ﻿using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 using TrenzaIA.Wpf.Helpers;
+using TrenzaIA.Wpf.ViewModels.Login;
 
 namespace TrenzaIA.Wpf.Views
 {
     public partial class LoginSignIn : Window
     {
-        public LoginSignIn() => InitializeComponent();
+        private readonly LoginViewModel _vm;
+
+        public LoginSignIn()
+        {
+            InitializeComponent();
+            _vm = new LoginViewModel();
+            DataContext = _vm;
+
+            _vm.LoginExitoso += () =>
+            {
+                var barraLateral = new BarraLateral();
+                barraLateral.Show();
+                Close();
+            };
+
+            _vm.RegistroExitoso += () =>
+            {
+                MessageBox.Show("¡Cuenta creada correctamente! Ya puedes iniciar sesión.",
+                    "Registro exitoso", MessageBoxButton.OK, MessageBoxImage.Information);
+                ShowLogin_Click(null, null);
+            };
+        }
 
         // ─── Barra de título ─────────────────────────────────────────────────────
 
@@ -41,7 +61,7 @@ namespace TrenzaIA.Wpf.Views
 
         // ─── Login ───────────────────────────────────────────────────────────────
 
-        private void Login_Click(object sender, RoutedEventArgs e)
+        private async void Login_Click(object sender, RoutedEventArgs e)
         {
             ClearLoginErrors();
             bool hasError = false;
@@ -63,15 +83,19 @@ namespace TrenzaIA.Wpf.Views
 
             if (hasError) return;
 
-            // TODO: Conectar con tu lógica de autenticación real
-            var barraLateral = new BarraLateral();
-            barraLateral.Show();
-            Close();
+            if (sender is System.Windows.Controls.Button btn) btn.IsEnabled = false;
+
+            await _vm.IniciarSesionAsync(email, password);
+
+            if (!string.IsNullOrEmpty(_vm.LoginError))
+                SetError(LoginEmailError, _vm.LoginError);
+
+            if (sender is System.Windows.Controls.Button btn2) btn2.IsEnabled = true;
         }
 
         // ─── Register ────────────────────────────────────────────────────────────
 
-        private void Register_Click(object sender, RoutedEventArgs e)
+        private async void Register_Click(object sender, RoutedEventArgs e)
         {
             ClearRegisterErrors();
             bool hasError = false;
@@ -120,8 +144,15 @@ namespace TrenzaIA.Wpf.Views
 
             if (hasError) return;
 
-            // TODO: Conectar con tu lógica de registro real
-            ShowLogin_Click(sender, e);
+            if (sender is System.Windows.Controls.Button btn) btn.IsEnabled = false;
+
+            string nombreCompleto = $"{firstName} {lastName}";
+            await _vm.RegistrarAsync(nombreCompleto, email, password);
+
+            if (!string.IsNullOrEmpty(_vm.RegisterError))
+                SetError(RegEmailError, _vm.RegisterError);
+
+            if (sender is System.Windows.Controls.Button btn2) btn2.IsEnabled = true;
         }
 
         // ─── Forgot Password ─────────────────────────────────────────────────────
@@ -136,14 +167,14 @@ namespace TrenzaIA.Wpf.Views
                 return;
             }
 
-            // TODO: Enviar email de recuperación
+            // TODO: Enviar email de recuperación vía API
             MessageBox.Show($"Se envió un correo de recuperación a {email}.",
                 "Recuperar contraseña", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         // ─── Helpers ─────────────────────────────────────────────────────────────
 
-        private static void SetError(TextBlock block, string message)
+        private static void SetError(System.Windows.Controls.TextBlock block, string message)
         {
             block.Text = message;
             block.Visibility = Visibility.Visible;

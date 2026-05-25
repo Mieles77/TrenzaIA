@@ -3,8 +3,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using WhatsReport.Application.Interfaces;
-using WhatsReport.Domain.Entities;
+using TrenzaIA.Application.Interfaces;
+using TrenzaIA.Domain.Entities;
 
 namespace TrenzaIA.Api.Controllers
 {
@@ -30,7 +30,7 @@ namespace TrenzaIA.Api.Controllers
             if (string.IsNullOrWhiteSpace(jwtSecret))
                 return StatusCode(500, new { message = "JWT_SECRET no está configurado en las variables de entorno." });
 
-            User? user = null;
+            Usuario? user = null;
 
             if (!string.IsNullOrWhiteSpace(request.CorreoElectronico))
                 user = await _userRepo.GetByEmailAsync(request.CorreoElectronico);
@@ -51,9 +51,9 @@ namespace TrenzaIA.Api.Controllers
             Claim[] claims =
             [
                 new Claim(JwtRegisteredClaimNames.Sub,   user.Id.ToString()),
-                new Claim(JwtRegisteredClaimNames.CorreoElectronico, user.CorreoElectronico),
+                new Claim(JwtRegisteredClaimNames.Email, user.CorreoElectronico),
                 new Claim(JwtRegisteredClaimNames.Jti,   Guid.NewGuid().ToString()),
-                new Claim(ClaimTypes.Nombre,               user.Name)
+                new Claim(ClaimTypes.Name,               user.Nombre)
             ];
 
             var token = new JwtSecurityToken(
@@ -73,9 +73,6 @@ namespace TrenzaIA.Api.Controllers
             });
         }
 
-
-        /// Registra un nuevo usuario. Solo accesible desde el panel de administración (requiere auth).
-        [Microsoft.AspNetCore.Authorization.Authorize]
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequest request)
         {
@@ -88,18 +85,18 @@ namespace TrenzaIA.Api.Controllers
             if (existing is not null)
                 return Conflict(new { message = "Ya existe un usuario con ese email." });
 
-            var user = new User
+            var user = new Usuario
             {
-                Name         = request.Nombre,
-                Email        = request.CorreoElectronico,
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Contraseña)
+                Nombre         = request.Nombre,
+                CorreoElectronico = request.CorreoElectronico,
+                Contraseña = BCrypt.Net.BCrypt.HashPassword(request.Contraseña)
             };
 
-            var created = await _userRepo.CreateAsync(user);
-            return CreatedAtAction(nameof(Login), new { }, new { created.Id, created.Name, created.Email, created.IsAdmin, created.IsActive });
+            await _userRepo.CreateAsync(user);
+            return CreatedAtAction(nameof(Login), new { }, new { user.Id, user.Nombre, user.CorreoElectronico });
         }
     }
 
-    public record LoginRequest(string? Username, string? Email, string Password);
-    public record RegisterRequest(string Nombre, string CorreoElectronico, string Contraseña, string? Role, int? ClientId);
+    public record LoginRequest(string? Nombre, string? CorreoElectronico, string Contraseña);
+    public record RegisterRequest(string Nombre, string CorreoElectronico, string Contraseña);
 }
