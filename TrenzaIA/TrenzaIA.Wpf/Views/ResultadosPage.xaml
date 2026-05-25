@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TrenzaIA.Wpf"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="860" d:DesignWidth="1100"
       Title="ResultadosPage">
     <Page.Resources>
 
@@ -35,18 +35,11 @@
 
             <!-- ── Header ── -->
             <Grid Grid.Row="0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
                 <StackPanel>
                     <TextBlock Text="Resultados — Simulacro #8"
                            FontSize="22" FontWeight="Bold" Foreground="#111827"/>
                     <TextBlock Text="28 de abril de 2025 · 90 min · Todas las áreas"
                            FontSize="13" Foreground="#6B7280" Margin="0,3,0,0"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="Reintentar" Style="{StaticResource GreenButton}"/>
                 </StackPanel>
             </Grid>
 

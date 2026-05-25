@@ -3,20 +3,23 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:TrenzaIA.Wpf"
+      xmlns:local="clr-namespace:TrenzaIA.Wpf.Views"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="860" d:DesignWidth="1100"
       Title="ChatPage">
     <Page.Resources>
+
+        <!-- ===== CONVERTIDOR: muestra el elemento si Role == "user" ===== -->
+        <!-- Agrega en code-behind: BoolToVisibilityConverter y RoleToAlignConverter -->
 
         <!-- Bubble: Bot -->
         <Style x:Key="BotBubble" TargetType="Border">
             <Setter Property="Background" Value="White"/>
             <Setter Property="CornerRadius" Value="4,14,14,14"/>
             <Setter Property="Padding" Value="16,12"/>
-            <Setter Property="MaxWidth" Value="620"/>
+            <Setter Property="MaxWidth" Value="580"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
             <Setter Property="Effect">
                 <Setter.Value>
                     <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.06" Color="#000"/>
@@ -31,15 +34,15 @@
             <Setter Property="Padding" Value="16,12"/>
             <Setter Property="MaxWidth" Value="520"/>
             <Setter Property="HorizontalAlignment" Value="Right"/>
-            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
         </Style>
 
         <!-- Send Button -->
         <Style x:Key="SendButton" TargetType="Button">
             <Setter Property="Background" Value="#C8962A"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Width" Value="48"/>
             <Setter Property="Height" Value="48"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -53,6 +56,9 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter Property="Background" Value="#B07820"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#E5C87A"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -74,9 +80,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                             BorderBrush="{TemplateBinding BorderBrush}"
-                             BorderThickness="{TemplateBinding BorderThickness}"
-                             CornerRadius="20" Padding="{TemplateBinding Padding}">
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="20" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -90,25 +96,98 @@
             </Setter>
         </Style>
 
-        <!-- TextBox Style -->
+        <!-- TextBox Input -->
         <Style x:Key="ChatInput" TargetType="TextBox">
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#111827"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="4,8"/>
+            <Setter Property="Padding" Value="0,0,0,0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
-                        <Border Background="{TemplateBinding Background}"
-                             CornerRadius="12" Padding="14,4">
-                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
-                        </Border>
+                        <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"
+                                      Margin="0" Padding="0"/>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- ===================================================
+             DATA TEMPLATES para cada tipo de mensaje
+             Role: "user" | "assistant" | "typing"
+        =================================================== -->
+
+        <!-- Mensaje del USUARIO -->
+        <DataTemplate x:Key="UserMessageTemplate">
+            <StackPanel Margin="0,0,0,16">
+                <Border Style="{StaticResource UserBubble}">
+                    <TextBlock Text="{Binding Content}"
+                               TextWrapping="Wrap"
+                               FontSize="14"
+                               Foreground="White"
+                               LineHeight="22"/>
+                </Border>
+                <TextBlock Text="{Binding Time}"
+                           FontSize="10" Foreground="#9CA3AF"
+                           HorizontalAlignment="Right"
+                           Margin="0,2,2,0"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- Mensaje del ASISTENTE (bot) -->
+        <DataTemplate x:Key="AssistantMessageTemplate">
+            <StackPanel Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal">
+                    <!-- Avatar ✦ -->
+                    <Border Width="28" Height="28" CornerRadius="14"
+                            Background="#FEF3C7" Margin="0,0,10,0"
+                            VerticalAlignment="Bottom">
+                        <TextBlock Text="✦" FontSize="12" Foreground="#C8962A"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border Style="{StaticResource BotBubble}">
+                        <TextBlock Text="{Binding Content}"
+                                   TextWrapping="Wrap"
+                                   FontSize="14"
+                                   Foreground="#111827"
+                                   LineHeight="22"/>
+                    </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding Time}"
+                           FontSize="10" Foreground="#9CA3AF"
+                           Margin="48,2,0,0"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- Indicador de TYPING (tres puntos animados) -->
+        <DataTemplate x:Key="TypingMessageTemplate">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Border Width="28" Height="28" CornerRadius="14"
+                        Background="#FEF3C7" Margin="0,0,10,0"
+                        VerticalAlignment="Bottom">
+                    <TextBlock Text="✦" FontSize="12" Foreground="#C8962A"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Border Background="White" CornerRadius="4,14,14,14" Padding="16,14">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.06" Color="#000"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="7" Height="7" Fill="#C8962A" Margin="0,0,5,0" Opacity="0.9"/>
+                        <Ellipse Width="7" Height="7" Fill="#C8962A" Margin="0,0,5,0" Opacity="0.6"/>
+                        <Ellipse Width="7" Height="7" Fill="#C8962A" Opacity="0.3"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- Selector de template según Role -->
+        <local:MessageTemplateSelector x:Key="MessageTemplateSelector"
+            UserTemplate="{StaticResource UserMessageTemplate}"
+            AssistantTemplate="{StaticResource AssistantMessageTemplate}"
+            TypingTemplate="{StaticResource TypingMessageTemplate}"/>
 
     </Page.Resources>
 
@@ -117,203 +196,101 @@
             <RowDefinition Height="Auto"/>
             <!-- Top bar -->
             <RowDefinition Height="*"/>
-            <!-- Messages -->
+            <!-- Mensajes -->
             <RowDefinition Height="Auto"/>
             <!-- Chips -->
             <RowDefinition Height="Auto"/>
-            <!-- Input bar -->
+            <!-- Input -->
         </Grid.RowDefinitions>
 
-        <!-- Top bar -->
+        <!-- ===== TOP BAR ===== -->
         <Border Grid.Row="0" Background="White" Padding="24,14"
-                 BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal">
-                    <Border Width="36" Height="36" CornerRadius="18" Background="#FEF3C7"
-                             Margin="0,0,12,0" VerticalAlignment="Center">
-                        <TextBlock Text="✦" FontSize="16" Foreground="#C8962A"
-                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Tutor de Matemáticas" FontSize="14" FontWeight="SemiBold"
-                                    Foreground="#111827"/>
-                        <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="7" Height="7" Fill="#2D8A4E" Margin="0,0,6,0"
-                                      VerticalAlignment="Center"/>
-                            <TextBlock Text="En línea · listo para ayudarte"
-                                        FontSize="11" Foreground="#6B7280" VerticalAlignment="Center"/>
-                        </StackPanel>
+                BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="36" Height="36" CornerRadius="18"
+                        Background="#FEF3C7" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <TextBlock Text="✦" FontSize="16" Foreground="#C8962A"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Profesor de Apoyo"
+                               FontSize="14" FontWeight="SemiBold" Foreground="#111827"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="7" Height="7" Fill="#2D8A4E"
+                                 Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="En línea · listo para ayudarte"
+                                   FontSize="11" Foreground="#6B7280" VerticalAlignment="Center"/>
                     </StackPanel>
                 </StackPanel>
-                <!-- Area selector chips -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#FEF3C7" CornerRadius="6" Padding="10,5" Margin="0,0,6,0"
-                             Cursor="Hand">
-                        <TextBlock Text="Matemáticas" FontSize="11" Foreground="#92400E" FontWeight="SemiBold"/>
-                    </Border>
-                    <Border Background="#F3F4F6" CornerRadius="6" Padding="10,5" Margin="0,0,6,0"
-                             Cursor="Hand">
-                        <TextBlock Text="Lectura crítica" FontSize="11" Foreground="#6B7280"/>
-                    </Border>
-                    <Border Background="#F3F4F6" CornerRadius="6" Padding="10,5" Cursor="Hand">
-                        <TextBlock Text="Inglés" FontSize="11" Foreground="#6B7280"/>
-                    </Border>
-                </StackPanel>
-            </Grid>
+            </StackPanel>
         </Border>
 
-        <!-- Messages scroll area -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                       Padding="28,20" Background="#F5F0E8">
+        <!-- ===== ÁREA DE MENSAJES ===== -->
+        <ScrollViewer x:Name="MessagesScroll"
+                      Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      Padding="28,20,28,8"
+                      Background="#F5F0E8">
             <StackPanel>
 
-                <!-- Bot greeting -->
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                    <Border Width="28" Height="28" CornerRadius="14" Background="#FEF3C7"
-                             Margin="0,0,10,0" VerticalAlignment="Bottom">
-                        <TextBlock Text="✦" FontSize="12" Foreground="#C8962A"
-                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <!-- Placeholder vacío: se oculta en code-behind cuando hay mensajes -->
+                <StackPanel x:Name="EmptyState"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Margin="0,80,0,0">
+                    <Border Width="64" Height="64" CornerRadius="32"
+                            Background="#FEF3C7" HorizontalAlignment="Center"
+                            Margin="0,0,0,16">
+                        <TextBlock Text="✦" FontSize="28" Foreground="#C8962A"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <Border Style="{StaticResource BotBubble}">
-                        <StackPanel>
-                            <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#111827"
-                                        LineHeight="22">
-                                 ¡Hola! Soy tu tutor de <Run FontWeight="SemiBold">Matemáticas</Run> para el ICFES Saber 11. 
-                                 Puedo explicarte temas, resolver ejercicios contigo o preparar simulacros. ¿Por dónde empezamos?
-                            </TextBlock>
-                        </StackPanel>
-                    </Border>
+                    <TextBlock Text="¡Hola! Soy tu tutor de Matemáticas ICFES"
+                               FontSize="15" FontWeight="SemiBold" Foreground="#374151"
+                               HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                    <TextBlock Text="Escribe una pregunta o usa los botones de abajo para empezar"
+                               FontSize="12" Foreground="#6B7280"
+                               HorizontalAlignment="Center" TextAlignment="Center"/>
                 </StackPanel>
-                <TextBlock Text="10:42 am" FontSize="10" Foreground="#9CA3AF"
-                            Margin="48,0,0,20"/>
 
-                <!-- User message -->
-                <Border Style="{StaticResource UserBubble}">
-                    <TextBlock Text="¿Cómo resuelvo ecuaciones cuadráticas con la fórmula general?"
-                                TextWrapping="Wrap" FontSize="14" Foreground="White" LineHeight="22"/>
-                </Border>
-                <TextBlock Text="10:43 am" FontSize="10" Foreground="#9CA3AF"
-                            HorizontalAlignment="Right" Margin="0,0,0,20"/>
-
-                <!-- Bot response with formula -->
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                    <Border Width="28" Height="28" CornerRadius="14" Background="#FEF3C7"
-                             Margin="0,0,10,0" VerticalAlignment="Bottom">
-                        <TextBlock Text="✦" FontSize="12" Foreground="#C8962A"
-                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <Border Style="{StaticResource BotBubble}">
-                        <StackPanel>
-                            <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#111827"
-                                        LineHeight="22" Margin="0,0,0,12">
-                                 ¡Claro! La <Run FontWeight="SemiBold">fórmula cuadrática</Run> (o fórmula general) 
-                                 sirve para resolver cualquier ecuación de la forma <Run FontStyle="Italic">ax² + bx + c = 0</Run>:
-                            </TextBlock>
-
-                            <!-- Formula card -->
-                            <Border Background="#FEF3C7" CornerRadius="8" Padding="16,12" Margin="0,0,0,12">
-                                <StackPanel HorizontalAlignment="Center">
-                                    <TextBlock Text="x = (−b ± √(b² − 4ac)) / 2a"
-                                                FontSize="16" FontWeight="Bold" Foreground="#92400E"
-                                                HorizontalAlignment="Center" FontFamily="Courier New"/>
-                                </StackPanel>
-                            </Border>
-
-                            <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#111827"
-                                        LineHeight="22" Margin="0,0,0,12">
-                                 Donde <Run FontWeight="SemiBold">a</Run>, <Run FontWeight="SemiBold">b</Run> y 
-                                 <Run FontWeight="SemiBold">c</Run> son los coeficientes de la ecuación.
-                                 El término <Run FontStyle="Italic">b² − 4ac</Run> se llama 
-                                 <Run FontWeight="SemiBold">discriminante</Run> (Δ) y nos dice cuántas soluciones hay:
-                            </TextBlock>
-
-                            <!-- Discriminant cases -->
-                            <Border Background="#F9FAFB" CornerRadius="8" Padding="14,10">
-                                <StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                        <Border Width="8" Height="8" CornerRadius="4" Background="#2D8A4E"
-                                                 Margin="0,6,10,0" VerticalAlignment="Top"/>
-                                        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#374151" LineHeight="20">
-                                             <Run FontWeight="SemiBold">Δ &gt; 0</Run><Run> → dos soluciones reales distintas</Run>
-                                        </TextBlock>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                        <Border Width="8" Height="8" CornerRadius="4" Background="#C8962A"
-                                                 Margin="0,6,10,0" VerticalAlignment="Top"/>
-                                        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#374151" LineHeight="20">
-                                             <Run FontWeight="SemiBold">Δ = 0</Run><Run> → una solución real (doble)</Run>
-                                        </TextBlock>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Border Width="8" Height="8" CornerRadius="4" Background="#DC2626"
-                                                 Margin="0,6,10,0" VerticalAlignment="Top"/>
-                                        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#374151" LineHeight="20">
-                                             <Run FontWeight="SemiBold">Δ &lt; 0</Run><Run> → no hay soluciones reales</Run>
-                                        </TextBlock>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
-
-                            <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#111827"
-                                        LineHeight="22" Margin="0,12,0,0">
-                                 ¿Quieres que practiquemos con un <Run FontWeight="SemiBold">ejemplo paso a paso</Run>?
-                            </TextBlock>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-                <TextBlock Text="10:43 am" FontSize="10" Foreground="#9CA3AF"
-                            Margin="48,0,0,20"/>
-
-                <!-- User follow-up -->
-                <Border Style="{StaticResource UserBubble}">
-                    <TextBlock Text="Sí, muéstrame un ejemplo con x² − 5x + 6 = 0"
-                                TextWrapping="Wrap" FontSize="14" Foreground="White" LineHeight="22"/>
-                </Border>
-                <TextBlock Text="10:44 am" FontSize="10" Foreground="#9CA3AF"
-                            HorizontalAlignment="Right" Margin="0,0,0,20"/>
-
-                <!-- Bot typing indicator -->
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                    <Border Width="28" Height="28" CornerRadius="14" Background="#FEF3C7"
-                             Margin="0,0,10,0" VerticalAlignment="Bottom">
-                        <TextBlock Text="✦" FontSize="12" Foreground="#C8962A"
-                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <Border Background="White" CornerRadius="4,14,14,14" Padding="16,14">
-                        <Border.Effect>
-                            <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.06" Color="#000"/>
-                        </Border.Effect>
-                        <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="7" Height="7" Fill="#C8962A" Margin="0,0,5,0" Opacity="0.9"/>
-                            <Ellipse Width="7" Height="7" Fill="#C8962A" Margin="0,0,5,0" Opacity="0.6"/>
-                            <Ellipse Width="7" Height="7" Fill="#C8962A" Opacity="0.3"/>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
+                <!-- Lista dinámica de mensajes -->
+                <ItemsControl x:Name="MessagesPanel"
+                              ItemTemplateSelector="{StaticResource MessageTemplateSelector}"/>
 
             </StackPanel>
         </ScrollViewer>
 
-        <!-- Quick suggestion chips -->
+        <!-- ===== CHIPS DE SUGERENCIAS ===== -->
         <Border Grid.Row="2" Background="#F5F0E8" Padding="28,8,28,4">
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Horizontal">
-                    <Button Content="📝  Dame un ejercicio" Style="{StaticResource ChipButton}"/>
-                    <Button Content="📖  Explica el discriminante" Style="{StaticResource ChipButton}"/>
-                    <Button Content="🧮  Factorización vs fórmula" Style="{StaticResource ChipButton}"/>
-                    <Button Content="📊  Ver mi progreso en Matemáticas" Style="{StaticResource ChipButton}"/>
-                    <Button Content="⚡  Pregunta tipo ICFES" Style="{StaticResource ChipButton}"/>
+                    <Button Content="📝  Dame un ejercicio"
+                            Tag="📝 Dame un ejercicio"
+                            Style="{StaticResource ChipButton}"
+                            Click="ChipButton_Click"/>
+                    <Button Content="📖  Explica el discriminante"
+                            Tag="📖 Explica el discriminante"
+                            Style="{StaticResource ChipButton}"
+                            Click="ChipButton_Click"/>
+                    <Button Content="🧮  Factorización vs fórmula"
+                            Tag="🧮 Factorización vs fórmula"
+                            Style="{StaticResource ChipButton}"
+                            Click="ChipButton_Click"/>
+                    <Button Content="📊  Ver mi progreso"
+                            Tag="📊 Ver mi progreso en Matemáticas"
+                            Style="{StaticResource ChipButton}"
+                            Click="ChipButton_Click"/>
+                    <Button Content="⚡  Pregunta tipo ICFES"
+                            Tag="⚡ Pregunta tipo ICFES"
+                            Style="{StaticResource ChipButton}"
+                            Click="ChipButton_Click"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
-        <!-- Input bar -->
+        <!-- ===== BARRA DE INPUT ===== -->
         <Border Grid.Row="3" Background="White" Padding="20,14,20,18"
-                 BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+                BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -322,30 +299,30 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Background="#F9FAFB" CornerRadius="14"
-                         BorderBrush="#E5E7EB" BorderThickness="1">
-                    <Grid Margin="6,0">
+                        BorderBrush="#E5E7EB" BorderThickness="1">
+                    <Grid Margin="14,0,4,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
+
                         <TextBox x:Name="InputBox"
-                                  Style="{StaticResource ChatInput}"
-                                  Height="44"
-                                  VerticalContentAlignment="Center"
-                                  Text="Escribe tu pregunta...">
-                            <TextBox.Foreground>
-                                <SolidColorBrush Color="#9CA3AF"/>
-                            </TextBox.Foreground>
-                        </TextBox>
-                        <!-- Attach button -->
-                        <Button Grid.Column="1" Background="Transparent" BorderThickness="0"
-                                 Width="36" Height="36" Cursor="Hand" VerticalAlignment="Center"
-                                 Margin="0,0,4,0">
+                                 Style="{StaticResource ChatInput}"
+                                 Height="44"
+                                 KeyDown="InputBox_KeyDown"/>
+
+                        <!-- Botón adjuntar -->
+                        <Button Grid.Column="1"
+                                Background="Transparent" BorderThickness="0"
+                                Width="36" Height="36"
+                                Cursor="Hand" VerticalAlignment="Center"
+                                Margin="0,0,4,0">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border Background="Transparent" CornerRadius="8" Padding="4">
-                                        <TextBlock Text="📎" FontSize="15" HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center"/>
+                                        <TextBlock Text="📎" FontSize="15"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
@@ -358,11 +335,13 @@
                     </Grid>
                 </Border>
 
-                <!-- Send -->
-                <Button Grid.Column="2" Style="{StaticResource SendButton}"
-                         Click="SendButton_Click">
+                <!-- Botón enviar -->
+                <Button x:Name="SendBtn"
+                        Grid.Column="2"
+                        Style="{StaticResource SendButton}"
+                        Click="SendButton_Click">
                     <TextBlock Text="→" FontSize="18" FontWeight="Bold"
-                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
             </Grid>
         </Border>
