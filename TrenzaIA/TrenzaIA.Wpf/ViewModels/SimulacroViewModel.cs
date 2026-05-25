@@ -311,6 +311,12 @@ namespace TrenzaIA.Wpf.ViewModels
                 }
             }
 
+            var simulacro = await _simulacroService.CreateSimulacroAsync(new Simulacro
+            {
+                UsuarioId = _usuarioId,
+                puntaje = correctas,
+            });
+
             MessageBox.Show(
                 $"Simulacro finalizado.\n\n" +
                 $"✅ Correctas: {correctas} de {TotalPreguntas}\n" +

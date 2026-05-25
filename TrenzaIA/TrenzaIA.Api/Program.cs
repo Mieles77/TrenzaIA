@@ -34,6 +34,11 @@ builder.Services.AddScoped<IOpcionRepository, OpcionRepository>();
 builder.Services.AddScoped<IPreguntaRepository, PreguntaRepository>();
 builder.Services.AddScoped<IRespuestaEstudianteRepository, RespuestaEstudianteRepository>();
 builder.Services.AddScoped<ISimulacroRepository, SimulacroRepository>();
+
+// ── JWT Authentication ─────────────────────────────────────────────────────────
+var jwtSecret   = Environment.GetEnvironmentVariable("JWT_SECRET")   ?? throw new InvalidOperationException("JWT_SECRET is not set in .env");
+var jwtIssuer   = Environment.GetEnvironmentVariable("JWT_ISSUER")   ?? "trenzaIAApi";
+var jwtAudience = Environment.GetEnvironmentVariable("JWT_AUDIENCE") ?? "trenzaIAClient";
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
