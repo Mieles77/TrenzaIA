@@ -5,14 +5,35 @@ using TrenzaIA.Wpf.Models;
 
 namespace TrenzaIA.Wpf.ViewModels
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public class MainViewModel : BaseViewModel
     {
         private DashboardData _data = new();
 
         public DashboardData Data
         {
             get => _data;
-            set { _data = value; OnPropertyChanged(); }
+            set
+            {
+                if (SetField(ref _data, value))
+                {
+                    OnPropertyChanged(nameof(WelcomeText));
+                    OnPropertyChanged(nameof(GlobalScoreText));
+                    OnPropertyChanged(nameof(MaxScoreText));
+                    OnPropertyChanged(nameof(PercentileText));
+                    OnPropertyChanged(nameof(PercentileDesc));
+                    OnPropertyChanged(nameof(SimulacrosText));
+                    OnPropertyChanged(nameof(SimulacrosDesc));
+                    OnPropertyChanged(nameof(StreakText));
+                    OnPropertyChanged(nameof(GlobalPercentage));
+                    OnPropertyChanged(nameof(GlobalPercentageLabel));
+                    OnPropertyChanged(nameof(AreaPerformances));
+                    OnPropertyChanged(nameof(ProgressHistory));
+                    OnPropertyChanged(nameof(NextSimulacroDate));
+                    OnPropertyChanged(nameof(UserName));
+                    OnPropertyChanged(nameof(UserRole));
+                    OnPropertyChanged(nameof(UserInitials));
+                }
+            }
         }
 
         public string WelcomeText => $"¡Hola, {Data.UserName}!";
@@ -31,9 +52,5 @@ namespace TrenzaIA.Wpf.ViewModels
         public string UserName => Data.UserName + " López";
         public string UserRole => Data.UserRole;
         public string UserInitials => Data.UserInitials;
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string? name = null)
-            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }

@@ -1,5 +1,5 @@
+using System;
 using System.Collections.ObjectModel;
-using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using TrenzaIA.Wpf.Commands;
@@ -93,6 +93,11 @@ namespace TrenzaIA.Wpf.ViewModels
         public ICommand SiguienteCommand { get; }
         public ICommand SeleccionarOpcionCommand { get; }
         public ICommand SalirCommand { get; }
+
+        // ─── Delegados y Eventos de UI ────────────────────────────────────────
+        public Action<string, string>? ShowMessageAction { get; set; }
+        public Func<string, string, bool>? ConfirmAction { get; set; }
+        public event EventHandler? RequestClose;
 
         // ─── Constructor ──────────────────────────────────────────────────────
         public SimulacroViewModel(int simulacroId, int usuarioId)
@@ -311,31 +316,23 @@ namespace TrenzaIA.Wpf.ViewModels
                 }
             }
 
-            MessageBox.Show(
+            ShowMessageAction?.Invoke(
                 $"Simulacro finalizado.\n\n" +
                 $"✅ Correctas: {correctas} de {TotalPreguntas}\n" +
                 $"📝 Respondidas: {respondidas} de {TotalPreguntas}\n" +
                 $"❌ Sin responder: {TotalPreguntas - respondidas}\n" +
                 $"💾 Respuestas guardadas: {enviadas}",
-                "Resultados", MessageBoxButton.OK, MessageBoxImage.Information);
+                "Resultados");
+            RequestClose?.Invoke(this, EventArgs.Empty);
         }
 
         private void Salir()
         {
-            var r = MessageBox.Show("¿Deseas salir del simulacro?", "Salir",
-                MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (r == MessageBoxResult.Yes)
+            var r = ConfirmAction?.Invoke("¿Deseas salir del simulacro?", "Salir");
+            if (r == true)
             {
                 _timer.Stop();
-                // Cerrar solo la ventana del cuestionario, no toda la app
-                foreach (Window window in Application.Current.Windows)
-                {
-                    if (window.DataContext == this)
-                    {
-                        window.Close();
-                        break;
-                    }
-                }
+                RequestClose?.Invoke(this, EventArgs.Empty);
             }
         }
     }

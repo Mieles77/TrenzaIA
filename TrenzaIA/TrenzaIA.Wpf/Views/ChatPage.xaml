@@ -1,4 +1,4 @@
-﻿<Page x:Class="TrenzaIA.Wpf.ChatPage"
+<Page x:Class="TrenzaIA.Wpf.ChatPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -237,7 +237,8 @@
                 <StackPanel x:Name="EmptyState"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
-                            Margin="0,80,0,0">
+                            Margin="0,80,0,0"
+                            Visibility="{Binding IsEmptyStateVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Border Width="64" Height="64" CornerRadius="32"
                             Background="#FEF3C7" HorizontalAlignment="Center"
                             Margin="0,0,0,16">
@@ -254,6 +255,7 @@
 
                 <!-- Lista dinámica de mensajes -->
                 <ItemsControl x:Name="MessagesPanel"
+                              ItemsSource="{Binding Messages}"
                               ItemTemplateSelector="{StaticResource MessageTemplateSelector}"/>
 
             </StackPanel>
@@ -265,25 +267,25 @@
                           VerticalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Horizontal">
                     <Button Content="📝  Dame un ejercicio"
-                            Tag="📝 Dame un ejercicio"
-                            Style="{StaticResource ChipButton}"
-                            Click="ChipButton_Click"/>
+                            Command="{Binding SendSuggestedMessageCommand}"
+                            CommandParameter="📝 Dame un ejercicio"
+                            Style="{StaticResource ChipButton}"/>
                     <Button Content="📖  Explica el discriminante"
-                            Tag="📖 Explica el discriminante"
-                            Style="{StaticResource ChipButton}"
-                            Click="ChipButton_Click"/>
+                            Command="{Binding SendSuggestedMessageCommand}"
+                            CommandParameter="📖 Explica el discriminante"
+                            Style="{StaticResource ChipButton}"/>
                     <Button Content="🧮  Factorización vs fórmula"
-                            Tag="🧮 Factorización vs fórmula"
-                            Style="{StaticResource ChipButton}"
-                            Click="ChipButton_Click"/>
+                            Command="{Binding SendSuggestedMessageCommand}"
+                            CommandParameter="🧮 Factorización vs fórmula"
+                            Style="{StaticResource ChipButton}"/>
                     <Button Content="📊  Ver mi progreso"
-                            Tag="📊 Ver mi progreso en Matemáticas"
-                            Style="{StaticResource ChipButton}"
-                            Click="ChipButton_Click"/>
+                            Command="{Binding SendSuggestedMessageCommand}"
+                            CommandParameter="📊 Ver mi progreso en Matemáticas"
+                            Style="{StaticResource ChipButton}"/>
                     <Button Content="⚡  Pregunta tipo ICFES"
-                            Tag="⚡ Pregunta tipo ICFES"
-                            Style="{StaticResource ChipButton}"
-                            Click="ChipButton_Click"/>
+                            Command="{Binding SendSuggestedMessageCommand}"
+                            CommandParameter="⚡ Pregunta tipo ICFES"
+                            Style="{StaticResource ChipButton}"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
@@ -307,6 +309,7 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBox x:Name="InputBox"
+                                 Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                                  Style="{StaticResource ChatInput}"
                                  Height="44"
                                  KeyDown="InputBox_KeyDown"/>
@@ -338,12 +341,25 @@
                 <!-- Botón enviar -->
                 <Button x:Name="SendBtn"
                         Grid.Column="2"
-                        Style="{StaticResource SendButton}"
-                        Click="SendButton_Click">
+                        Command="{Binding SendCommand}"
+                        Style="{StaticResource SendButton}">
                     <TextBlock Text="→" FontSize="18" FontWeight="Bold"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
             </Grid>
+        </Border>
+
+        <!-- ===== ALERTA DE API KEY REQUERIDA ===== -->
+        <Border x:Name="NoApiKeyOverlay" Grid.Row="1" Grid.RowSpan="3" Background="#F5F0E8" Panel.ZIndex="10" 
+                Visibility="{Binding IsNoApiKeyOverlayVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+                <Border Width="72" Height="72" CornerRadius="36" Background="#FEE2E2" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <TextBlock Text="🔑" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="Se requiere una API Key de Gemini" FontSize="20" FontWeight="Bold" Foreground="#1F2937" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <TextBlock Text="Para chatear con tu tutor de Matemáticas ICFES, necesitas configurar una API Key de Google Gemini." FontSize="14" Foreground="#4B5563" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="400" Margin="0,0,0,8"/>
+                <TextBlock Text="Por favor, configúrala en el archivo .env o en las variables de entorno del sistema (API_KEY_GEMINI)." FontSize="12" Foreground="#6B7280" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="400"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

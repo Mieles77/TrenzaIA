@@ -8,7 +8,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using TrenzaIA.Wpf.Views;
 
-namespace TrenzaIA.Wpf.Overlay
+namespace TrenzaIA.Wpf.Views.Overlay
 {
     /// <summary>
     /// Adorner que envuelve cualquier UserControl y lo dibuja
