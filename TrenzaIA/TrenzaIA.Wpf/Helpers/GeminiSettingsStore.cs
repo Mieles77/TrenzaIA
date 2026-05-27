@@ -8,7 +8,7 @@ namespace TrenzaIA.Wpf.Helpers
     public class GeminiSettings
     {
         public string ApiKey { get; set; } = string.Empty;
-        public string Model { get; set; } = "google/gemini-2.5-flash";
+        public string Model { get; set; } = "llama-3.3-70b-versatile";
         public string SystemPrompt { get; set; } = 
             "Eres un tutor experto de Matemáticas para el examen ICFES Saber 11 de Colombia.\n" +
             "Explica temas con claridad, resuelve ejercicios paso a paso y prepara al estudiante\n" +
@@ -24,8 +24,8 @@ namespace TrenzaIA.Wpf.Helpers
         );
         private static readonly string FilePath = Path.Combine(FolderPath, "settings.json");
 
-        // Fallback hardcoded API key from original codebase
-        public const string DefaultFallbackApiKey = "AIzaSyAZLBisG3523odoVq2u4K2L5EC1ohEuD0U";
+        // Fallback vacío — el usuario debe configurar su API Key de Groq
+        public const string DefaultFallbackApiKey = "";
 
         public static GeminiSettings Load()
         {
@@ -72,11 +72,9 @@ namespace TrenzaIA.Wpf.Helpers
 
         private static string ResolveApiKeyFromEnvironment()
         {
-            // A. Check system env variables
-            var envKey = Environment.GetEnvironmentVariable("API_KEY_OPENROUTER") 
-                         ?? Environment.GetEnvironmentVariable("OPENROUTER_API_KEY")
-                         ?? Environment.GetEnvironmentVariable("API_KEY_GEMINI") 
-                         ?? Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+            // A. Check system env variables (Groq)
+            var envKey = Environment.GetEnvironmentVariable("GROQ_API_KEY")
+                         ?? Environment.GetEnvironmentVariable("API_KEY_GROQ");
             if (!string.IsNullOrWhiteSpace(envKey) && !IsPlaceholder(envKey))
             {
                 return envKey.Trim().Trim('[', ']');
@@ -107,7 +105,7 @@ namespace TrenzaIA.Wpf.Helpers
                             {
                                 var key = parts[0].Trim();
                                 var val = parts[1].Trim().Trim('"', '\'', '[', ']');
-                                if ((key == "API_KEY_OPENROUTER" || key == "OPENROUTER_API_KEY" || key == "API_KEY_GEMINI" || key == "GEMINI_API_KEY") && !IsPlaceholder(val))
+                                if ((key == "GROQ_API_KEY" || key == "API_KEY_GROQ") && !IsPlaceholder(val))
                                 {
                                     return val;
                                 }
@@ -127,8 +125,7 @@ namespace TrenzaIA.Wpf.Helpers
         {
             if (string.IsNullOrWhiteSpace(val)) return true;
             val = val.ToUpperInvariant();
-            return val.Contains("[GCP_API_KEY]") || val.Contains("[API_KEY_GEMINI]") || 
-                   val.Contains("[API_KEY_OPENROUTER]") || val.Contains("[OPENROUTER_API_KEY]") ||
+            return val.Contains("[GROQ_API_KEY]") || val.Contains("[API_KEY_GROQ]") ||
                    val.Contains("YOUR_API_KEY") || val.Contains("INSERT_KEY");
         }
     }

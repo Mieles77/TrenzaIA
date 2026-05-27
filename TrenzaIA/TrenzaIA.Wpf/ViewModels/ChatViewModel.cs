@@ -32,6 +32,23 @@ namespace TrenzaIA.Wpf.ViewModels
             _messages.CollectionChanged += (s, e) => OnPropertyChanged(nameof(IsEmptyStateVisible));
 
             LoadSettings();
+            LoadChatHistory();
+        }
+
+        private void LoadChatHistory()
+        {
+            try
+            {
+                var history = ChatHistoryStore.LoadHistory();
+                foreach (var msg in history)
+                {
+                    _messages.Add(msg);
+                }
+            }
+            catch (Exception)
+            {
+                // Falla silenciosa
+            }
         }
 
         public ObservableCollection<ChatMessage> Messages => _messages;
@@ -108,13 +125,15 @@ namespace TrenzaIA.Wpf.ViewModels
             InputText = string.Empty;
             IsSending = true;
 
-            // Agregar mensaje del usuario
+            // Agregar y guardar mensaje del usuario
+            var userTimestamp = DateTime.Now;
             _messages.Add(new ChatMessage
             {
                 Role = "user",
                 Content = text,
-                Time = DateTime.Now.ToString("hh:mm tt")
+                Time = userTimestamp.ToString("hh:mm tt")
             });
+            ChatHistoryStore.SaveMessage("user", text, userTimestamp);
 
             // Mostrar indicador de escritura
             var typing = new ChatMessage { Role = "typing" };
@@ -131,12 +150,16 @@ namespace TrenzaIA.Wpf.ViewModels
                 var reply = await _openRouter.SendMessageAsync(history);
 
                 _messages.Remove(typing);
+
+                // Agregar y guardar respuesta del asistente (bot)
+                var replyTimestamp = DateTime.Now;
                 _messages.Add(new ChatMessage
                 {
                     Role = "assistant",
                     Content = reply,
-                    Time = DateTime.Now.ToString("hh:mm tt")
+                    Time = replyTimestamp.ToString("hh:mm tt")
                 });
+                ChatHistoryStore.SaveMessage("assistant", reply, replyTimestamp);
             }
             catch (Exception ex)
             {

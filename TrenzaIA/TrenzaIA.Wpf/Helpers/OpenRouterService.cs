@@ -13,7 +13,7 @@ namespace TrenzaIA.Wpf.Helpers
         private readonly HttpClient _http = new();
 
         public string ApiKey { get; private set; } = string.Empty;
-        public string Model { get; private set; } = "google/gemini-2.5-flash";
+        public string Model { get; private set; } = "llama-3.3-70b-versatile";
         public string SystemPrompt { get; private set; } = string.Empty;
 
         public void Configure(string apiKey, string model, string systemPrompt)
@@ -26,7 +26,7 @@ namespace TrenzaIA.Wpf.Helpers
         public async Task<string> SendMessageAsync(List<ApiMessage> history)
         {
             if (string.IsNullOrWhiteSpace(ApiKey))
-                throw new Exception("La API Key de OpenRouter no está configurada. Por favor, configúrala en el archivo .env.");
+                throw new Exception("La API Key de Groq no está configurada. Por favor, configúrala en el archivo .env.");
 
             // Convertir historial al formato "messages" estándar de OpenAI
             var messages = new List<object>
@@ -49,10 +49,8 @@ namespace TrenzaIA.Wpf.Helpers
                 messages = messages
             };
 
-            using var request = new HttpRequestMessage(HttpMethod.Post, "https://openrouter.ai/api/v1/chat/completions");
+            using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.groq.com/openai/v1/chat/completions");
             request.Headers.Add("Authorization", $"Bearer {ApiKey}");
-            request.Headers.Add("HTTP-Referer", "https://trenzaia.com");
-            request.Headers.Add("X-Title", "TrenzaIA");
             request.Content = JsonContent.Create(body);
 
             var response = await _http.SendAsync(request);
@@ -108,10 +106,8 @@ namespace TrenzaIA.Wpf.Helpers
 
             try
             {
-                using var request = new HttpRequestMessage(HttpMethod.Post, "https://openrouter.ai/api/v1/chat/completions");
+                using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.groq.com/openai/v1/chat/completions");
                 request.Headers.Add("Authorization", $"Bearer {apiKey}");
-                request.Headers.Add("HTTP-Referer", "https://trenzaia.com");
-                request.Headers.Add("X-Title", "TrenzaIA");
                 request.Content = JsonContent.Create(body);
 
                 var response = await _http.SendAsync(request);
@@ -136,7 +132,7 @@ namespace TrenzaIA.Wpf.Helpers
                         if (errDoc.RootElement.TryGetProperty("error", out var errorProp) && 
                             errorProp.TryGetProperty("message", out var messageProp))
                         {
-                            errorMessage = messageProp.GetString() ?? "Error de OpenRouter.";
+                            errorMessage = messageProp.GetString() ?? "Error de Groq.";
                         }
                         else
                         {
