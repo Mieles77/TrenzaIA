@@ -24,7 +24,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Imagenes\gorrosinfondo-removebg-preview.png" />
     <None Remove="Imagenes\hat.png" />
+    <None Remove="Imagenes\TrenzaIA.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -34,7 +36,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Imagenes\gorrosinfondo-removebg-preview.png" />
     <Resource Include="Imagenes\hat.png" />
+    <Resource Include="Imagenes\TrenzaIA.png" />
   </ItemGroup>
 
 </Project>
