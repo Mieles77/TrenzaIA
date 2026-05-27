@@ -66,5 +66,37 @@ namespace TrenzaIA.Wpf.ViewModels.Services
                 return new List<Pregunta>();
             }
         }
+
+        public async Task<List<Pregunta>> ObtenerPreguntasPorMateriaId(int materiaId, int n)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"Pregunta/materia/{materiaId}/random/{n}");
+                response.EnsureSuccessStatusCode();
+                var preguntas = await response.Content.ReadFromJsonAsync<List<Pregunta>>();
+                return preguntas ?? new List<Pregunta>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener preguntas por materia ID: {ex.Message}");
+                return new List<Pregunta>();
+            }
+        }
+
+        public async Task<List<Pregunta>> ObtenerPreguntasRandom(int n)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"Pregunta/random/{n}");
+                response.EnsureSuccessStatusCode();
+                var preguntas = await response.Content.ReadFromJsonAsync<List<Pregunta>>();
+                return preguntas ?? new List<Pregunta>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener preguntas random: {ex.Message}");
+                return new List<Pregunta>();
+            }
+        }
     }
 }

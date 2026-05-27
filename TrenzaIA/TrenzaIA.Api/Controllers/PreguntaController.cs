@@ -23,5 +23,29 @@ namespace TrenzaIA.Api.Controllers
             }
             return Ok(preguntas);
         }
+
+        [HttpGet]
+        [Route("materia/{materiaId}/random/{n}")]
+        public async Task<IActionResult> GetByMateriaId(int materiaId, int n)
+        {
+            var preguntas = await _repository.GetByMateriaIdAsync(materiaId, n);
+            if (preguntas == null || !preguntas.Any())
+            {
+                return NotFound();
+            }
+            return Ok(preguntas);
+        }
+
+        [HttpGet]
+        [Route("random/{n}")]
+        public async Task<IActionResult> GetRandomByN(int n)
+        {
+            var preguntas = await _repository.GetRandomByN(n);
+            if (preguntas == null || !preguntas.Any())
+            {
+                return NotFound();
+            }
+            return Ok(preguntas);
+        }
     }
 }

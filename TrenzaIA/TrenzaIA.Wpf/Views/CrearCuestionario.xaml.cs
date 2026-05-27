@@ -29,7 +29,7 @@ namespace TrenzaIA.Wpf.Views
 
         // Eventos para comunicarse con BarraLateral
         public event Action OnCerrar;
-        public event Action<bool> OnCrearYRevisar; // bool = conTemporizador
+        public event Action<bool, string> OnCrearYRevisar; // bool = conTemporizador, string = tipoSeleccionado
 
         public CrearCuestionario()
         {
@@ -64,7 +64,7 @@ namespace TrenzaIA.Wpf.Views
             Confirmado = true;
 
             // Notifica a BarraLateral para que cierre este overlay y abra el siguiente
-            OnCrearYRevisar?.Invoke(_conTemporizador);
+            OnCrearYRevisar?.Invoke(_conTemporizador, TipoSeleccionado);
         }
     }
 }

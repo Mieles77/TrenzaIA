@@ -42,7 +42,7 @@ namespace TrenzaIA.Wpf
         {
 
             var ventana = Window.GetWindow(this);
-            OverlayService.AbrirIniciarCuestionario(ventana, numeroSiguiente: 9);
+            //OverlayService.AbrirIniciarCuestionario(ventana);
 
         }
        

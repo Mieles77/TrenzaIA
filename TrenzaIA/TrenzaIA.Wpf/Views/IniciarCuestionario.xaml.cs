@@ -27,16 +27,14 @@ namespace TrenzaIA.Wpf.Views
 
         // Eventos para comunicarse con BarraLateral
         public event Action OnCerrar;
-        public event Action<int, bool> OnComenzar; // numero, conTemporizador
+        public event Action<bool> OnComenzar; // numero, conTemporizador
 
-        public IniciarCuestionario(int numeroSiguiente, bool conTemporizador = true)
+        public IniciarCuestionario(bool conTemporizador)
         {
             InitializeComponent();
-            _numero = numeroSiguiente;
             _conTemporizador = conTemporizador;
 
             // Ajusta el texto dinámicamente
-            Titulo.Text = $"Iniciar Simulacro #{_numero}";
 
             var modo = conTemporizador ? "temporizador activo" : "sin límite de tiempo";
             Descripcion.Inlines.Clear();
@@ -56,7 +54,7 @@ namespace TrenzaIA.Wpf.Views
         private void Comenzar_Click(object sender, RoutedEventArgs e)
         {
             Iniciado = true;
-            OnComenzar?.Invoke(_numero, _conTemporizador);
+            OnComenzar?.Invoke(_conTemporizador);
         }
     }
 }

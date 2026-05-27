@@ -15,5 +15,20 @@ namespace TrenzaIA.Infrastructure.Repositories
         {
             return await _context.Preguntas.Where(p => p.SubtemaId == subtemaId).ToListAsync();
         }
+
+        public async Task<IEnumerable<Pregunta>> GetByMateriaIdAsync(int materiaId, int n)
+        {
+            return await _context.Preguntas
+                .OrderBy(p => Guid.NewGuid())
+                .Include(p => p.Subtema)
+                .Where(p => p.Subtema.MateriaId == materiaId)
+                .Take(n)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Pregunta>> GetRandomByN(int n)
+        {
+            return await _context.Preguntas.OrderBy(p => Guid.NewGuid()).Take(n).ToListAsync();
+        }
     }
 }

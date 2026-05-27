@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Media;
 using TrenzaIA.Wpf.Views;
+using TrenzaIA.Wpf.Models.Entities;
 
 namespace TrenzaIA.Wpf.Overlay
 {
@@ -65,32 +66,32 @@ namespace TrenzaIA.Wpf.Overlay
             dialog.OnCerrar += () => Cerrar();
 
             // Al confirmar: cierra este y abre el siguiente
-            dialog.OnCrearYRevisar += (conTemporizador) =>
+            dialog.OnCrearYRevisar += (conTemporizador, tipoSeleccionado) =>
             {
                 Cerrar();
-                AbrirIniciarCuestionario(ventana, numeroSiguiente: 10, conTemporizador: conTemporizador);
+                AbrirIniciarCuestionario(ventana, conTemporizador: conTemporizador, tipoSeleccionado: tipoSeleccionado);
             };
 
             MostrarOverlay(ventana, dialog);
         }
 
         // ── Abrir IniciarCuestionario ──────────────────────────────────
-        public static void AbrirIniciarCuestionario(Window ventana, int numeroSiguiente, bool conTemporizador = true)
+        public static void AbrirIniciarCuestionario(Window ventana, bool conTemporizador, string tipoSeleccionado)
         {
             _layer = ObtenerLayer(ventana);
             if (_layer == null) return;
 
-            var dialog = new IniciarCuestionario(numeroSiguiente, conTemporizador);
+            var dialog = new IniciarCuestionario(conTemporizador);
 
             dialog.OnCerrar += () => Cerrar();
 
-            dialog.OnComenzar += (numero, conTimer) =>
+            dialog.OnComenzar += (conTimer) =>
             {
                 Cerrar();
                 // TODO: navegar a la pantalla del simulacro activo
                 // var barraLateral = ventana as BarraLateral;
                 // barraLateral?.MainFrame.Navigate(new SimulacroActivoPage(numero, conTimer));
-                var simulacroWindow = new SimulacroWindow(simulacroId: 1, usuarioId: 1);
+                var simulacroWindow = new SimulacroWindow(TokenStorage.UsuarioId, tipoSeleccionado, conTemporizador);
                 simulacroWindow.ShowDialog();
             };
 

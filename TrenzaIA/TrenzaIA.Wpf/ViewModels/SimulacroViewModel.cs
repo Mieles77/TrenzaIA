@@ -10,6 +10,7 @@ namespace TrenzaIA.Wpf.ViewModels
 {
     public class SimulacroViewModel : BaseViewModel
     {
+        #region Campos y Propiedades
         // ─── Servicios API ────────────────────────────────────────────────────
         private readonly PreguntaService _preguntaService;
         private readonly OpcionService _opcionService;
@@ -19,8 +20,11 @@ namespace TrenzaIA.Wpf.ViewModels
         private readonly SimulacroService _simulacroService;
 
         // ─── IDs del contexto ─────────────────────────────────────────────────
-        private readonly int _simulacroId;
+        private int _simulacroId;
         private readonly int _usuarioId;
+        private readonly string _tipoSimulacro;
+        private readonly bool _conTemporizador;
+        private int numPreguntas;
 
         // ─── Timer ────────────────────────────────────────────────────────────
         private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -94,11 +98,13 @@ namespace TrenzaIA.Wpf.ViewModels
         public ICommand SeleccionarOpcionCommand { get; }
         public ICommand SalirCommand { get; }
 
+        #endregion
         // ─── Constructor ──────────────────────────────────────────────────────
-        public SimulacroViewModel(int simulacroId, int usuarioId)
+        public SimulacroViewModel(int usuarioId, string tipoCuestionario, bool conTemporizador)
         {
-            _simulacroId = simulacroId;
             _usuarioId = usuarioId;
+            _tipoSimulacro = tipoCuestionario;
+            _conTemporizador = conTemporizador;
 
             // Inicializar servicios
             _preguntaService = new PreguntaService();
@@ -129,10 +135,16 @@ namespace TrenzaIA.Wpf.ViewModels
             {
                 EstaCargando = true;
                 MensajeCarga = "Cargando simulacro...";
+            
+                IEnumerable<Pregunta> preguntas;
+                if (_tipoSimulacro.Contains("Matematicas")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(1, 25);}
+                else if (_tipoSimulacro.Contains("Lectura")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(2, 25);}
+                else if (_tipoSimulacro.Contains("naturales")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(3, 20);}
+                else if (_tipoSimulacro.Contains("sociales")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(4, 20);}
+                else if (_tipoSimulacro.Contains("Ingl")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(5, 25);}
+                else{preguntas = await _preguntaService.ObtenerPreguntasRandom(90);}
 
-                var preguntas = await _preguntaService.ObtenerPreguntas();
-
-                foreach(var pregunta in preguntas)
+                foreach (var pregunta in preguntas)
                 {
                     var materia = await _subtemaService.ObtenerMateriaPorSubtemaId(pregunta.SubtemaId);
                     var opciones = await _opcionService.ObtenerOpcionesPorPreguntaId(pregunta.Id);
@@ -188,7 +200,9 @@ namespace TrenzaIA.Wpf.ViewModels
         private void ActualizarTiempo()
         {
             var ts = TimeSpan.FromSeconds(_segundosRestantes);
-            TiempoDisplay = $"{(int)ts.TotalHours}:{ts.Minutes:D2}:{ts.Seconds:D2}";
+            if (_conTemporizador)
+                TiempoDisplay = $"{(int)ts.TotalHours}:{ts.Minutes:D2}:{ts.Seconds:D2}";   
+        
         }
 
         // ─── Navegación ───────────────────────────────────────────────────────
@@ -282,6 +296,13 @@ namespace TrenzaIA.Wpf.ViewModels
             int respondidas = _respuestas.Count;
             int enviadas = 0;
 
+            var simulacro = await _simulacroService.CreateSimulacroAsync(new Simulacro
+            {
+                UsuarioId = _usuarioId,
+                puntaje = correctas,
+            });
+
+            _simulacroId = simulacro.Id;
             foreach (var kvp in _respuestas)
             {
                 int indice = kvp.Key;
@@ -309,13 +330,7 @@ namespace TrenzaIA.Wpf.ViewModels
                 {
                     Console.WriteLine($"Error al enviar respuesta {indice}: {ex.Message}");
                 }
-            }
-
-            var simulacro = await _simulacroService.CreateSimulacroAsync(new Simulacro
-            {
-                UsuarioId = _usuarioId,
-                puntaje = correctas,
-            });
+            }            
 
             MessageBox.Show(
                 $"Simulacro finalizado.\n\n" +

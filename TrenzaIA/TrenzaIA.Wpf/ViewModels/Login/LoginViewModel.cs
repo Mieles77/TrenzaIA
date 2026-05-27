@@ -64,7 +64,7 @@ namespace TrenzaIA.Wpf.ViewModels.Login
 
                 if (token != null)
                 {
-                    TokenStorage.Token = token;
+                    TokenStorage.SetFromToken(token);
                     LoginExitoso?.Invoke();
                 }
                 else

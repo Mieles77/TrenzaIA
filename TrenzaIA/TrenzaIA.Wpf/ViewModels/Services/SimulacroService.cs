@@ -33,16 +33,34 @@ namespace TrenzaIA.Wpf.ViewModels.Services
                 return new List<Simulacro>();
             }
         }
-        public async Task<bool> CreateSimulacroAsync(Simulacro simulacro)
+        public async Task<Simulacro> CreateSimulacroAsync(Simulacro simulacro)
         {
             try
             {
                 var response = await _httpClient.PostAsJsonAsync("api/Simulacro", simulacro);
-                return response.IsSuccessStatusCode;
+                response.EnsureSuccessStatusCode();
+                var createdSimulacro = await response.Content.ReadFromJsonAsync<Simulacro>();
+                return createdSimulacro;
             }
             catch (Exception ex)
             {
                 throw new Exception($"Error al crear el simulacro: {ex.Message}");
+            }
+        }
+
+        public async Task<Simulacro> GetSimulacroByIdAsync(int simulacroId)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"api/Simulacro/{simulacroId}");
+                response.EnsureSuccessStatusCode();
+                var simulacro = await response.Content.ReadFromJsonAsync<Simulacro>();
+                return simulacro;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el simulacro por ID: {ex.Message}");
+                return null;
             }
         }
     }
