@@ -139,8 +139,8 @@
                                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Tutor de Matemáticas" FontSize="14" FontWeight="SemiBold"
-                                    Foreground="#111827"/>
+                        <TextBlock FontSize="14" FontWeight="SemiBold"
+                                    Foreground="#111827"><Run Text="T"/><Run Language="es-co" Text="renzaIA"/></TextBlock>
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="7" Height="7" Fill="#2D8A4E" Margin="0,0,6,0"
                                       VerticalAlignment="Center"/>
@@ -301,13 +301,7 @@
         <!-- Quick suggestion chips -->
         <Border Grid.Row="2" Background="#F5F0E8" Padding="28,8,28,4">
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                <StackPanel Orientation="Horizontal">
-                    <Button Content="📝  Dame un ejercicio" Style="{StaticResource ChipButton}"/>
-                    <Button Content="📖  Explica el discriminante" Style="{StaticResource ChipButton}"/>
-                    <Button Content="🧮  Factorización vs fórmula" Style="{StaticResource ChipButton}"/>
-                    <Button Content="📊  Ver mi progreso en Matemáticas" Style="{StaticResource ChipButton}"/>
-                    <Button Content="⚡  Pregunta tipo ICFES" Style="{StaticResource ChipButton}"/>
-                </StackPanel>
+                <StackPanel Orientation="Horizontal"/>
             </ScrollViewer>
         </Border>
 
@@ -365,6 +359,12 @@
                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
             </Grid>
+        </Border>
+        <Border Background="#F3F4F6" CornerRadius="6" Padding="10,5" Cursor="Hand" Margin="407,20,263,20">
+            <TextBlock Text="Sociales y Ciudadanas" FontSize="11" Foreground="#6B7280"/>
+        </Border>
+        <Border Background="#F3F4F6" CornerRadius="6" Padding="10,5" Cursor="Hand" Margin="294,20,400,20">
+            <TextBlock FontSize="11" Foreground="#6B7280"><Run Text="Cienc"/><Run Text="i"/><Run Language="es-co" Text="a"/><Run Text="s naturales"/></TextBlock>
         </Border>
     </Grid>
 </Page>

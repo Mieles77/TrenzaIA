@@ -224,7 +224,7 @@
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="50">
 
                         <!-- Logo / Icon -->
-                        <Border Width="80" Height="80" CornerRadius="20"
+                        <Border Width="150" Height="150" CornerRadius="20"
                                 HorizontalAlignment="Center"
                                 Margin="0,0,0,30">
                             <Border.Background>
@@ -233,24 +233,23 @@
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.3" Color="#000000"/>
                             </Border.Effect>
-                            <TextBlock Text="🌿" FontSize="38" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
 
-                        <TextBlock Text="GreenAuth"
+                        <TextBlock
                                    FontFamily="Segoe UI Black"
                                    FontSize="34"
                                    Foreground="White"
                                    HorizontalAlignment="Center"
-                                   Margin="0,0,0,12"/>
+                                   Margin="0,0,0,12"><Run Text="Trenza"/><Run Language="es-co" Text="IA"/></TextBlock>
 
-                        <TextBlock Text="Tu acceso seguro&#x0a;al mundo verde"
+                        <TextBlock
                                    FontFamily="Segoe UI Light"
                                    FontSize="15"
                                    Foreground="#AAFCD4"
                                    HorizontalAlignment="Center"
                                    TextAlignment="Center"
                                    LineHeight="24"
-                                   Margin="0,0,0,50"/>
+                                   Margin="0,0,0,50"><Run Language="es-co" Text="Mejora"/><Run Text=" tu"/><Run Language="es-co" Text=" puntaje"/><Run Text=" "/><LineBreak/><Run Text="IC"/><Run Text="F"/><Run Text="ES"/><LineBreak/><Run/><Run Text=" "/></TextBlock>
 
                         <!-- Feature Pills -->
                         <StackPanel >
@@ -260,7 +259,7 @@
                                 </Border.Background>
                                 <StackPanel Orientation="Horizontal" >
                                     <TextBlock Text="✓" Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
-                                    <TextBlock Text="Acceso seguro y encriptado" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
+                                    <TextBlock Foreground="White" FontSize="12" FontFamily="Segoe UI" Width="214"><Run Text="Simulacros con"/><Run Text=" preguntas act"/><Run Text="ualiza"/><Run Language="es-co" Text="das"/></TextBlock>
                                 </StackPanel>
                             </Border>
                             <Border CornerRadius="20" Padding="14,8" HorizontalAlignment="Center">
@@ -269,7 +268,7 @@
                                 </Border.Background>
                                 <StackPanel Orientation="Horizontal" >
                                     <TextBlock Text="✓" Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
-                                    <TextBlock Text="Gestión de sesiones activa" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
+                                    <TextBlock Text="Conexión inteligente de temas clave" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
                                 </StackPanel>
                             </Border>
                             <Border CornerRadius="20" Padding="14,8" HorizontalAlignment="Center">
@@ -278,19 +277,36 @@
                                 </Border.Background>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="✓" Foreground="#A8F0C6" FontSize="13" FontFamily="Segoe UI Semibold"/>
-                                    <TextBlock Text="Verificación en dos pasos" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
+                                    <TextBlock Text="Monitoreo inteligente de tu progreso" Foreground="White" FontSize="12" FontFamily="Segoe UI"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
                     </StackPanel>
 
                     <!-- Bottom branding -->
-                    <TextBlock Text="© 2025 GreenAuth"
+                    <TextBlock
                                FontFamily="Segoe UI" FontSize="11"
                                Foreground="#60FFFFFF"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Bottom"
                                Margin="0,0,0,20"/>
+                    <Image Source="/Imagenes/hat.png"
+                        RenderTransformOrigin="0.508,0.426" Margin="145,90,145,380">
+                        <Image.OpacityMask>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="Transparent" Offset="0"/>
+                                <GradientStop Color="White" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Image.OpacityMask>
+                        <Image.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform ScaleY="1"/>
+                                <SkewTransform/>
+                                <RotateTransform/>
+                                <TranslateTransform/>
+                            </TransformGroup>
+                        </Image.RenderTransform>
+                    </Image>
                 </Grid>
             </Border>
 
