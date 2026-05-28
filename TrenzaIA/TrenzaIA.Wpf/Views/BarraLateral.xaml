@@ -43,28 +43,28 @@
 
                 <!-- Navigation -->
                 <StackPanel Grid.Row="1" Margin="12,20,12,0" VerticalAlignment="Top">
-                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnInicio" Click="btnInicio_Click">
+                    <Button x:Name="btnInicio" Style="{StaticResource NavItemStyle}" Margin="0,2" Click="btnInicio_Click">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="⌂" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
                             <TextBlock Text="Inicio" FontSize="14" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
-                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnSimulacros" Click="btnSimulacros_Click">
+                    <Button x:Name="btnSimulacros" Style="{StaticResource NavItemStyle}" Margin="0,2" Click="btnSimulacros_Click">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="📋" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
                             <TextBlock Text="Simulacros" FontSize="14" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
-                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnResultados" Click="btnResultados_Click">
+                    <Button x:Name="btnResultados" Style="{StaticResource NavItemStyle}" Margin="0,2" Click="btnResultados_Click">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="📊" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
                             <TextBlock Text="Resultados" FontSize="14" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
-                    <Button Style="{StaticResource NavItemStyle}" Margin="0,2" AutomationProperties.Name="btnChat" Click="btnChat_Click">
+                    <Button x:Name="btnChat" Style="{StaticResource NavItemStyle}" Margin="0,2" Click="btnChat_Click">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="📝" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
                             <TextBlock Text="Chat" FontSize="14" VerticalAlignment="Center"/>
