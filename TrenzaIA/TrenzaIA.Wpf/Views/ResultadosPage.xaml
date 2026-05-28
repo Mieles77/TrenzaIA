@@ -1,4 +1,4 @@
-﻿<Page x:Class="TrenzaIA.Wpf.ResultadosPage"
+<Page x:Class="TrenzaIA.Wpf.ResultadosPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -36,9 +36,9 @@
             <!-- ── Header ── -->
             <Grid Grid.Row="0">
                 <StackPanel>
-                    <TextBlock Text="Resultados — Simulacro #8"
+                    <TextBlock Text="Resultados del Simulacro"
                            FontSize="22" FontWeight="Bold" Foreground="#111827"/>
-                    <TextBlock Text="28 de abril de 2025 · 90 min · Todas las áreas"
+                    <TextBlock Text="{Binding SubtituloSimulacro}"
                            FontSize="13" Foreground="#6B7280" Margin="0,3,0,0"/>
                 </StackPanel>
             </Grid>
@@ -60,39 +60,25 @@
 
                     <!-- Left: puntaje -->
                     <StackPanel>
-                        <TextBlock Text="PUNTAJE GLOBAL OBTENIDO" FontSize="10" FontWeight="Bold"
+                        <TextBlock Text="PUNTAJE OBTENIDO" FontSize="10" FontWeight="Bold"
                        Foreground="{StaticResource LightGreenBrush}" Margin="0,0,0,10"/>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
-                            <TextBlock Text="324" FontSize="72" FontWeight="Bold"
+                            <TextBlock Text="{Binding PuntajeGlobal}" FontSize="72" FontWeight="Bold"
                            Foreground="{StaticResource SidebarTextBrush}" LineHeight="72"/>
                         </StackPanel>
-                        <TextBlock Text="de 500 puntos totales" FontSize="13"
-                       Foreground="{StaticResource LightGreenBrush}" Margin="0,6,0,18" Opacity="0.8"/>
-                        <!-- Badge mejor marca -->
-                        <Border BorderThickness="1" CornerRadius="8" Padding="14,8" HorizontalAlignment="Left">
-                            <Border.Background>
-                                <SolidColorBrush Color="{StaticResource AccentGreenColor}" Opacity="0.15"/>
-                            </Border.Background>
-                            <Border.BorderBrush>
-                                <SolidColorBrush Color="{StaticResource AccentGreenColor}" Opacity="0.35"/>
-                            </Border.BorderBrush>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↑ " Foreground="{StaticResource AccentGreenBrush}" FontSize="13"/>
-                                <TextBlock Foreground="{StaticResource LightGreenBrush}" FontSize="13">
-                        <Run Text="26 pts vs simulacro anterior · "/>
-                        <Run Text="Mejor marca" FontWeight="SemiBold"
-                             Foreground="{StaticResource SidebarTextBrush}"/>
-                                </TextBlock>
-                            </StackPanel>
-                        </Border>
+                        <TextBlock FontSize="13" Foreground="{StaticResource LightGreenBrush}" Margin="0,6,0,18" Opacity="0.8">
+                            <Run Text="de "/>
+                            <Run Text="{Binding MaximoPuntajeGlobal}"/>
+                            <Run Text=" puntos totales"/>
+                        </TextBlock>
                     </StackPanel>
 
                     <!-- Right: percentil + correctas/incorrectas -->
                     <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <TextBlock Text="¡Muy buen avance!" FontSize="24" FontWeight="Bold"
+                        <TextBlock Text="{Binding MensajeDesempeno}" FontSize="24" FontWeight="Bold"
                        Foreground="{StaticResource SidebarTextBrush}"
                        HorizontalAlignment="Right" Margin="0,0,0,4"/>
-                        <TextBlock Text="Estás en el percentil 68 nacional"
+                        <TextBlock Text="{Binding PercentilTexto}"
                        FontSize="13" Foreground="{StaticResource LightGreenBrush}"
                        HorizontalAlignment="Right" Margin="0,0,0,24" Opacity="0.85"/>
                         <Grid HorizontalAlignment="Right">
@@ -107,7 +93,7 @@
                                 <TextBlock Text="CORRECTAS" FontSize="10"
                                Foreground="{StaticResource LightGreenBrush}"
                                FontWeight="SemiBold" HorizontalAlignment="Right"/>
-                                <TextBlock Text="67" FontSize="36" FontWeight="Bold"
+                                <TextBlock Text="{Binding Correctas}" FontSize="36" FontWeight="Bold"
                                Foreground="{StaticResource AccentGreenBrush}"
                                HorizontalAlignment="Right"/>
                             </StackPanel>
@@ -120,7 +106,7 @@
                                 <TextBlock Text="INCORRECTAS" FontSize="10"
                                Foreground="{StaticResource LightGreenBrush}"
                                FontWeight="SemiBold" HorizontalAlignment="Right"/>
-                                <TextBlock Text="23" FontSize="36" FontWeight="Bold"
+                                <TextBlock Text="{Binding Incorrectas}" FontSize="36" FontWeight="Bold"
                                Foreground="#F09595" HorizontalAlignment="Right"/>
                             </StackPanel>
                         </Grid>
@@ -128,129 +114,65 @@
                 </Grid>
             </Border>
             
-            <!-- ── Tarjetas de área (2 filas x 3 col) ── -->
+            <!-- ── Tarjetas de área dinámicas ── -->
             <Grid Grid.Row="4">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="12"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="12"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="300"/>
                 </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="12"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
 
-                <!-- Lectura crítica -->
-                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardStyle}" Padding="22,18">
-                    <StackPanel>
-                        <TextBlock Text="Lectura crítica" Style="{StaticResource AreaScoreLabel}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="74" FontSize="30" FontWeight="Bold" Foreground="#111827"/>
-                            <TextBlock Text=" / 100" FontSize="13" Foreground="#9CA3AF" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
-                        </StackPanel>
-                        <local:AreaProgress AreaName="" Percentage="74">
-                            <local:AreaProgress.BarColor>
-                                <SolidColorBrush Color="#2D8A4E"/>
-                            </local:AreaProgress.BarColor>
-                        </local:AreaProgress>
-                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <TextBlock Text="↑ " Foreground="#2D8A4E" FontSize="12"/>
-                            <TextBlock Text="+8 vs anterior" Foreground="#2D8A4E" FontSize="12"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
+                <ItemsControl ItemsSource="{Binding Materias}" Grid.Column="0" Margin="0,0,24,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardStyle}" Padding="22,18" Margin="0,0,16,16" Width="300" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding NombreMateria}" Style="{StaticResource AreaScoreLabel}"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <TextBlock Text="{Binding Puntaje}" FontSize="30" FontWeight="Bold" Foreground="#111827"/>
+                                        <TextBlock Text=" / 100" FontSize="13" Foreground="#9CA3AF" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
+                                    </StackPanel>
+                                    
+                                    <local:AreaProgress AreaName="" Percentage="{Binding Porcentaje}">
+                                        <local:AreaProgress.BarColor>
+                                            <!-- Fallback if Binding Color doesn't map directly in WPF custom control, using converter or direct string -> brush could be needed, but AreaProgress might just take double. We will try binding Fill. Wait, AreaProgress uses SolidColorBrush. We will remove the internal BarColor and let it just use a default or modify it if it supports string. -->
+                                            <SolidColorBrush Color="#2D8A4E"/>
+                                        </local:AreaProgress.BarColor>
+                                    </local:AreaProgress>
 
-                <!-- Matemáticas -->
-                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource CardStyle}" Padding="22,18">
-                    <StackPanel>
-                        <TextBlock Text="Matemáticas" Style="{StaticResource AreaScoreLabel}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="68" FontSize="30" FontWeight="Bold" Foreground="#111827"/>
-                            <TextBlock Text=" / 100" FontSize="13" Foreground="#9CA3AF" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
-                        </StackPanel>
-                        <local:AreaProgress AreaName="" Percentage="68">
-                            <local:AreaProgress.BarColor>
-                                <SolidColorBrush Color="#C8962A"/>
-                            </local:AreaProgress.BarColor>
-                        </local:AreaProgress>
-                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <TextBlock Text="↑ " Foreground="#2D8A4E" FontSize="12"/>
-                            <TextBlock Text="+5 vs anterior" Foreground="#2D8A4E" FontSize="12"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
+                                    <TextBlock Text="Subtemas:" FontSize="13" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,14,0,6"/>
+                                    <ItemsControl ItemsSource="{Binding Subtemas}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Text="{Binding NombreSubtema}" FontSize="12" Foreground="#4B5563" TextTrimming="CharacterEllipsis" ToolTip="{Binding NombreSubtema}"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding TextoResultado}" FontSize="12" FontWeight="SemiBold" Foreground="#111827"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
 
-                <!-- Ciencias naturales -->
-                <Border Grid.Row="0" Grid.Column="4" Style="{StaticResource CardStyle}" Padding="22,18">
-                    <StackPanel>
-                        <TextBlock Text="Ciencias naturales" Style="{StaticResource AreaScoreLabel}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="58" FontSize="30" FontWeight="Bold" Foreground="#111827"/>
-                            <TextBlock Text=" / 100" FontSize="13" Foreground="#9CA3AF" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
-                        </StackPanel>
-                        <local:AreaProgress AreaName="" Percentage="58">
-                            <local:AreaProgress.BarColor>
-                                <SolidColorBrush Color="#8B5E3C"/>
-                            </local:AreaProgress.BarColor>
-                        </local:AreaProgress>
-                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <TextBlock Text="↓ " Foreground="#DC2626" FontSize="12"/>
-                            <TextBlock Text="-2 vs anterior" Foreground="#DC2626" FontSize="12"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- C. sociales -->
-                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource CardStyle}" Padding="22,18">
-                    <StackPanel>
-                        <TextBlock Text="C. sociales" Style="{StaticResource AreaScoreLabel}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="70" FontSize="30" FontWeight="Bold" Foreground="#111827"/>
-                            <TextBlock Text=" / 100" FontSize="13" Foreground="#9CA3AF" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
-                        </StackPanel>
-                        <local:AreaProgress AreaName="" Percentage="70">
-                            <local:AreaProgress.BarColor>
-                                <SolidColorBrush Color="#2563EB"/>
-                            </local:AreaProgress.BarColor>
-                        </local:AreaProgress>
-                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <TextBlock Text="↑ " Foreground="#2D8A4E" FontSize="12"/>
-                            <TextBlock Text="+10 vs anterior" Foreground="#2D8A4E" FontSize="12"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- Inglés -->
-                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource CardStyle}" Padding="22,18">
-                    <StackPanel>
-                        <TextBlock Text="Inglés" Style="{StaticResource AreaScoreLabel}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="54" FontSize="30" FontWeight="Bold" Foreground="#111827"/>
-                            <TextBlock Text=" / 100" FontSize="13" Foreground="#9CA3AF" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
-                        </StackPanel>
-                        <local:AreaProgress AreaName="" Percentage="54">
-                            <local:AreaProgress.BarColor>
-                                <SolidColorBrush Color="#DC2626"/>
-                            </local:AreaProgress.BarColor>
-                        </local:AreaProgress>
-                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <TextBlock Text="↑ " Foreground="#2D8A4E" FontSize="12"/>
-                            <TextBlock Text="+5 vs anterior" Foreground="#2D8A4E" FontSize="12"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
                 <!-- Área más débil -->
-                <Border Grid.Row="2" Grid.Column="4" CornerRadius="12" Background="#F3F0EA"
-                    Padding="22,18">
+                <Border Grid.Column="1" CornerRadius="12" Background="#F3F0EA" Padding="22,18" VerticalAlignment="Top">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                         <TextBlock Text="Área más débil:" FontSize="13" Foreground="#6B7280"
                                HorizontalAlignment="Center" Margin="0,0,0,4"/>
-                        <TextBlock Text="Inglés" FontSize="16" FontWeight="Bold"
-                               Foreground="#3B2A12" HorizontalAlignment="Center"
+                        <TextBlock Text="{Binding AreaMasDebil.NombreMateria}" FontSize="16" FontWeight="Bold"
+                               Foreground="#3B2A12" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"
                                Margin="0,0,0,18"/>
                         <Button Content="Practicar →" Style="{StaticResource OutlineButton}"
                             HorizontalAlignment="Center"/>

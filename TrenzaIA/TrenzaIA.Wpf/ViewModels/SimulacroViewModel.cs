@@ -137,15 +137,34 @@ namespace TrenzaIA.Wpf.ViewModels
                 MensajeCarga = "Cargando simulacro...";
             
                 IEnumerable<Pregunta> preguntas;
-                if (_tipoSimulacro.Contains("Matematicas")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(1, 25);}
-                else if (_tipoSimulacro.Contains("Lectura")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(2, 25);}
-                else if (_tipoSimulacro.Contains("naturales")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(3, 20);}
-                else if (_tipoSimulacro.Contains("sociales")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(4, 20);}
-                else if (_tipoSimulacro.Contains("Ingl")){preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(5, 25);}
-                else{preguntas = await _preguntaService.ObtenerPreguntasRandom(90);}
+                // Opciones del ComboBox (CrearCuestionario.xaml):
+                //   "Completo — todas las áreas (90 preguntas)"
+                //   "Parcial — Matemáticas (25 preguntas)"
+                //   "Parcial — Lectura crítica (25 preguntas)"
+                //   "Parcial — Ciencias naturales (20 preguntas)"
+                //   "Parcial — C. sociales (20 preguntas)"
+                //   "Parcial — Inglés (25 preguntas)"
+                //   "Personalizado"
+                bool Contains(string keyword) =>
+                    _tipoSimulacro.Contains(keyword, StringComparison.OrdinalIgnoreCase);
+
+                if (Contains("Matemáticas") || Contains("Matematicas"))
+                    preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(1, 25);
+                else if (Contains("Lectura"))
+                    preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(2, 25);
+                else if (Contains("naturales"))
+                    preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(3, 20);
+                else if (Contains("sociales"))
+                    preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(4, 20);
+                else if (Contains("Inglés") || Contains("Ingl"))
+                    preguntas = await _preguntaService.ObtenerPreguntasPorMateriaId(5, 25);
+                else
+                    // "Completo" y "Personalizado" → carga aleatoria completa
+                    preguntas = await _preguntaService.ObtenerPreguntasRandom(90);
 
                 foreach (var pregunta in preguntas)
                 {
+                    var subtema = await _subtemaService.ObtenerSubtemaPorId(pregunta.SubtemaId);
                     var materia = await _subtemaService.ObtenerMateriaPorSubtemaId(pregunta.SubtemaId);
                     var opciones = await _opcionService.ObtenerOpcionesPorPreguntaId(pregunta.Id);
 
@@ -153,6 +172,9 @@ namespace TrenzaIA.Wpf.ViewModels
                     {
                         Pregunta = pregunta,
                         NombreMateria = materia.Nombre ?? "",
+                        MateriaId = materia.Id,
+                        SubtemaId = pregunta.SubtemaId,
+                        NombreSubtema = subtema.Nombre ?? "",
                         Opciones = opciones
                     });
                 }
@@ -291,54 +313,166 @@ namespace TrenzaIA.Wpf.ViewModels
         {
             _timer.Stop();
 
-            // Enviar respuestas a la API
-            int correctas = 0;
+            // Preparar ViewModel de resultados
+            var resultadosVM = new ResultadosViewModel();
+            resultadosVM.SubtituloSimulacro = $"{DateTime.Now:dd 'de' MMMM 'de' yyyy} · {(_conTemporizador ? "90 min" : "Sin tiempo")} · {_tipoSimulacro}";
+            resultadosVM.PercentilTexto = "Estás en el percentil 68 nacional (simulado)";
+
+            int correctasTotales = 0;
             int respondidas = _respuestas.Count;
             int enviadas = 0;
 
+            // Agruparemos resultados para calcular puntajes por materia y subtema
+            // materiaId -> (NombreMateria, correctas, totalPreguntas)
+            var statsMateria = new Dictionary<int, (string Nombre, int Correctas, int Total)>();
+            // subtemaId -> (NombreSubtema, MateriaId, correctas, totalPreguntas)
+            var statsSubtema = new Dictionary<int, (string Nombre, int MateriaId, int Correctas, int Total)>();
+
+            // Primero, registrar totales de preguntas
+            foreach (var p in _preguntas)
+            {
+                // Materia
+                if (!statsMateria.ContainsKey(p.MateriaId))
+                    statsMateria[p.MateriaId] = (p.NombreMateria, 0, 0);
+                var ms = statsMateria[p.MateriaId];
+                statsMateria[p.MateriaId] = (ms.Nombre, ms.Correctas, ms.Total + 1);
+
+                // Subtema
+                if (!statsSubtema.ContainsKey(p.SubtemaId))
+                    statsSubtema[p.SubtemaId] = (p.NombreSubtema, p.MateriaId, 0, 0);
+                var ss = statsSubtema[p.SubtemaId];
+                statsSubtema[p.SubtemaId] = (ss.Nombre, ss.MateriaId, ss.Correctas, ss.Total + 1);
+            }
+
+            // Validar respuestas
+            foreach (var kvp in _respuestas)
+            {
+                int indice = kvp.Key;
+                var opcionSeleccionada = kvp.Value;
+                var pregunta = _preguntas[indice];
+
+                if (opcionSeleccionada.EsCorrecta)
+                {
+                    correctasTotales++;
+                    
+                    var ms = statsMateria[pregunta.MateriaId];
+                    statsMateria[pregunta.MateriaId] = (ms.Nombre, ms.Correctas + 1, ms.Total);
+
+                    var ss = statsSubtema[pregunta.SubtemaId];
+                    statsSubtema[pregunta.SubtemaId] = (ss.Nombre, ss.MateriaId, ss.Correctas + 1, ss.Total);
+                }
+            }
+
+            // Llenar ViewModel
+            resultadosVM.Correctas = correctasTotales;
+            resultadosVM.Incorrectas = TotalPreguntas - correctasTotales; // Asumiendo que sin responder = mal
+            resultadosVM.SinResponder = TotalPreguntas - respondidas;
+
+            int puntajeGlobalAcumulado = 0;
+            MateriaScoreViewModel? peorArea = null;
+
+            var colores = new[] { "#2D8A4E", "#C8962A", "#8B5E3C", "#2563EB", "#DC2626", "#7C3AED", "#DB2777" };
+            int colorIdx = 0;
+
+            foreach (var kvp in statsMateria)
+            {
+                double porcentaje = kvp.Value.Total > 0 ? (double)kvp.Value.Correctas / kvp.Value.Total * 100 : 0;
+                int puntajeMateria = (int)Math.Round(porcentaje);
+                puntajeGlobalAcumulado += puntajeMateria;
+
+                var materiaVM = new MateriaScoreViewModel
+                {
+                    NombreMateria = kvp.Value.Nombre,
+                    Correctas = kvp.Value.Correctas,
+                    TotalPreguntas = kvp.Value.Total,
+                    Porcentaje = porcentaje,
+                    Puntaje = puntajeMateria,
+                    ColorMateria = colores[colorIdx % colores.Length]
+                };
+                colorIdx++;
+
+                // Llenar subtemas de esta materia
+                foreach (var subKvp in statsSubtema.Where(s => s.Value.MateriaId == kvp.Key))
+                {
+                    materiaVM.Subtemas.Add(new SubtemaScoreViewModel
+                    {
+                        NombreSubtema = subKvp.Value.Nombre,
+                        Correctas = subKvp.Value.Correctas,
+                        TotalPreguntas = subKvp.Value.Total
+                    });
+                }
+
+                resultadosVM.Materias.Add(materiaVM);
+
+                if (peorArea == null || materiaVM.Porcentaje < peorArea.Porcentaje)
+                {
+                    peorArea = materiaVM;
+                }
+            }
+
+            resultadosVM.AreaMasDebil = peorArea;
+            resultadosVM.MaximoPuntajeGlobal = statsMateria.Count * 100;
+            
+            // Si es parcial, sobre 100, si son varias, la suma
+            resultadosVM.PuntajeGlobal = puntajeGlobalAcumulado;
+
+            if (resultadosVM.MaximoPuntajeGlobal > 0)
+            {
+                double porcentajeGlobal = (double)resultadosVM.PuntajeGlobal / resultadosVM.MaximoPuntajeGlobal;
+                if (porcentajeGlobal >= 0.8) resultadosVM.MensajeDesempeno = "¡Excelente desempeño!";
+                else if (porcentajeGlobal >= 0.6) resultadosVM.MensajeDesempeno = "¡Muy buen avance!";
+                else if (porcentajeGlobal >= 0.4) resultadosVM.MensajeDesempeno = "¡Sigue practicando!";
+                else resultadosVM.MensajeDesempeno = "¡Hay margen de mejora!";
+            }
+
+            // Persistir
             var simulacro = await _simulacroService.CreateSimulacroAsync(new Simulacro
             {
+                Nombre = $"Simulacro {_tipoSimulacro} - {DateTime.Now:dd/MM/yyyy}",
                 UsuarioId = _usuarioId,
-                puntaje = correctas,
+                puntaje = resultadosVM.PuntajeGlobal,
+                MateriaId = statsMateria.Keys.FirstOrDefault() == 0 ? 1 : statsMateria.Keys.FirstOrDefault()
             });
 
             _simulacroId = simulacro.Id;
             foreach (var kvp in _respuestas)
             {
-                int indice = kvp.Key;
-                var opcionSeleccionada = kvp.Value;
-
-                if (opcionSeleccionada.EsCorrecta)
-                    correctas++;
-
-                // Crear la respuesta en la API
                 try
                 {
                     var respuesta = new RespuestaEstudiante
                     {
-                        PreguntaId = _preguntas[indice].Pregunta.Id,
-                        OpcionId = opcionSeleccionada.OpcionId,
+                        PreguntaId = _preguntas[kvp.Key].Pregunta.Id,
+                        OpcionId = kvp.Value.OpcionId,
                         UsuarioId = _usuarioId,
                         SimulacroId = _simulacroId,
-                        tiempoSegundos = 5400 - _segundosRestantes // tiempo utilizado
+                        tiempoSegundos = 5400 - _segundosRestantes
                     };
-
                     bool ok = await _respuestaService.CrearRespuestaEstudiante(respuesta);
                     if (ok) enviadas++;
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error al enviar respuesta {indice}: {ex.Message}");
+                    Console.WriteLine($"Error al enviar respuesta {kvp.Key}: {ex.Message}");
                 }
-            }            
+            }
 
-            MessageBox.Show(
-                $"Simulacro finalizado.\n\n" +
-                $"✅ Correctas: {correctas} de {TotalPreguntas}\n" +
-                $"📝 Respondidas: {respondidas} de {TotalPreguntas}\n" +
-                $"❌ Sin responder: {TotalPreguntas - respondidas}\n" +
-                $"💾 Respuestas guardadas: {enviadas}",
-                "Resultados", MessageBoxButton.OK, MessageBoxImage.Information);
+            // Navegar a ResultadosPage usando la BarraLateral (Ventana principal)
+            var barraLateral = Application.Current.Windows.OfType<TrenzaIA.Wpf.Views.BarraLateral>().FirstOrDefault();
+            if (barraLateral != null)
+            {
+                var resultadosPage = new TrenzaIA.Wpf.ResultadosPage(resultadosVM);
+                barraLateral.MainFrame.Navigate(resultadosPage);
+            }
+
+            // Cerrar ventana actual del cuestionario
+            foreach (Window window in Application.Current.Windows)
+            {
+                if (window.DataContext == this)
+                {
+                    window.Close();
+                    break;
+                }
+            }
         }
 
         private void Salir()
@@ -365,7 +499,10 @@ namespace TrenzaIA.Wpf.ViewModels
     internal class PreguntaCargada
     {
         public Pregunta Pregunta { get; set; } = new();
+        public int MateriaId { get; set; }
         public string NombreMateria { get; set; } = "";
+        public int SubtemaId { get; set; }
+        public string NombreSubtema { get; set; } = "";
         public List<Opcion> Opciones { get; set; } = new();
     }
 

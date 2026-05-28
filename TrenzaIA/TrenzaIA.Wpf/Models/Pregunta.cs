@@ -14,11 +14,4 @@ namespace TrenzaIA.Wpf.Models
         public List<Opcion> Opciones { get; set; } = new();
         public string RespuestaCorrecta { get; set; } = ""; // "A", "B", "C" o "D"
     }
-
-    public class Simulacro
-    {
-        public string Titulo { get; set; } = "";
-        public int TiempoSegundos { get; set; } = 5400; // 90 min default
-        public List<Pregunta> Preguntas { get; set; } = new();
-    }
 }

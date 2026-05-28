@@ -28,6 +28,7 @@ namespace TrenzaIA.Wpf
         public SimulacrosPage()
         {
             InitializeComponent();
+            DataContext = new TrenzaIA.Wpf.ViewModels.SimulacrosViewModel();
         }
 
         private void AbrirCrearCuestionario_Click(object sender, RoutedEventArgs e)

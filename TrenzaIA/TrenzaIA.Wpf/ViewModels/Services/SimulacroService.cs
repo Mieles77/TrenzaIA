@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,7 +16,7 @@ namespace TrenzaIA.Wpf.ViewModels.Services
 
         public SimulacroService()
         {
-            _httpClient = new HttpClient { BaseAddress = new Uri("http://localhost:5121/api/") };
+            _httpClient = new HttpClient { BaseAddress = new Uri("http://localhost:5121/") };
         }
         public async Task<List<Simulacro>> GetSimulacrosByUsuarioIdAsync(int usuarioId)
         {
