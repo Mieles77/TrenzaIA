@@ -228,11 +228,18 @@
                         <!-- Logo / Icon -->
 
                         <!-- Logo / Icon -->
-                        <Border Width="150" Height="150" CornerRadius="20"
-                                Background="#20FFFFFF">
+                        <Border Width="150" Height="141" CornerRadius="20"
+        Background="#20FFFFFF"
+        HorizontalAlignment="Center"
+        Margin="0,0,0,20">
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.3" Color="#000000"/>
                             </Border.Effect>
+                            <Image Source="/Imagenes/TrenzaIA.png"
+           Width="150" Height="146"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Top"
+           RenderOptions.BitmapScalingMode="HighQuality" Margin="0,16,0,0"/>
                         </Border>
 
                         <TextBlock
@@ -485,7 +492,7 @@
 
                 </Grid>
             </Border>
-            <Image Margin="135,96,135,370" Source="/asdsa-removebg-preview.png" Stretch="Fill" Width="150"/>
+
         </Grid>
     </Border>
 </Window>
