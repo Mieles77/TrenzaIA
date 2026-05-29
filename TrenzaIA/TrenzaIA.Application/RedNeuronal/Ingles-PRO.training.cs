@@ -13,9 +13,9 @@ using Microsoft.ML.Transforms;
 
 namespace TrenzaIA_Application
 {
-    public partial class MLModelSociales
+    public partial class Ingles_PRO
     {
-        public const string RetrainFilePath =  @"C:\Users\PERSONAL\Downloads\Sociales_Ciudadanas_dataset.csv";
+        public const string RetrainFilePath =  @"C:\Users\PERSONAL\Downloads\Ingles_SaberPro_dataset.csv";
         public const char RetrainSeparatorChar = ',';
         public const bool RetrainHasHeader =  true;
         public const bool RetrainAllowQuoting =  false;

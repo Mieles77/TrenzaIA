@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace TrenzaIA_Application
 {
-    public partial class MLModelSociales
+    public partial class Comunicacion_Escrita
     {
         /// <summary>
         /// Permutation feature importance (PFI) is a technique to determine the importance 

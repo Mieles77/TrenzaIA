@@ -7,10 +7,10 @@ using System.IO;
 using System.Collections.Generic;
 namespace TrenzaIA_Application
 {
-    public partial class MLModelSociales
+    public partial class Razonamiento_Cuantitativo
     {
         /// <summary>
-        /// model input class for MLModelSociales.
+        /// model input class for Razonamiento_Cuantitativo.
         /// </summary>
         #region model input class
         public class ModelInput
@@ -60,7 +60,7 @@ namespace TrenzaIA_Application
         #endregion
 
         /// <summary>
-        /// model output class for MLModelSociales.
+        /// model output class for Razonamiento_Cuantitativo.
         /// </summary>
         #region model output class
         public class ModelOutput
@@ -108,7 +108,7 @@ namespace TrenzaIA_Application
 
         #endregion
 
-        private static string MLNetModelPath = Path.GetFullPath("MLModelSociales.mlnet");
+        private static string MLNetModelPath = Path.GetFullPath("Razonamiento-Cuantitativo.mlnet");
 
         public static readonly Lazy<PredictionEngine<ModelInput, ModelOutput>> PredictEngine = new Lazy<PredictionEngine<ModelInput, ModelOutput>>(() => CreatePredictEngine(), true);
 

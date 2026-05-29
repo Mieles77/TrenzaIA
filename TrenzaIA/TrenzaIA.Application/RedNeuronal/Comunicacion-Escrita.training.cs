@@ -13,9 +13,9 @@ using Microsoft.ML.Transforms;
 
 namespace TrenzaIA_Application
 {
-    public partial class MLModelNaturales
+    public partial class Comunicacion_Escrita
     {
-        public const string RetrainFilePath =  @"C:\Users\PERSONAL\Downloads\Ciencias_Naturales_dataset.csv";
+        public const string RetrainFilePath =  @"C:\Users\PERSONAL\Downloads\Comunicacion_Escrita_SaberPro_dataset.csv";
         public const char RetrainSeparatorChar = ',';
         public const bool RetrainHasHeader =  true;
         public const bool RetrainAllowQuoting =  false;
@@ -96,7 +96,7 @@ namespace TrenzaIA_Application
                                     .Append(mlContext.Transforms.Text.FeaturizeText(inputColumnName:@"Subtema",outputColumnName:@"Subtema"))      
                                     .Append(mlContext.Transforms.Concatenate(@"Features", new []{@"Dificultad",@"RegistroId",@"UsuarioId",@"SubtemaId",@"EsCorrecta",@"TiempoRespondidoSegundos",@"NumeroPreguntaEnSimulacro",@"IntentoNumero",@"Subtema"}))      
                                     .Append(mlContext.Transforms.Conversion.MapValueToKey(outputColumnName:@"DiagnosticoNivel",inputColumnName:@"DiagnosticoNivel",addKeyValueAnnotationsAsText:false))      
-                                    .Append(mlContext.MulticlassClassification.Trainers.OneVersusAll(binaryEstimator:mlContext.BinaryClassification.Trainers.FastTree(new FastTreeBinaryTrainer.Options(){NumberOfLeaves=4,MinimumExampleCountPerLeaf=9,NumberOfTrees=4,MaximumBinCountPerFeature=84,FeatureFraction=0.99999999,LearningRate=0.7475510142608986,LabelColumnName=@"DiagnosticoNivel",FeatureColumnName=@"Features",DiskTranspose=false}),labelColumnName: @"DiagnosticoNivel"))      
+                                    .Append(mlContext.MulticlassClassification.Trainers.OneVersusAll(binaryEstimator:mlContext.BinaryClassification.Trainers.FastForest(new FastForestBinaryTrainer.Options(){NumberOfTrees=4,NumberOfLeaves=4,FeatureFraction=1F,LabelColumnName=@"DiagnosticoNivel",FeatureColumnName=@"Features"}),labelColumnName:@"DiagnosticoNivel"))      
                                     .Append(mlContext.Transforms.Conversion.MapKeyToValue(outputColumnName:@"PredictedLabel",inputColumnName:@"PredictedLabel"));
 
             return pipeline;

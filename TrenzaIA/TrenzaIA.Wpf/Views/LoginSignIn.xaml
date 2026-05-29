@@ -256,7 +256,7 @@
                                    HorizontalAlignment="Center"
                                    TextAlignment="Center"
                                    LineHeight="24"
-                                   Margin="0,0,0,50"><Run Language="es-co" Text="Mejora"/><Run Text=" tu"/><Run Language="es-co" Text=" puntaje"/><Run Text=" "/><LineBreak/><Run Text="IC"/><Run Text="F"/><Run Text="ES"/><LineBreak/><Run/><Run Text=" "/></TextBlock>
+                                   Margin="0,0,0,50"><Run Text="Mejora"/><Run Text=" tu"/><Run Text=" puntaje"/><Run Text=" "/><LineBreak/><Run Text="IC"/><Run Text="F"/><Run Text="ES"/><Run Language="es-es" Text=" Pro"/><LineBreak/><Run/><Run Text=" "/></TextBlock>
 
                         <!-- Feature Pills -->
                         <StackPanel >
@@ -380,15 +380,6 @@
                                 <ColumnDefinition Width="140"/>
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Height="1" Background="#DDF0E6" VerticalAlignment="Center"/>
-                            <Border Grid.Column="1" CornerRadius="12" BorderThickness="1.5" BorderBrush="#DDF0E6"
-                                    Background="White" Height="44" Cursor="Hand">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" >
-                                    <TextBlock Text="G" FontFamily="Segoe UI Black" FontSize="16" Foreground="#34A853"/>
-                                    <TextBlock Text="Google" FontFamily="Segoe UI Semibold" FontSize="13" Foreground="#0D2B1A"/>
-                                </StackPanel>
-                            </Border>
-                            <Border Grid.Column="2" Height="1" Background="#DDF0E6" VerticalAlignment="Center"/>
                         </Grid>
 
                         <!-- Switch to Register -->

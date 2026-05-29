@@ -7,10 +7,10 @@ using System.IO;
 using System.Collections.Generic;
 namespace TrenzaIA_Application
 {
-    public partial class MLModel
+    public partial class Competencias_Ciudadanas
     {
         /// <summary>
-        /// model input class for MLModel.
+        /// model input class for Competencias_Ciudadanas.
         /// </summary>
         #region model input class
         public class ModelInput
@@ -60,7 +60,7 @@ namespace TrenzaIA_Application
         #endregion
 
         /// <summary>
-        /// model output class for MLModel.
+        /// model output class for Competencias_Ciudadanas.
         /// </summary>
         #region model output class
         public class ModelOutput
@@ -108,7 +108,7 @@ namespace TrenzaIA_Application
 
         #endregion
 
-        private static string MLNetModelPath = Path.GetFullPath("MLModel.mlnet");
+        private static string MLNetModelPath = Path.GetFullPath("Competencias-Ciudadanas.mlnet");
 
         public static readonly Lazy<PredictionEngine<ModelInput, ModelOutput>> PredictEngine = new Lazy<PredictionEngine<ModelInput, ModelOutput>>(() => CreatePredictEngine(), true);
 

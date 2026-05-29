@@ -8,14 +8,14 @@ using System.Threading.Tasks;
 using Microsoft.ML;
 using Microsoft.ML.Data;
 using Microsoft.ML.Trainers;
-using Microsoft.ML.Trainers.LightGbm;
+using Microsoft.ML.Trainers.FastTree;
 using Microsoft.ML.Transforms;
 
 namespace TrenzaIA_Application
 {
-    public partial class MLModelEspañol
+    public partial class Lectura_Critica
     {
-        public const string RetrainFilePath =  @"C:\Users\PERSONAL\Downloads\Lectura_Critica_dataset.csv";
+        public const string RetrainFilePath =  @"C:\Users\PERSONAL\Downloads\Lectura_Critica_SaberPro_dataset.csv";
         public const char RetrainSeparatorChar = ',';
         public const bool RetrainHasHeader =  true;
         public const bool RetrainAllowQuoting =  false;
@@ -96,7 +96,7 @@ namespace TrenzaIA_Application
                                     .Append(mlContext.Transforms.Text.FeaturizeText(inputColumnName:@"Subtema",outputColumnName:@"Subtema"))      
                                     .Append(mlContext.Transforms.Concatenate(@"Features", new []{@"Dificultad",@"RegistroId",@"UsuarioId",@"SubtemaId",@"EsCorrecta",@"TiempoRespondidoSegundos",@"NumeroPreguntaEnSimulacro",@"IntentoNumero",@"Subtema"}))      
                                     .Append(mlContext.Transforms.Conversion.MapValueToKey(outputColumnName:@"DiagnosticoNivel",inputColumnName:@"DiagnosticoNivel",addKeyValueAnnotationsAsText:false))      
-                                    .Append(mlContext.MulticlassClassification.Trainers.LightGbm(new LightGbmMulticlassTrainer.Options(){NumberOfLeaves=4,NumberOfIterations=4,MinimumExampleCountPerLeaf=20,LearningRate=1,LabelColumnName=@"DiagnosticoNivel",FeatureColumnName=@"Features",Booster=new GradientBooster.Options(){SubsampleFraction=1,FeatureFraction=1,L1Regularization=2E-10,L2Regularization=1},MaximumBinCountPerFeature=254}))      
+                                    .Append(mlContext.MulticlassClassification.Trainers.OneVersusAll(binaryEstimator:mlContext.BinaryClassification.Trainers.FastTree(new FastTreeBinaryTrainer.Options(){NumberOfLeaves=5,MinimumExampleCountPerLeaf=18,NumberOfTrees=4,MaximumBinCountPerFeature=235,FeatureFraction=0.9635202346912157,LearningRate=0.5288441860093026,LabelColumnName=@"DiagnosticoNivel",FeatureColumnName=@"Features",DiskTranspose=false}),labelColumnName: @"DiagnosticoNivel"))      
                                     .Append(mlContext.Transforms.Conversion.MapKeyToValue(outputColumnName:@"PredictedLabel",inputColumnName:@"PredictedLabel"));
 
             return pipeline;

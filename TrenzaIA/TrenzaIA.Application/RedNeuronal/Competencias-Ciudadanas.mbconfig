@@ -8,7 +8,7 @@
     "KeepPunctuations": false,
     "AllowQuoting": false,
     "Type": "TabularFile",
-    "FilePath": "C:\\Users\\PERSONAL\\Downloads\\Ciencias_Naturales_dataset.csv",
+    "FilePath": "C:\\Users\\PERSONAL\\Downloads\\Competencias_Ciudadanas_SaberPro_dataset.csv",
     "Delimiter": ",",
     "DecimalMarker": ".",
     "HasHeader": true,
@@ -89,7 +89,7 @@
         "ColumnName": "DiagnosticoNivel",
         "ColumnPurpose": "Label",
         "ColumnDataFormat": "String",
-        "IsCategorical": false,
+        "IsCategorical": true,
         "Type": "Column",
         "Version": 5
       }
@@ -106,161 +106,9 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "FastTreeOva",
-        "Score": 0.99901960784313726,
-        "RuntimeInSeconds": 1.176,
-        "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e12",
-          "e0": {
-            "OutputColumnNames": [
-              "Dificultad"
-            ],
-            "InputColumnNames": [
-              "Dificultad"
-            ]
-          },
-          "e1": {
-            "OutputColumnNames": [
-              "RegistroId",
-              "UsuarioId",
-              "SubtemaId",
-              "EsCorrecta",
-              "TiempoRespondidoSegundos",
-              "NumeroPreguntaEnSimulacro",
-              "IntentoNumero"
-            ],
-            "InputColumnNames": [
-              "RegistroId",
-              "UsuarioId",
-              "SubtemaId",
-              "EsCorrecta",
-              "TiempoRespondidoSegundos",
-              "NumeroPreguntaEnSimulacro",
-              "IntentoNumero"
-            ]
-          },
-          "e12": {
-            "OutputColumnName": "PredictedLabel",
-            "InputColumnName": "PredictedLabel"
-          },
-          "e2": {
-            "InputColumnName": "Subtema",
-            "OutputColumnName": "Subtema"
-          },
-          "e3": {
-            "InputColumnNames": [
-              "Dificultad",
-              "RegistroId",
-              "UsuarioId",
-              "SubtemaId",
-              "EsCorrecta",
-              "TiempoRespondidoSegundos",
-              "NumeroPreguntaEnSimulacro",
-              "IntentoNumero",
-              "Subtema"
-            ],
-            "OutputColumnName": "Features"
-          },
-          "e4": {
-            "OutputColumnName": "DiagnosticoNivel",
-            "InputColumnName": "DiagnosticoNivel",
-            "AddKeyValueAnnotationsAsText": false
-          },
-          "e5": {
-            "NumberOfLeaves": 4,
-            "MinimumExampleCountPerLeaf": 9,
-            "NumberOfTrees": 4,
-            "MaximumBinCountPerFeature": 84,
-            "FeatureFraction": 0.99999999,
-            "LearningRate": 0.74755101426089865,
-            "LabelColumnName": "DiagnosticoNivel",
-            "FeatureColumnName": "Features",
-            "DiskTranspose": false
-          }
-        }
-      },
-      {
-        "Version": 1,
-        "Type": "Trial",
-        "TrainerName": "FastTreeOva",
-        "Score": 0.997737556561086,
-        "RuntimeInSeconds": 1.158,
-        "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e12",
-          "e0": {
-            "OutputColumnNames": [
-              "Dificultad"
-            ],
-            "InputColumnNames": [
-              "Dificultad"
-            ]
-          },
-          "e1": {
-            "OutputColumnNames": [
-              "RegistroId",
-              "UsuarioId",
-              "SubtemaId",
-              "EsCorrecta",
-              "TiempoRespondidoSegundos",
-              "NumeroPreguntaEnSimulacro",
-              "IntentoNumero"
-            ],
-            "InputColumnNames": [
-              "RegistroId",
-              "UsuarioId",
-              "SubtemaId",
-              "EsCorrecta",
-              "TiempoRespondidoSegundos",
-              "NumeroPreguntaEnSimulacro",
-              "IntentoNumero"
-            ]
-          },
-          "e12": {
-            "OutputColumnName": "PredictedLabel",
-            "InputColumnName": "PredictedLabel"
-          },
-          "e2": {
-            "InputColumnName": "Subtema",
-            "OutputColumnName": "Subtema"
-          },
-          "e3": {
-            "InputColumnNames": [
-              "Dificultad",
-              "RegistroId",
-              "UsuarioId",
-              "SubtemaId",
-              "EsCorrecta",
-              "TiempoRespondidoSegundos",
-              "NumeroPreguntaEnSimulacro",
-              "IntentoNumero",
-              "Subtema"
-            ],
-            "OutputColumnName": "Features"
-          },
-          "e4": {
-            "OutputColumnName": "DiagnosticoNivel",
-            "InputColumnName": "DiagnosticoNivel",
-            "AddKeyValueAnnotationsAsText": false
-          },
-          "e5": {
-            "NumberOfLeaves": 4,
-            "MinimumExampleCountPerLeaf": 6,
-            "NumberOfTrees": 4,
-            "MaximumBinCountPerFeature": 116,
-            "FeatureFraction": 0.97594329788487222,
-            "LearningRate": 0.99999977667298645,
-            "LabelColumnName": "DiagnosticoNivel",
-            "FeatureColumnName": "Features",
-            "DiskTranspose": false
-          }
-        }
-      },
-      {
-        "Version": 1,
-        "Type": "Trial",
         "TrainerName": "LightGbmMulti",
-        "Score": 0.997737556561086,
-        "RuntimeInSeconds": 1.447,
+        "Score": 1.0,
+        "RuntimeInSeconds": 0.265,
         "Parameter": {
           "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e7 * e12",
           "e0": {
@@ -319,15 +167,15 @@
             "AddKeyValueAnnotationsAsText": false
           },
           "e7": {
-            "NumberOfLeaves": 438,
+            "NumberOfLeaves": 4,
             "MinimumExampleCountPerLeaf": 20,
-            "LearningRate": 0.99999977667298645,
-            "NumberOfTrees": 445,
-            "SubsampleFraction": 0.93757414061334787,
-            "MaximumBinCountPerFeature": 223,
-            "FeatureFraction": 0.99999999,
-            "L1Regularization": 2.7819381502491534E-10,
-            "L2Regularization": 0.94132966653617933,
+            "LearningRate": 1.0,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 1.0,
+            "MaximumBinCountPerFeature": 254,
+            "FeatureFraction": 1.0,
+            "L1Regularization": 2E-10,
+            "L2Regularization": 1.0,
             "LabelColumnName": "DiagnosticoNivel",
             "FeatureColumnName": "Features"
           }
@@ -337,8 +185,8 @@
         "Version": 1,
         "Type": "Trial",
         "TrainerName": "LightGbmMulti",
-        "Score": 0.997737556561086,
-        "RuntimeInSeconds": 7.615,
+        "Score": 1.0,
+        "RuntimeInSeconds": 0.224,
         "Parameter": {
           "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e7 * e12",
           "e0": {
@@ -397,15 +245,15 @@
             "AddKeyValueAnnotationsAsText": false
           },
           "e7": {
-            "NumberOfLeaves": 1111,
-            "MinimumExampleCountPerLeaf": 20,
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 21,
             "LearningRate": 0.99999977667298645,
-            "NumberOfTrees": 1779,
-            "SubsampleFraction": 0.99999977667298645,
-            "MaximumBinCountPerFeature": 168,
-            "FeatureFraction": 0.99999999,
-            "L1Regularization": 4.2364807951028887E-10,
-            "L2Regularization": 0.73721263223701738,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 0.36865254751498511,
+            "MaximumBinCountPerFeature": 209,
+            "FeatureFraction": 0.9374662168226503,
+            "L1Regularization": 2E-10,
+            "L2Regularization": 0.580806066642626,
             "LabelColumnName": "DiagnosticoNivel",
             "FeatureColumnName": "Features"
           }
@@ -414,11 +262,11 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "FastTreeOva",
-        "Score": 0.997737556561086,
-        "RuntimeInSeconds": 2.14,
+        "TrainerName": "FastForestOva",
+        "Score": 0.98333333333333317,
+        "RuntimeInSeconds": 1.985,
         "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e12",
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e6 * e12",
           "e0": {
             "OutputColumnNames": [
               "Dificultad"
@@ -474,16 +322,156 @@
             "InputColumnName": "DiagnosticoNivel",
             "AddKeyValueAnnotationsAsText": false
           },
-          "e5": {
-            "NumberOfLeaves": 17,
-            "MinimumExampleCountPerLeaf": 3,
-            "NumberOfTrees": 4,
-            "MaximumBinCountPerFeature": 89,
-            "FeatureFraction": 0.99999999,
-            "LearningRate": 0.013560851011808607,
+          "e6": {
+            "NumberOfTrees": 9,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
             "LabelColumnName": "DiagnosticoNivel",
-            "FeatureColumnName": "Features",
-            "DiskTranspose": false
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.98333333333333317,
+        "RuntimeInSeconds": 2.128,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e6 * e12",
+          "e0": {
+            "OutputColumnNames": [
+              "Dificultad"
+            ],
+            "InputColumnNames": [
+              "Dificultad"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "RegistroId",
+              "UsuarioId",
+              "SubtemaId",
+              "EsCorrecta",
+              "TiempoRespondidoSegundos",
+              "NumeroPreguntaEnSimulacro",
+              "IntentoNumero"
+            ],
+            "InputColumnNames": [
+              "RegistroId",
+              "UsuarioId",
+              "SubtemaId",
+              "EsCorrecta",
+              "TiempoRespondidoSegundos",
+              "NumeroPreguntaEnSimulacro",
+              "IntentoNumero"
+            ]
+          },
+          "e12": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnName": "Subtema",
+            "OutputColumnName": "Subtema"
+          },
+          "e3": {
+            "InputColumnNames": [
+              "Dificultad",
+              "RegistroId",
+              "UsuarioId",
+              "SubtemaId",
+              "EsCorrecta",
+              "TiempoRespondidoSegundos",
+              "NumeroPreguntaEnSimulacro",
+              "IntentoNumero",
+              "Subtema"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e4": {
+            "OutputColumnName": "DiagnosticoNivel",
+            "InputColumnName": "DiagnosticoNivel",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e6": {
+            "NumberOfTrees": 12,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "DiagnosticoNivel",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.98333333333333317,
+        "RuntimeInSeconds": 2.093,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e6 * e12",
+          "e0": {
+            "OutputColumnNames": [
+              "Dificultad"
+            ],
+            "InputColumnNames": [
+              "Dificultad"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "RegistroId",
+              "UsuarioId",
+              "SubtemaId",
+              "EsCorrecta",
+              "TiempoRespondidoSegundos",
+              "NumeroPreguntaEnSimulacro",
+              "IntentoNumero"
+            ],
+            "InputColumnNames": [
+              "RegistroId",
+              "UsuarioId",
+              "SubtemaId",
+              "EsCorrecta",
+              "TiempoRespondidoSegundos",
+              "NumeroPreguntaEnSimulacro",
+              "IntentoNumero"
+            ]
+          },
+          "e12": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnName": "Subtema",
+            "OutputColumnName": "Subtema"
+          },
+          "e3": {
+            "InputColumnNames": [
+              "Dificultad",
+              "RegistroId",
+              "UsuarioId",
+              "SubtemaId",
+              "EsCorrecta",
+              "TiempoRespondidoSegundos",
+              "NumeroPreguntaEnSimulacro",
+              "IntentoNumero",
+              "Subtema"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e4": {
+            "OutputColumnName": "DiagnosticoNivel",
+            "InputColumnName": "DiagnosticoNivel",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e6": {
+            "NumberOfTrees": 9,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "DiagnosticoNivel",
+            "FeatureColumnName": "Features"
           }
         }
       }
@@ -505,7 +493,7 @@
     },
     "Schema": "e0 * e1 * e2 * e3 * e4 * (e5 + e6 + e7 + e8 + e9 + e10 + e11) * e12",
     "MetricName": "MacroAccuracy",
-    "ModelFilePath": "D:\\source\\repos\\TrenzaIA2\\TrenzaIA\\TrenzaIA.Application\\MLModelNaturales.mlnet"
+    "ModelFilePath": "D:\\source\\repos\\TrenzaIA2\\TrenzaIA\\TrenzaIA.Application\\RedNeuronal\\Competencias-Ciudadanas.mlnet"
   },
   "Type": "TrainingConfig",
   "Version": 5,
@@ -513,7 +501,7 @@
     "Version": 2,
     "Subsampling": false,
     "Type": "ClassificationTrainingOption",
-    "TrainingTime": 900,
+    "TrainingTime": 100,
     "LabelColumn": "DiagnosticoNivel",
     "ValidationOption": {
       "Version": 0,
