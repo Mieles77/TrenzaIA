@@ -1,4 +1,5 @@
 using TrenzaIA.Domain.Interfaces;
+using TrenzaIA.Domain.Enums;
 
 namespace TrenzaIA.Domain.Entities
 {
@@ -6,9 +7,10 @@ namespace TrenzaIA.Domain.Entities
     {
         public int SubtemaId { get; set; }
         public Subtema? Subtema { get; set; }
-        public string Enunciado { get; set; }
-        public string justificacion { get; set; }
+        public string? Enunciado { get; set; }
+        public string? justificacion { get; set; }
 
-        public string Nombre { get; set; }
+        public EDificultadPregunta dificultadPregunta {get; set;}
+        public string? Nombre { get; set; }
     }
 }

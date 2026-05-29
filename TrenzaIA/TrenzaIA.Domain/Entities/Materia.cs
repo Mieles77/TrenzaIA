@@ -4,6 +4,6 @@ namespace TrenzaIA.Domain.Entities
 {
     public class Materia : BaseEntity, IEntity
     {
-        public string Nombre { get; set; }
+        public string? Nombre { get; set; }
     }
 }
