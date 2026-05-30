@@ -20,6 +20,13 @@ namespace TrenzaIA.Infrastructure.Repositories
         {
             return await _context.Usuarios.FirstOrDefaultAsync(u => u.Nombre == name);
         }
+
+        public async Task<IEnumerable<Usuario>> GetByCarreraAsync(int carreraId)
+        {
+            return await _context.Usuarios
+            .Where(u => u.CarreraId == carreraId)
+            .ToListAsync();
+        }
         
     }
 }

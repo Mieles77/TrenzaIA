@@ -17,12 +17,19 @@ namespace TrenzaIA.Infrastructure.Persistencia
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<RespuestaEstudiante> RespuestasEstudiantes { get; set; }
         public DbSet<Simulacro> Simulacros { get; set; }
+        public DbSet<Carrera> Carreras {get; set;}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
             // ── Configuración de Esquema y Mapeo de Tablas a Mayúsculas para Oracle ───────────────────
+            modelBuilder.Entity<Carrera>(entity =>
+            {
+                entity.ToTable("CARRERAS");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Nombre).IsRequired().HasMaxLength(150);
+            });
             
             modelBuilder.Entity<Materia>(entity =>
             {
@@ -55,6 +62,8 @@ namespace TrenzaIA.Infrastructure.Persistencia
                       .WithMany()
                       .HasForeignKey(p => p.SubtemaId)
                       .OnDelete(DeleteBehavior.Cascade);
+
+                entity.Property(e => e.dificultadPregunta).IsRequired();
             });
 
             modelBuilder.Entity<Opcion>(entity =>
@@ -77,6 +86,10 @@ namespace TrenzaIA.Infrastructure.Persistencia
                 entity.Property(e => e.Nombre).IsRequired().HasMaxLength(150);
                 entity.Property(e => e.CorreoElectronico).IsRequired().HasMaxLength(150);
                 entity.Property(e => e.Contraseña).IsRequired().HasMaxLength(255);
+                entity.HasOne(c => c.Carrera)
+                      .WithMany()
+                      .HasForeignKey(c => c.CarreraId)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<RespuestaEstudiante>(entity =>

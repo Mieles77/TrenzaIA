@@ -6,5 +6,6 @@ namespace TrenzaIA.Application.Interfaces
     {
         Task<Usuario?> GetByEmailAsync(string email);
         Task<Usuario?> GetByNameAsync(string name);
+        Task<IEnumerable<Usuario>> GetByCarreraAsync(int carrera);
     }
 }

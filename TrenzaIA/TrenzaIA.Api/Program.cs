@@ -37,6 +37,7 @@ builder.Services.AddScoped<IOpcionRepository, OpcionRepository>();
 builder.Services.AddScoped<IPreguntaRepository, PreguntaRepository>();
 builder.Services.AddScoped<IRespuestaEstudianteRepository, RespuestaEstudianteRepository>();
 builder.Services.AddScoped<ISimulacroRepository, SimulacroRepository>();
+builder.Services.AddScoped<ICarreraRepository, CarreraRepository>();
 
 // ── JWT Authentication ─────────────────────────────────────────────────────────
 var jwtSecret   = Environment.GetEnvironmentVariable("JWT_SECRET")   ?? throw new InvalidOperationException("JWT_SECRET is not set in .env");
@@ -64,6 +65,16 @@ builder.Services.AddAuthorization();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// ── CORS ─────────────────────────────────────────────────────────
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowWebClient", policy =>
+    {
+        policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+    });
+});
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -75,6 +86,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowWebClient");
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

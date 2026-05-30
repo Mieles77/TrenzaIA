@@ -12,17 +12,10 @@ namespace TrenzaIA.Api.Controllers
            _repository = repository; 
         }
 
-        [HttpGet]
-        [Route("usuario/{id}")]
+        [HttpGet("usuario/{id}")]
         public async Task<IActionResult> GetSimulacroByUsuarioIdAsync (int id)
         {
             var simulacro = await _repository.GetSimulacrosByUsuarioIdAsync(id);
-
-            if (simulacro == null || !simulacro.Any())
-            {
-                return NotFound();
-            }
-
             return Ok(simulacro);
         }
     }

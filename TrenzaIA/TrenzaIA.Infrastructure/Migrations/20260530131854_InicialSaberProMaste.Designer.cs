@@ -12,8 +12,8 @@ using TrenzaIA.Infrastructure.Persistencia;
 namespace TrenzaIA.Infrastructure.Migrations
 {
     [DbContext(typeof(TrenzaIADbContext))]
-    [Migration("20260529170317_ActualizacionSaberProAdaptativo")]
-    partial class ActualizacionSaberProAdaptativo
+    [Migration("20260530131854_InicialSaberProMaste")]
+    partial class InicialSaberProMaste
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,30 @@ namespace TrenzaIA.Infrastructure.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("TrenzaIA.Domain.Entities.Carrera", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("NVARCHAR2(150)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CARRERAS", (string)null);
+                });
 
             modelBuilder.Entity("TrenzaIA.Domain.Entities.Materia", b =>
                 {
@@ -313,6 +337,9 @@ namespace TrenzaIA.Infrastructure.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("TIMESTAMP(7)");
 
+                    b.Property<int>("dificultadPregunta")
+                        .HasColumnType("NUMBER(10)");
+
                     b.Property<string>("justificacion")
                         .HasMaxLength(1000)
                         .HasColumnType("NVARCHAR2(1000)");
@@ -332,6 +359,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                             Nombre = "Función de activación",
                             SubtemaId = 1,
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            dificultadPregunta = 0,
                             justificacion = "La función de activación introduce no linealidad en la red, lo que permite aprender relaciones complejas entre los datos de entrada y salida."
                         },
                         new
@@ -342,6 +370,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                             Nombre = "Tokenización",
                             SubtemaId = 2,
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            dificultadPregunta = 0,
                             justificacion = "La tokenización es el paso fundamental en PLN donde el texto se segmenta en tokens."
                         },
                         new
@@ -352,6 +381,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                             Nombre = "Carga diferida vs Carga ansiosa",
                             SubtemaId = 3,
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            dificultadPregunta = 0,
                             justificacion = "El método Include realiza una Carga Ansiosa (Eager Loading) para traer los datos relacionados en la misma consulta SQL."
                         },
                         new
@@ -362,6 +392,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                             Nombre = "Delegado Func",
                             SubtemaId = 4,
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            dificultadPregunta = 0,
                             justificacion = "Func<int, int, bool> representa un delegado que recibe dos enteros y devuelve un valor booleano."
                         },
                         new
@@ -372,6 +403,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                             Nombre = "Triggers Oracle",
                             SubtemaId = 5,
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            dificultadPregunta = 0,
                             justificacion = "Un trigger con la cláusula FOR EACH ROW es un trigger de fila (Row-level trigger) que se ejecuta por cada fila afectada."
                         });
                 });
@@ -592,8 +624,8 @@ namespace TrenzaIA.Infrastructure.Migrations
 
                     OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Carrera")
-                        .HasColumnType("NVARCHAR2(2000)");
+                    b.Property<int>("CarreraId")
+                        .HasColumnType("NUMBER(10)");
 
                     b.Property<string>("Contraseña")
                         .IsRequired()
@@ -613,10 +645,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("NVARCHAR2(150)");
 
-                    b.Property<int>("SubtemaDesentajaId")
-                        .HasColumnType("NUMBER(10)");
-
-                    b.Property<int?>("SubtemaId")
+                    b.Property<int?>("SubtemaDesventajaId")
                         .HasColumnType("NUMBER(10)");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -624,7 +653,9 @@ namespace TrenzaIA.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SubtemaId");
+                    b.HasIndex("CarreraId");
+
+                    b.HasIndex("SubtemaDesventajaId");
 
                     b.ToTable("USUARIOS", (string)null);
 
@@ -632,21 +663,21 @@ namespace TrenzaIA.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            CarreraId = 0,
                             Contraseña = "password123",
                             CorreoElectronico = "carlos.mieles@trenzaia.com",
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Nombre = "Carlos Mieles",
-                            SubtemaDesentajaId = 0,
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 2,
+                            CarreraId = 0,
                             Contraseña = "secure456",
                             CorreoElectronico = "ana.gomez@trenzaia.com",
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Nombre = "Ana Gomez",
-                            SubtemaDesentajaId = 0,
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
@@ -740,11 +771,19 @@ namespace TrenzaIA.Infrastructure.Migrations
 
             modelBuilder.Entity("TrenzaIA.Domain.Entities.Usuario", b =>
                 {
-                    b.HasOne("TrenzaIA.Domain.Entities.Subtema", "Subtema")
+                    b.HasOne("TrenzaIA.Domain.Entities.Carrera", "Carrera")
                         .WithMany()
-                        .HasForeignKey("SubtemaId");
+                        .HasForeignKey("CarreraId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("Subtema");
+                    b.HasOne("TrenzaIA.Domain.Entities.Subtema", "SubtemaDesventaja")
+                        .WithMany()
+                        .HasForeignKey("SubtemaDesventajaId");
+
+                    b.Navigation("Carrera");
+
+                    b.Navigation("SubtemaDesventaja");
                 });
 #pragma warning restore 612, 618
         }

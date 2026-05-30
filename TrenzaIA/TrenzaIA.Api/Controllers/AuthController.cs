@@ -39,7 +39,7 @@ namespace TrenzaIA.Api.Controllers
                 user = await _userRepo.GetByNameAsync(request.Nombre);
 
             if (user is null)
-                return Unauthorized(new { message = "Credenciales inválidas." });            
+                return Unauthorized(new { message = "Credenciales inválidas." });
 
             bool passwordValid = BCrypt.Net.BCrypt.Verify(request.Contraseña, user.Contraseña);
             if (!passwordValid)
@@ -81,15 +81,19 @@ namespace TrenzaIA.Api.Controllers
                 string.IsNullOrWhiteSpace(request.Contraseña))
                 return BadRequest(new { message = "Nombre, email y contraseña son requeridos." });
 
+            if (request.CarreraId <= 0)
+                return BadRequest(new { message = "Debes seleccionar una carrera válida." });
+
             var existing = await _userRepo.GetByEmailAsync(request.CorreoElectronico);
             if (existing is not null)
                 return Conflict(new { message = "Ya existe un usuario con ese email." });
 
             var user = new Usuario
             {
-                Nombre         = request.Nombre,
+                Nombre            = request.Nombre,
                 CorreoElectronico = request.CorreoElectronico,
-                Contraseña = BCrypt.Net.BCrypt.HashPassword(request.Contraseña)
+                Contraseña        = BCrypt.Net.BCrypt.HashPassword(request.Contraseña),
+                CarreraId         = request.CarreraId
             };
 
             await _userRepo.CreateAsync(user);
@@ -98,5 +102,5 @@ namespace TrenzaIA.Api.Controllers
     }
 
     public record LoginRequest(string? Nombre, string? CorreoElectronico, string Contraseña);
-    public record RegisterRequest(string Nombre, string CorreoElectronico, string Contraseña);
+    public record RegisterRequest(string Nombre, string CorreoElectronico, string Contraseña, int CarreraId);
 }

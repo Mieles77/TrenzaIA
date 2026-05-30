@@ -22,6 +22,30 @@ namespace TrenzaIA.Infrastructure.Migrations
 
             OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("TrenzaIA.Domain.Entities.Carrera", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("NVARCHAR2(150)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TIMESTAMP(7)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CARRERAS", (string)null);
+                });
+
             modelBuilder.Entity("TrenzaIA.Domain.Entities.Materia", b =>
                 {
                     b.Property<int>("Id")
@@ -597,8 +621,8 @@ namespace TrenzaIA.Infrastructure.Migrations
 
                     OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Carrera")
-                        .HasColumnType("NVARCHAR2(2000)");
+                    b.Property<int>("CarreraId")
+                        .HasColumnType("NUMBER(10)");
 
                     b.Property<string>("Contraseña")
                         .IsRequired()
@@ -626,6 +650,8 @@ namespace TrenzaIA.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CarreraId");
+
                     b.HasIndex("SubtemaDesventajaId");
 
                     b.ToTable("USUARIOS", (string)null);
@@ -634,6 +660,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            CarreraId = 0,
                             Contraseña = "password123",
                             CorreoElectronico = "carlos.mieles@trenzaia.com",
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
@@ -643,6 +670,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
+                            CarreraId = 0,
                             Contraseña = "secure456",
                             CorreoElectronico = "ana.gomez@trenzaia.com",
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
@@ -740,9 +768,17 @@ namespace TrenzaIA.Infrastructure.Migrations
 
             modelBuilder.Entity("TrenzaIA.Domain.Entities.Usuario", b =>
                 {
+                    b.HasOne("TrenzaIA.Domain.Entities.Carrera", "Carrera")
+                        .WithMany()
+                        .HasForeignKey("CarreraId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("TrenzaIA.Domain.Entities.Subtema", "SubtemaDesventaja")
                         .WithMany()
                         .HasForeignKey("SubtemaDesventajaId");
+
+                    b.Navigation("Carrera");
 
                     b.Navigation("SubtemaDesventaja");
                 });
