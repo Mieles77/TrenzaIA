@@ -216,7 +216,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetId = item.getAttribute('data-target');
             document.getElementById(targetId).style.display = 'block';
 
-            if (targetId === 'simulacros-content') fetchSimulacros();
+            if (targetId === 'simulacros-content') {
+                window.location.href = 'Simulacro/Simulacro.html';
+                return;
+            }
+
             if (targetId === 'subtemas-content')   fetchSubtemas();
             if (targetId === 'opciones-content')   fetchOpciones();
 
@@ -303,7 +307,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 : '';
             container.appendChild(createCard(
                 item.nombre || 'Simulacro',
-                `${fecha ? fecha + ' · ' : ''}${item.puntaje ?? ''} pts`
+                `${fecha ? fecha + ' · ' : ''}${item.puntaje ?? ''} pts`,
+                'simulacro/simulacro.html'
             ));
         });
     }
@@ -361,14 +366,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ── UI HELPER ─────────────────────────────────────────────────────────────
-    function createCard(title, subtitle) {
-        const div = document.createElement('div');
-        div.className = 'data-card glass-panel card-hover';
-        div.innerHTML = `
-            <h3>${title}</h3>
-            <p>${subtitle}</p>
-            <button class="btn-primary" style="margin-top:auto;">Abrir</button>
-        `;
-        return div;
+    function createCard(title, subtitle, href = null) {
+    const div = document.createElement('div');
+    div.className = 'data-card glass-panel card-hover';
+    div.innerHTML = `
+        <h3>${title}</h3>
+        <p>${subtitle}</p>
+        <button class="btn-primary" style="margin-top:auto;">Abrir</button>
+    `;
+    if (href) {
+        div.querySelector('button').addEventListener('click', () => window.location.href = href);
     }
+    return div;
+}
 });

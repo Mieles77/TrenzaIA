@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrenzaIA — Simulacro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="simulacro.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA 1: CONFIGURAR SIMULACRO
+══════════════════════════════════════════ -->
+<div id="screen-config" class="sim-screen active-screen">
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="config-layout">
+        <!-- Panel izquierdo: hero -->
+        <div class="config-hero">
+            <a href="../index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                Volver al panel
+            </a>
+            <div class="hero-badge">MODO SIMULACRO</div>
+            <h1 class="hero-title">Pon a prueba<br>tu <span class="hero-accent">conocimiento</span></h1>
+            <p class="hero-desc">Configura tu sesión de práctica. Elige el tipo, el alcance y el ritmo que más se adapte a tu estudio.</p>
+
+            <div class="hero-stats">
+                <div class="hstat">
+                    <span class="hstat-num" id="hero-total-simulacros">—</span>
+                    <span class="hstat-label">Simulacros realizados</span>
+                </div>
+                <div class="hstat">
+                    <span class="hstat-num" id="hero-avg-score">—</span>
+                    <span class="hstat-label">Puntuación promedio</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel derecho: configuración -->
+        <div class="config-panel glass-panel">
+            <div class="config-section">
+                <h3 class="config-label">Tipo de simulacro</h3>
+                <div class="type-grid">
+                    <button class="type-card active" data-tipo="general">
+                        <div class="type-icon">⚡</div>
+                        <strong>General</strong>
+                        <span>Preguntas mixtas de todas las materias</span>
+                    </button>
+                    <button class="type-card" data-tipo="materia">
+                        <div class="type-icon">📚</div>
+                        <strong>Por materia</strong>
+                        <span>Enfócate en un área específica</span>
+                    </button>
+                    <button class="type-card" data-tipo="rapido">
+                        <div class="type-icon">🚀</div>
+                        <strong>Rápido</strong>
+                        <span>10 preguntas, resultados inmediatos</span>
+                    </button>
+                    <button class="type-card" data-tipo="repaso">
+                        <div class="type-icon">🔁</div>
+                        <strong>Repaso</strong>
+                        <span>Solo preguntas fallidas anteriores</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Selector de materia (solo visible si tipo = materia) -->
+            <div class="config-section" id="materia-section" style="display:none;">
+                <h3 class="config-label">Selecciona la materia</h3>
+                <select id="sel-materia" class="sim-select">
+                    <option value="">Cargando...</option>
+                </select>
+            </div>
+
+            <div class="config-row">
+                <div class="config-section" style="flex:1;">
+                    <h3 class="config-label">Número de preguntas</h3>
+                    <div class="num-selector">
+                        <button class="num-btn" data-val="10">10</button>
+                        <button class="num-btn active" data-val="20">20</button>
+                        <button class="num-btn" data-val="30">30</button>
+                        <button class="num-btn" data-val="50">50</button>
+                    </div>
+                </div>
+                <div class="config-section" style="flex:1;">
+                    <h3 class="config-label">Temporizador</h3>
+                    <div class="timer-toggle-wrap">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-timer" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <select id="sel-tiempo" class="sim-select-sm">
+                            <option value="60">1 min/pregunta</option>
+                            <option value="90" selected>1:30 min</option>
+                            <option value="120">2 min</option>
+                            <option value="0">Sin límite</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h3 class="config-label">Nombre del simulacro <span style="color:var(--text-muted); font-weight:400;">(opcional)</span></h3>
+                <input type="text" id="sim-nombre" class="sim-input" placeholder="Ej. Repaso parcial de anatomía">
+            </div>
+
+            <button class="btn-iniciar" id="btn-iniciar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Iniciar Simulacro
+            </button>
+
+            <p id="config-error" class="config-error" style="display:none;"></p>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PANTALLA 2: NUEVO USUARIO → BIENVENIDA RÁPIDA
+══════════════════════════════════════════ -->
+<div id="screen-nuevo" class="sim-screen">
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    <div class="nuevo-card glass-panel">
+        <div class="nuevo-emoji">👋</div>
+        <h2 class="nuevo-title">¡Bienvenido a TrenzaIA!</h2>
+        <p class="nuevo-desc">Parece que es tu primera vez aquí. Para empezar, hagamos un simulacro rápido de <strong>10 preguntas</strong> para medir tu nivel inicial.</p>
+        <div class="nuevo-actions">
+            <button class="btn-iniciar" id="btn-nuevo-start" style="width:100%;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Empezar simulacro rápido
+            </button>
+            <button class="btn-skip" id="btn-nuevo-skip">Ir al panel de configuración →</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PANTALLA 3: REALIZANDO SIMULACRO
+══════════════════════════════════════════ -->
+<div id="screen-exam" class="sim-screen">
+    <!-- HUD superior -->
+    <header class="exam-hud glass-panel">
+        <div class="hud-left">
+            <div class="logo-icon-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span id="hud-sim-nombre" class="hud-sim-name">Simulacro</span>
+        </div>
+        <div class="hud-center">
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="exam-progress-bar"></div>
+                </div>
+                <span id="exam-progress-text" class="progress-text">1 / 20</span>
+            </div>
+        </div>
+        <div class="hud-right">
+            <div class="timer-display" id="timer-display">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="timer-text">—</span>
+            </div>
+            <button class="btn-abandon" id="btn-abandon" title="Abandonar simulacro">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Área central de pregunta -->
+    <main class="exam-main">
+        <!-- Indicadores de preguntas -->
+        <div class="question-dots" id="question-dots"></div>
+
+        <!-- Tarjeta de pregunta -->
+        <div class="question-card glass-panel" id="question-card">
+            <div class="q-meta">
+                <span class="q-number" id="q-number">Pregunta 1</span>
+                <span class="q-difficulty" id="q-difficulty"></span>
+            </div>
+            <p class="q-text" id="q-text">Cargando pregunta...</p>
+
+            <div class="opciones-grid" id="opciones-grid">
+                <!-- Opciones dinámicas -->
+            </div>
+
+            <div class="q-footer">
+                <div class="q-justificacion" id="q-justificacion" style="display:none;">
+                    <div class="justificacion-badge">💡 Justificación</div>
+                    <p id="justificacion-text"></p>
+                </div>
+                <button class="btn-siguiente" id="btn-siguiente" disabled>
+                    Siguiente pregunta
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PANTALLA 4: RESULTADOS
+══════════════════════════════════════════ -->
+<div id="screen-results" class="sim-screen">
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    <div class="results-layout">
+        <div class="results-hero">
+            <div class="results-score-ring" id="results-ring">
+                <svg class="ring-svg" viewBox="0 0 120 120">
+                    <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                    <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" stroke-dasharray="327 327" stroke-dashoffset="327"/>
+                </svg>
+                <div class="ring-inner">
+                    <span class="ring-pct" id="ring-pct">0%</span>
+                    <span class="ring-label">Aciertos</span>
+                </div>
+            </div>
+            <h2 class="results-title" id="results-title">¡Simulacro completado!</h2>
+            <p class="results-subtitle" id="results-subtitle"></p>
+        </div>
+
+        <div class="results-panel glass-panel">
+            <div class="results-stats">
+                <div class="rstat">
+                    <span class="rstat-icon">✅</span>
+                    <span class="rstat-val" id="res-correctas">—</span>
+                    <span class="rstat-label">Correctas</span>
+                </div>
+                <div class="rstat">
+                    <span class="rstat-icon">❌</span>
+                    <span class="rstat-val" id="res-incorrectas">—</span>
+                    <span class="rstat-label">Incorrectas</span>
+                </div>
+                <div class="rstat">
+                    <span class="rstat-icon">⏱️</span>
+                    <span class="rstat-val" id="res-tiempo">—</span>
+                    <span class="rstat-label">Tiempo promedio</span>
+                </div>
+                <div class="rstat">
+                    <span class="rstat-icon">🏅</span>
+                    <span class="rstat-val" id="res-puntaje">—</span>
+                    <span class="rstat-label">Puntuación</span>
+                </div>
+            </div>
+
+            <div class="results-review" id="results-review">
+                <!-- Repaso de preguntas -->
+            </div>
+
+            <div class="results-actions">
+                <button class="btn-iniciar" id="btn-retry">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+                    Nuevo simulacro
+                </button>
+                <a href="../index.html" class="btn-skip" style="display:inline-block; text-align:center;">Ir al panel principal</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="simulacro.js"></script>
+</body>
+</html>

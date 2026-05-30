@@ -54,6 +54,9 @@ namespace TrenzaIA.Infrastructure.Migrations
 
                     OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CarreraId")
+                        .HasColumnType("NUMBER(10)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TIMESTAMP(7)");
 
@@ -67,12 +70,15 @@ namespace TrenzaIA.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CarreraId");
+
                     b.ToTable("MATERIAS", (string)null);
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            CarreraId = 0,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Nombre = "Inteligencia Artificial",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -80,6 +86,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
+                            CarreraId = 0,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Nombre = "Programación en C#",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -87,6 +94,7 @@ namespace TrenzaIA.Infrastructure.Migrations
                         new
                         {
                             Id = 3,
+                            CarreraId = 0,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Nombre = "Bases de Datos Oracle",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -677,6 +685,17 @@ namespace TrenzaIA.Infrastructure.Migrations
                             Nombre = "Ana Gomez",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
+                });
+
+            modelBuilder.Entity("TrenzaIA.Domain.Entities.Materia", b =>
+                {
+                    b.HasOne("TrenzaIA.Domain.Entities.Carrera", "Carrera")
+                        .WithMany()
+                        .HasForeignKey("CarreraId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Carrera");
                 });
 
             modelBuilder.Entity("TrenzaIA.Domain.Entities.Opcion", b =>

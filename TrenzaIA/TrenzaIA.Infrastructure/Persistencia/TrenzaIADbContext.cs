@@ -36,6 +36,10 @@ namespace TrenzaIA.Infrastructure.Persistencia
                 entity.ToTable("MATERIAS");
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Nombre).IsRequired().HasMaxLength(150);
+                entity.HasOne(m => m.Carrera)
+                      .WithMany()
+                      .HasForeignKey(m => m.CarreraId)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Subtema>(entity =>

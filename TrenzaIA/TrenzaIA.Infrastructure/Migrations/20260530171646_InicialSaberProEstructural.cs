@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace TrenzaIA.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InicialSaberProMaste : Migration
+    public partial class InicialSaberProEstructural : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -35,12 +35,19 @@ namespace TrenzaIA.Infrastructure.Migrations
                     Id = table.Column<int>(type: "NUMBER(10)", nullable: false)
                         .Annotation("Oracle:Identity", "START WITH 1 INCREMENT BY 1"),
                     Nombre = table.Column<string>(type: "NVARCHAR2(150)", maxLength: 150, nullable: false),
+                    CarreraId = table.Column<int>(type: "NUMBER(10)", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "TIMESTAMP(7)", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_MATERIAS", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_MATERIAS_CARRERAS_CarreraId",
+                        column: x => x.CarreraId,
+                        principalTable: "CARRERAS",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -218,12 +225,12 @@ namespace TrenzaIA.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "MATERIAS",
-                columns: new[] { "Id", "CreatedAt", "Nombre", "UpdatedAt" },
+                columns: new[] { "Id", "CarreraId", "CreatedAt", "Nombre", "UpdatedAt" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc), "Inteligencia Artificial", new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc) },
-                    { 2, new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc), "Programación en C#", new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc) },
-                    { 3, new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc), "Bases de Datos Oracle", new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc) }
+                    { 1, 0, new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc), "Inteligencia Artificial", new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc) },
+                    { 2, 0, new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc), "Programación en C#", new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc) },
+                    { 3, 0, new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc), "Bases de Datos Oracle", new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc) }
                 });
 
             migrationBuilder.InsertData(
@@ -303,6 +310,11 @@ namespace TrenzaIA.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_MATERIAS_CarreraId",
+                table: "MATERIAS",
+                column: "CarreraId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_OPCIONES_PreguntaId",
                 table: "OPCIONES",
                 column: "PreguntaId");
@@ -377,13 +389,13 @@ namespace TrenzaIA.Infrastructure.Migrations
                 name: "USUARIOS");
 
             migrationBuilder.DropTable(
-                name: "CARRERAS");
-
-            migrationBuilder.DropTable(
                 name: "SUBTEMAS");
 
             migrationBuilder.DropTable(
                 name: "MATERIAS");
+
+            migrationBuilder.DropTable(
+                name: "CARRERAS");
         }
     }
 }
