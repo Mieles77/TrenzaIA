@@ -326,7 +326,7 @@ body {
 /* ══════════════════════════════════════════
    SCREEN 2: NUEVO USUARIO
 ══════════════════════════════════════════ */
-#screen-nuevo {
+#screen-nuevo.active-screen {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -368,7 +368,7 @@ body {
 /* ══════════════════════════════════════════
    SCREEN 3: EXAMEN
 ══════════════════════════════════════════ */
-#screen-exam {
+#screen-exam.active-screen {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -655,7 +655,7 @@ body {
 /* ══════════════════════════════════════════
    SCREEN 4: RESULTADOS
 ══════════════════════════════════════════ */
-#screen-results {
+#screen-results.active-screen {
     display: flex;
     align-items: center;
     justify-content: center;
