@@ -12,20 +12,68 @@
   <ItemGroup>
     <ProjectReference Include="..\TrenzaIA.Domain\TrenzaIA.Domain.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <None Update="RedNeuronal\MLModelMatematicas.mlnet">
+  <ItemGroup Label="Razonamiento-Cuantitativo">
+    <None Include="Razonamiento-Cuantitativo.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="RedNeuronal\MLModelEspañol.mlnet">
+  </ItemGroup>
+  <ItemGroup Label="Lectura-Critica">
+    <None Include="Lectura-Critica.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="RedNeuronal\MLModelNaturales.mlnet">
+  </ItemGroup>
+  <ItemGroup Label="Competencias-Ciudadanas">
+    <None Include="Competencias-Ciudadanas.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="RedNeuronal\MLModelngles.mlnet">
+  </ItemGroup>
+  <ItemGroup Label="Comunicacion-Escrita">
+    <None Include="Comunicacion-Escrita.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="RedNeuronal\MLModelSociales.mlnet">
+  </ItemGroup>
+  <ItemGroup Label="Ingles-PRO">
+    <None Include="Ingles-PRO.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="IngenieriaFamilia">
+    <None Include="IngenieriaFamilia.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="SaludFamilia">
+    <None Include="SaludFamilia.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="EconomiaNegocioFamilia">
+    <None Include="EconomiaNegocioFamilia.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="DerechoFamilia">
+    <None Include="DerechoFamilia.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="EducacionPedadogiaFamilia">
+    <None Include="EducacionPedadogiaFamilia.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="CienciasSocialesHumanidadesFamilia">
+    <None Include="CienciasSocialesHumanidadesFamilia.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="AgroAlimentosFamilia">
+    <None Include="AgroAlimentosFamilia.mlnet">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup Label="InvestigacionGestionFamilia">
+    <None Include="InvestigacionGestionFamilia.mlnet">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

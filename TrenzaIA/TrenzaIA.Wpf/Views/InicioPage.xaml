@@ -69,11 +69,11 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel>
+                        <StackPanel Margin="0,0,614,0">
                             <TextBlock Text="PRÓXIMO EXAMEN OFICIAL" FontSize="10" FontWeight="Bold"
                        Foreground="{StaticResource LightGreenBrush}" Margin="0,0,0,8"/>
-                            <TextBlock Text="ICFES Saber 11 — 2025-2" FontSize="24" FontWeight="Bold"
-                       Foreground="{StaticResource SidebarTextBrush}" Margin="0,0,0,6"/>
+                            <TextBlock FontSize="24" FontWeight="Bold"
+                       Foreground="{StaticResource SidebarTextBrush}" Margin="0,0,0,6"><Run Text="ICFES Saber "/><Run Language="es-es" Text="Pro"/><Run Text=" — 2025-2"/></TextBlock>
                             <TextBlock Text="14 de junio de 2025 · Inscripciones abiertas"
                        FontSize="12" Foreground="{StaticResource LightGreenBrush}" Opacity="0.8"/>
                             <!-- Barra de progreso -->
@@ -101,6 +101,7 @@
                        Foreground="{StaticResource LightGreenBrush}"
                        HorizontalAlignment="Right" Margin="0,4,0,0" Opacity="0.8"/>
                         </StackPanel>
+                        <Image Source="/Imagenes/Icfes_Colombia_logo.svg.png" Stretch="Fill" Margin="600,-10,138,0"/>
                     </Grid>
                 </Border>
 

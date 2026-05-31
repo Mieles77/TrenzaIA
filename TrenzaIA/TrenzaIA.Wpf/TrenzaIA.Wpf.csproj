@@ -29,6 +29,17 @@
 
   <ItemGroup>
     <Folder Include="Data\" />
+    <None Remove="Imagenes\gorrosinfondo-removebg-preview.png" />
+    <None Remove="Imagenes\hat.png" />
+    <None Remove="Imagenes\Icfes_Colombia_logo.svg.png" />
+    <None Remove="Imagenes\Imagen-gorro-fondo.png" />
+    <None Remove="Imagenes\TrenzaIA.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Model\" />
+    <Folder Include="ViewModel\" />
+    <Folder Include="View\" />
   </ItemGroup>
 
 </Project>

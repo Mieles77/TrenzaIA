@@ -261,6 +261,7 @@
 
         <!-- ===== CHIPS DE SUGERENCIAS ===== -->
         <Border Grid.Row="2" Background="#F5F0E8" Padding="28,8,28,4">
+<<<<<<< HEAD
             <ScrollViewer HorizontalScrollBarVisibility="Auto"
                           VerticalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Horizontal">
@@ -285,6 +286,10 @@
                             Style="{StaticResource ChipButton}"
                             Click="ChipButton_Click"/>
                 </StackPanel>
+=======
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal"/>
+>>>>>>> origin/kevin
             </ScrollViewer>
         </Border>
 
@@ -344,6 +349,12 @@
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
             </Grid>
+        </Border>
+        <Border Background="#F3F4F6" CornerRadius="6" Padding="10,5" Cursor="Hand" Margin="407,20,263,20">
+            <TextBlock Text="Sociales y Ciudadanas" FontSize="11" Foreground="#6B7280"/>
+        </Border>
+        <Border Background="#F3F4F6" CornerRadius="6" Padding="10,5" Cursor="Hand" Margin="294,20,400,20">
+            <TextBlock FontSize="11" Foreground="#6B7280"><Run Text="Cienc"/><Run Text="i"/><Run Language="es-co" Text="a"/><Run Text="s naturales"/></TextBlock>
         </Border>
     </Grid>
 </Page>

@@ -1,66 +1,66 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using TrenzaIA.Wpf.ViewModels;
 
 namespace TrenzaIA.Wpf.Views
 {
-    /// <summary>
-    /// Lógica de interacción para BarraLateral.xaml
-    /// </summary>
     public partial class BarraLateral : Window
     {
+        // Guarda cuál botón está activo
+        private Button? _activeButton;
+
         public BarraLateral()
         {
             InitializeComponent();
-
-            MainFrame.Navigate(new InicialPage());
-
             var vm = new MainViewModel();
             DataContext = vm;
+
+            // Inicio activo por defecto
+            MainFrame.Navigate(new InicialPage());
+            SetActiveButton(btnInicio);
         }
 
-        // Navegación entre páginas: Permite a los usuarios navegar entre diferentes páginas dentro de la aplicación.
+        // Quita el estilo activo del botón anterior y se lo pone al nuevo
+        private void SetActiveButton(Button clicked)
+        {
+            if (_activeButton != null)
+                _activeButton.Style = (Style)FindResource("NavItemStyle");
+
+            _activeButton = clicked;
+            _activeButton.Style = (Style)FindResource("ActiveNavItemStyle");
+        }
+
         private void btnInicio_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new InicialPage());
+            SetActiveButton(btnInicio);
         }
 
         private void btnSimulacros_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new SimulacrosPage());
+            SetActiveButton(btnSimulacros);
         }
 
         private void btnResultados_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new ResultadosPage());
+            SetActiveButton(btnResultados);
         }
 
         private void btnChat_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new ChatPage());
+            SetActiveButton(btnChat);
         }
 
-
-        //Barras de título personalizadas: Permiten a los usuarios arrastrar la ventana haciendo clic en la barra de título personalizada.
         private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (e.ButtonState == MouseButtonState.Pressed)
                 DragMove();
         }
 
-        // Botones de control de ventana: Permiten a los usuarios cerrar, minimizar o maximizar la ventana.
         private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
         private void MinimizeButton_Click(object sender, RoutedEventArgs e)
@@ -70,6 +70,5 @@ namespace TrenzaIA.Wpf.Views
             => WindowState = WindowState == WindowState.Maximized
                 ? WindowState.Normal
                 : WindowState.Maximized;
-
     }
 }
