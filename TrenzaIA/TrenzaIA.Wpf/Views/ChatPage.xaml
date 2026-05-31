@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TrenzaIA.Wpf.Views"
+      xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
       mc:Ignorable="d" 
       d:DesignHeight="860" d:DesignWidth="1100"
       Title="ChatPage">
@@ -11,6 +12,27 @@
 
         <!-- ===== CONVERTIDOR: muestra el elemento si Role == "user" ===== -->
         <!-- Agrega en code-behind: BoolToVisibilityConverter y RoleToAlignConverter -->
+        <Color x:Key="PrimaryDarkColor">#1C3A2B</Color>
+        <Color x:Key="PrimaryGreenColor">#2D5A3D</Color>
+        <Color x:Key="AccentGreenColor">#4CAF72</Color>
+        <Color x:Key="LightGreenColor">#6EC98A</Color>
+        <Color x:Key="BackgroundColor">#F5F3EE</Color>
+        <Color x:Key="CardColor">#FFFFFF</Color>
+        <Color x:Key="TextDarkColor">#1A2E1F</Color>
+        <Color x:Key="TextMutedColor">#7A8F82</Color>
+        <Color x:Key="SidebarTextColor">#C8DDD0</Color>
+        <Color x:Key="ActiveMenuColor">#3D6E50</Color>
+
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDarkColor}"/>
+        <SolidColorBrush x:Key="PrimaryGreenBrush" Color="{StaticResource PrimaryGreenColor}"/>
+        <SolidColorBrush x:Key="AccentGreenBrush" Color="{StaticResource AccentGreenColor}"/>
+        <SolidColorBrush x:Key="LightGreenBrush" Color="{StaticResource LightGreenColor}"/>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+        <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardColor}"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="{StaticResource TextDarkColor}"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+        <SolidColorBrush x:Key="SidebarTextBrush" Color="{StaticResource SidebarTextColor}"/>
+        <SolidColorBrush x:Key="ActiveMenuBrush" Color="{StaticResource ActiveMenuColor}"/>
 
         <!-- Bubble: Bot -->
         <Style x:Key="BotBubble" TargetType="Border">
@@ -29,7 +51,7 @@
 
         <!-- Bubble: User -->
         <Style x:Key="UserBubble" TargetType="Border">
-            <Setter Property="Background" Value="#C8962A"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryDarkBrush}"/>
             <Setter Property="CornerRadius" Value="14,4,14,14"/>
             <Setter Property="Padding" Value="16,12"/>
             <Setter Property="MaxWidth" Value="520"/>
@@ -39,7 +61,7 @@
 
         <!-- Send Button -->
         <Style x:Key="SendButton" TargetType="Button">
-            <Setter Property="Background" Value="#C8962A"/>
+            <Setter Property="Background" Value="{StaticResource AccentGreenBrush}"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="18"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -55,10 +77,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#B07820"/>
+                                <Setter Property="Background" Value="{StaticResource PrimaryGreenBrush}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Background" Value="#E5C87A"/>
+                                <Setter Property="Background" Value="{StaticResource LightGreenBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -87,8 +109,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#FEF3C7"/>
-                                <Setter Property="BorderBrush" Value="#C8962A"/>
+                                <Setter Property="Background" Value="#E8F0EB"/>
+                                <Setter Property="BorderBrush" Value="{StaticResource AccentGreenBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -142,9 +164,9 @@
                 <StackPanel Orientation="Horizontal">
                     <!-- Avatar ✦ -->
                     <Border Width="28" Height="28" CornerRadius="14"
-                            Background="#FEF3C7" Margin="0,0,10,0"
+                            Background="#E8F0EB" Margin="0,0,10,0"
                             VerticalAlignment="Bottom">
-                        <TextBlock Text="✦" FontSize="12" Foreground="#C8962A"
+                        <TextBlock Text="✦" FontSize="12" Foreground="{StaticResource PrimaryGreenBrush}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <Border Style="{StaticResource BotBubble}">
@@ -161,13 +183,34 @@
             </StackPanel>
         </DataTemplate>
 
+        <!-- Mensaje de VIDEO (bot) -->
+        <DataTemplate x:Key="VideoMessageTemplate">
+            <StackPanel Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal">
+                    <!-- Avatar ✦ -->
+                    <Border Width="28" Height="28" CornerRadius="14"
+                            Background="#E8F0EB" Margin="0,0,10,0"
+                            VerticalAlignment="Bottom">
+                        <TextBlock Text="✦" FontSize="12" Foreground="{StaticResource PrimaryGreenBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    
+                    <!-- Reproductor de YouTube en mensaje aparte -->
+                    <local:YoutubePlayer />
+                </StackPanel>
+                <TextBlock Text="{Binding Time}"
+                           FontSize="10" Foreground="#9CA3AF"
+                           Margin="48,2,0,0"/>
+            </StackPanel>
+        </DataTemplate>
+
         <!-- Indicador de TYPING (tres puntos animados) -->
         <DataTemplate x:Key="TypingMessageTemplate">
             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
                 <Border Width="28" Height="28" CornerRadius="14"
-                        Background="#FEF3C7" Margin="0,0,10,0"
+                        Background="#E8F0EB" Margin="0,0,10,0"
                         VerticalAlignment="Bottom">
-                    <TextBlock Text="✦" FontSize="12" Foreground="#C8962A"
+                    <TextBlock Text="✦" FontSize="12" Foreground="{StaticResource PrimaryGreenBrush}"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <Border Background="White" CornerRadius="4,14,14,14" Padding="16,14">
@@ -175,9 +218,9 @@
                         <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.06" Color="#000"/>
                     </Border.Effect>
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="7" Height="7" Fill="#C8962A" Margin="0,0,5,0" Opacity="0.9"/>
-                        <Ellipse Width="7" Height="7" Fill="#C8962A" Margin="0,0,5,0" Opacity="0.6"/>
-                        <Ellipse Width="7" Height="7" Fill="#C8962A" Opacity="0.3"/>
+                        <Ellipse Width="7" Height="7" Fill="{StaticResource PrimaryGreenBrush}" Margin="0,0,5,0" Opacity="0.9"/>
+                        <Ellipse Width="7" Height="7" Fill="{StaticResource PrimaryGreenBrush}" Margin="0,0,5,0" Opacity="0.6"/>
+                        <Ellipse Width="7" Height="7" Fill="{StaticResource PrimaryGreenBrush}" Opacity="0.3"/>
                     </StackPanel>
                 </Border>
             </StackPanel>
@@ -187,7 +230,8 @@
         <local:MessageTemplateSelector x:Key="MessageTemplateSelector"
             UserTemplate="{StaticResource UserMessageTemplate}"
             AssistantTemplate="{StaticResource AssistantMessageTemplate}"
-            TypingTemplate="{StaticResource TypingMessageTemplate}"/>
+            TypingTemplate="{StaticResource TypingMessageTemplate}"
+            VideoTemplate="{StaticResource VideoMessageTemplate}"/>
 
     </Page.Resources>
 
@@ -208,8 +252,8 @@
                 BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
             <StackPanel Orientation="Horizontal">
                 <Border Width="36" Height="36" CornerRadius="18"
-                        Background="#FEF3C7" Margin="0,0,12,0" VerticalAlignment="Center">
-                    <TextBlock Text="✦" FontSize="16" Foreground="#C8962A"
+                        Background="#E8F0EB" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <TextBlock Text="✦" FontSize="16" Foreground="{StaticResource PrimaryGreenBrush}"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <StackPanel VerticalAlignment="Center">
@@ -240,9 +284,9 @@
                             Margin="0,80,0,0"
                             Visibility="{Binding IsEmptyStateVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Border Width="64" Height="64" CornerRadius="32"
-                            Background="#FEF3C7" HorizontalAlignment="Center"
+                            Background="#E8F0EB" HorizontalAlignment="Center"
                             Margin="0,0,0,16">
-                        <TextBlock Text="✦" FontSize="28" Foreground="#C8962A"
+                        <TextBlock Text="✦" FontSize="28" Foreground="{StaticResource PrimaryGreenBrush}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock Text="¡Hola! Soy tu tutor de Matemáticas ICFES"
@@ -356,9 +400,9 @@
                 <Border Width="72" Height="72" CornerRadius="36" Background="#FEE2E2" HorizontalAlignment="Center" Margin="0,0,0,20">
                     <TextBlock Text="🔑" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
-                <TextBlock Text="Se requiere una API Key de Gemini" FontSize="20" FontWeight="Bold" Foreground="#1F2937" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                <TextBlock Text="Para chatear con tu tutor de Matemáticas ICFES, necesitas configurar una API Key de Google Gemini." FontSize="14" Foreground="#4B5563" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="400" Margin="0,0,0,8"/>
-                <TextBlock Text="Por favor, configúrala en el archivo .env o en las variables de entorno del sistema (API_KEY_GEMINI)." FontSize="12" Foreground="#6B7280" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="400"/>
+                <TextBlock Text="Se requiere una API Key de Groq" FontSize="20" FontWeight="Bold" Foreground="#1F2937" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <TextBlock Text="Para chatear con tu tutor, necesitas configurar una API Key de Groq." FontSize="14" Foreground="#4B5563" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="400" Margin="0,0,0,8"/>
+                <TextBlock Text="Por favor, configúrala en el archivo .env o en las variables de entorno del sistema (API_KEY_GROQ)." FontSize="12" Foreground="#6B7280" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="400"/>
             </StackPanel>
         </Border>
     </Grid>

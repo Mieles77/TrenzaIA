@@ -26,6 +26,7 @@ namespace TrenzaIA.Wpf
             Resources.Add("DotSizeConverter", new DotSizeConverter());
             Resources.Add("ProgresoWidthConverter", new ProgresoWidthConverter());
             Resources.Add("MessageTemplateSelector", new MessageTemplateSelector());
+            Resources.Add("YoutubePlayer", new YoutubePlayer());
         }
     }
 }

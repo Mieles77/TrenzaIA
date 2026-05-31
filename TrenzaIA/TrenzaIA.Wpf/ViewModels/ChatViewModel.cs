@@ -16,8 +16,8 @@ namespace TrenzaIA.Wpf.ViewModels
         // ── Servicio HTTP para OpenRouter ─────────────────────────────────
         private readonly OpenRouterService _openRouter = new();
 
-        // ── Configuraciones locales de Gemini ─────────────────────────────
-        private GeminiSettings _settings = new();
+        // ── Configuraciones locales de Groq ───────────────────────────────
+        private GroqSettings _settings = new();
 
         private string _inputText = string.Empty;
         private bool _isSending;
@@ -42,13 +42,55 @@ namespace TrenzaIA.Wpf.ViewModels
                 var history = ChatHistoryStore.LoadHistory();
                 foreach (var msg in history)
                 {
-                    _messages.Add(msg);
+                    AddMessageOrSplit(msg.Role, msg.Content, msg.Time);
                 }
             }
             catch (Exception)
             {
                 // Falla silenciosa
             }
+        }
+
+        private void AddMessageOrSplit(string role, string content, string time)
+        {
+            if (role == "assistant")
+            {
+                var tempMsg = new ChatMessage { Role = role, Content = content, Time = time };
+                if (tempMsg.HasVideo)
+                {
+                    var match = System.Text.RegularExpressions.Regex.Match(content, 
+                        @"(https?://)?(www\.)?(youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/|youtube\.com/shorts/)([a-zA-Z0-9_-]{11})[^\s]*",
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                    
+                    var youtubeUrl = match.Success ? match.Value : content;
+                    var displayContent = tempMsg.DisplayContent;
+
+                    if (!string.IsNullOrWhiteSpace(displayContent) && displayContent != "Aquí tienes un video explicativo:")
+                    {
+                        _messages.Add(new ChatMessage
+                        {
+                            Role = "assistant",
+                            Content = displayContent,
+                            Time = time
+                        });
+                    }
+
+                    _messages.Add(new ChatMessage
+                    {
+                        Role = "video",
+                        Content = youtubeUrl,
+                        Time = time
+                    });
+                    return;
+                }
+            }
+
+            _messages.Add(new ChatMessage
+            {
+                Role = role,
+                Content = content,
+                Time = time
+            });
         }
 
         public ObservableCollection<ChatMessage> Messages => _messages;
@@ -102,7 +144,7 @@ namespace TrenzaIA.Wpf.ViewModels
 
         private void LoadSettings()
         {
-            _settings = GeminiSettingsStore.Load();
+            _settings = GroqService.Load();
             
             // Configurar el servicio con la configuración activa
             _openRouter.Configure(_settings.ApiKey, _settings.Model, _settings.SystemPrompt);
@@ -141,24 +183,51 @@ namespace TrenzaIA.Wpf.ViewModels
 
             try
             {
-                // Historial para enviar a Gemini (sin el "typing")
+                // Historial para enviar a Gemini (sin el "typing", incluyendo video)
                 var history = _messages
-                    .Where(m => m.Role == "user" || m.Role == "assistant")
-                    .Select(m => new ApiMessage { role = m.Role, content = m.Content })
+                    .Where(m => m.Role == "user" || m.Role == "assistant" || m.Role == "video")
+                    .Select(m => new ApiMessage 
+                    { 
+                        role = m.Role == "user" ? "user" : "assistant", 
+                        content = m.Content 
+                    })
                     .ToList();
 
                 var reply = await _openRouter.SendMessageAsync(history);
+
+                // Integración de la API de YouTube para reemplazar videos alucinados por reales
+                var youtubeRegex = new System.Text.RegularExpressions.Regex(
+                    @"(https?://)?(www\.)?(youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/|youtube\.com/shorts/)([a-zA-Z0-9_-]{11})[^\s]*",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+                if (youtubeRegex.IsMatch(reply))
+                {
+                    try
+                    {
+                        var extractedTopic = await _openRouter.ExtractTopicAsync(text, reply);
+                        if (!string.IsNullOrWhiteSpace(extractedTopic))
+                        {
+                            var searchQuery = extractedTopic;
+                            var realVideoUrl = await YouTubeService.SearchVideoAsync(searchQuery, _settings.YouTubeApiKey);
+                            if (!string.IsNullOrEmpty(realVideoUrl))
+                            {
+                                reply = youtubeRegex.Replace(reply, realVideoUrl);
+                            }
+                        }
+                    }
+                    catch (Exception ytEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"[ChatViewModel] Error al procesar búsqueda de YouTube: {ytEx.Message}");
+                    }
+                }
 
                 _messages.Remove(typing);
 
                 // Agregar y guardar respuesta del asistente (bot)
                 var replyTimestamp = DateTime.Now;
-                _messages.Add(new ChatMessage
-                {
-                    Role = "assistant",
-                    Content = reply,
-                    Time = replyTimestamp.ToString("hh:mm tt")
-                });
+                var replyTime = replyTimestamp.ToString("hh:mm tt");
+
+                AddMessageOrSplit("assistant", reply, replyTime);
                 ChatHistoryStore.SaveMessage("assistant", reply, replyTimestamp);
             }
             catch (Exception ex)

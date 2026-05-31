@@ -67,7 +67,7 @@ namespace TrenzaIA.Wpf.Helpers
                         {
                             throw new Exception(messageProp.GetString());
                         }
-                        if (errorProp.TryGetProperty("metadata", out var metadataProp) && 
+                        if (errorProp.TryGetProperty("metadata", out var metadataProp) &&
                             metadataProp.TryGetProperty("raw", out var rawProp))
                         {
                             throw new Exception(rawProp.GetString());
@@ -129,7 +129,7 @@ namespace TrenzaIA.Wpf.Helpers
                     try
                     {
                         using var errDoc = JsonDocument.Parse(json);
-                        if (errDoc.RootElement.TryGetProperty("error", out var errorProp) && 
+                        if (errDoc.RootElement.TryGetProperty("error", out var errorProp) &&
                             errorProp.TryGetProperty("message", out var messageProp))
                         {
                             errorMessage = messageProp.GetString() ?? "Error de Groq.";
@@ -151,7 +151,70 @@ namespace TrenzaIA.Wpf.Helpers
                 return (false, ex.Message);
             }
         }
+
+        public async Task<string?> ExtractTopicAsync(string userQuestion, string assistantReply)
+        {
+            if (string.IsNullOrWhiteSpace(ApiKey))
+                return null;
+
+            var messages = new List<object>
+            {
+                new 
+                { 
+                    role = "system", 
+                    content = "Dada la siguiente pregunta del estudiante y la explicación del tutor sobre las pruebas Saber Pro de Colombia, determina el tema principal de estudio. Responde ÚNICAMENTE con los términos de búsqueda óptimos en español para encontrar un videotutorial educativo en YouTube orientado a la preparación de las pruebas Saber Pro o ICFES (de 3 a 5 palabras), sin comillas, sin introducción y sin punto final. Ejemplos: \"lectura critica saber pro\", \"razonamiento cuantitativo saber pro\", \"regla de tres icfes\", \"competencias ciudadanas saber pro\"." 
+                },
+                new 
+                { 
+                    role = "user", 
+                    content = $"Pregunta del estudiante: {userQuestion}\nExplicación del tutor: {assistantReply}" 
+                }
+            };
+
+            var body = new
+            {
+                model = Model,
+                messages = messages,
+                temperature = 0.1
+            };
+
+            try
+            {
+                using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.groq.com/openai/v1/chat/completions");
+                request.Headers.Add("Authorization", $"Bearer {ApiKey}");
+                request.Content = JsonContent.Create(body);
+
+                var response = await _http.SendAsync(request);
+                if (response.IsSuccessStatusCode)
+                {
+                    var json = await response.Content.ReadAsStringAsync();
+                    using var doc = JsonDocument.Parse(json);
+                    var content = doc.RootElement
+                        .GetProperty("choices")[0]
+                        .GetProperty("message")
+                        .GetProperty("content")
+                        .GetString();
+                    
+                    if (!string.IsNullOrWhiteSpace(content))
+                    {
+                        var clean = content.Trim('"', '\'', '.', ' ', '\n', '\r');
+                        if (clean.StartsWith("Tema:", StringComparison.OrdinalIgnoreCase))
+                        {
+                            clean = clean.Substring(5).Trim();
+                        }
+                        return clean;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[OpenRouterService] Error al extraer tema: {ex.Message}");
+            }
+
+            return null;
+        }
     }
+
 
     public class ApiMessage
     {
