@@ -28,6 +28,7 @@
     <None Remove="Imagenes\hat.png" />
     <None Remove="Imagenes\Icfes_Colombia_logo.svg.png" />
     <None Remove="Imagenes\Imagen-gorro-fondo.png" />
+    <None Remove="Imagenes\imagensiña.jpg" />
     <None Remove="Imagenes\TrenzaIA.png" />
   </ItemGroup>
 
@@ -42,6 +43,7 @@
     <Resource Include="Imagenes\hat.png" />
     <Resource Include="Imagenes\Icfes_Colombia_logo.svg.png" />
     <Resource Include="Imagenes\Imagen-gorro-fondo.png" />
+    <Resource Include="Imagenes\imagensiña.jpg" />
     <Resource Include="Imagenes\TrenzaIA.png" />
   </ItemGroup>
 
