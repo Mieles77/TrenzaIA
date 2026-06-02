@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="TrenzaIA.Wpf.Views.CrearCuestionario"
+<UserControl x:Class="TrenzaIA.Wpf.Views.CrearCuestionario"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -6,113 +6,502 @@
              xmlns:local="clr-namespace:TrenzaIA.Wpf.Views">
 
     <UserControl.Resources>
-    <Style x:Key="ModeButtonActive" TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource PrimaryDarkBrush}"/>
-        <Setter Property="Foreground" Value="White"/>
-        <Setter Property="FontSize" Value="13"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Padding" Value="18,10"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="8"
+        <!-- Custom Color Palette -->
+        <SolidColorBrush x:Key="ModalBackgroundBrush" Color="#0B0F19"/>
+        <SolidColorBrush x:Key="HeaderGrayBrush" Color="#94A3B8"/>
+        
+        <!-- Card Style (Tipo de Simulacro) -->
+        <Style x:Key="TipoSimulacroCardStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="#151B2C"/>
+            <Setter Property="BorderBrush" Value="#1E2538"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="20,18"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="cardBorder" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="16" 
                                 Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="cardBorder" Property="BorderBrush" Value="#8B5CF6"/>
+                                <Setter TargetName="cardBorder" Property="Background" Value="#1A152E"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="IsChecked" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="cardBorder" Property="BorderBrush" Value="#334155"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-    <Style x:Key="ModeButtonInactive" TargetType="Button">
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="#374151"/>
-        <Setter Property="FontSize" Value="13"/>
-        <Setter Property="Padding" Value="18,10"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="BorderBrush" Value="#D1D5DB"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#FEF3C7"/>
-                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryGreenBrush}"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
+        <!-- Question Chip Style -->
+        <Style x:Key="PreguntaChipStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="#151B2C"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="BorderBrush" Value="#1E2538"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="64"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="chipBorder" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="chipBorder" Property="BorderBrush" Value="#8B5CF6"/>
+                                <Setter TargetName="chipBorder" Property="Background" Value="#1A152E"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="IsChecked" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="chipBorder" Property="BorderBrush" Value="#334155"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Custom Toggle Switch Style -->
+        <Style x:Key="ModernToggleSwitchStyle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Background="Transparent">
+                            <Border x:Name="switchTrack" 
+                                    Width="48" 
+                                    Height="26" 
+                                    Background="#151B2C" 
+                                    BorderBrush="#1E2538" 
+                                    BorderThickness="1" 
+                                    CornerRadius="13">
+                                <Ellipse x:Name="switchThumb" 
+                                         Width="18" 
+                                         Height="18" 
+                                         Fill="White" 
+                                         HorizontalAlignment="Left" 
+                                         Margin="4,0,0,0">
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform x:Name="thumbTransform" X="0"/>
+                                    </Ellipse.RenderTransform>
+                                </Ellipse>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="switchTrack" Property="Background" Value="#8B5CF6"/>
+                                <Setter TargetName="switchTrack" Property="BorderBrush" Value="#8B5CF6"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="switchThumb" 
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" 
+                                                             To="20" 
+                                                             Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="switchThumb" 
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" 
+                                                             To="0" 
+                                                             Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Custom ComboBox Dropdown Style -->
+        <Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="#151B2C"/>
+            <Setter Property="BorderBrush" Value="#1E2538"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Name="ToggleButton" 
+                                          BorderBrush="{TemplateBinding BorderBrush}" 
+                                          Background="{TemplateBinding Background}" 
+                                          Foreground="{TemplateBinding Foreground}"
+                                          Grid.Column="2" 
+                                          Focusable="false"
+                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="border" CornerRadius="10" 
+                                                Background="{TemplateBinding Background}" 
+                                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                                BorderThickness="1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition />
+                                                    <ColumnDefinition Width="30" />
+                                                </Grid.ColumnDefinitions>
+                                                <ContentPresenter Grid.Column="0" Margin="14,0,0,0" 
+                                                                  VerticalAlignment="Center" 
+                                                                  HorizontalAlignment="Left" />
+                                                <!-- Arrow -->
+                                                <Path Grid.Column="1" 
+                                                      Data="M 0 0 L 4 4 L 8 0 Z" 
+                                                      Fill="#94A3B8" 
+                                                      HorizontalAlignment="Center" 
+                                                      VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="border" Property="BorderBrush" Value="#334155"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Name="ContentSite" IsHitTestVisible="False" 
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                              Margin="14,3,30,3" 
+                                              VerticalAlignment="Center" 
+                                              HorizontalAlignment="Left" />
+                            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" 
+                                   AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+                                <Grid Name="DropDown" SnapsToDevicePixels="True" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <Border x:Name="DropDownBorder" Background="#151B2C" BorderBrush="#1E2538" BorderThickness="1" CornerRadius="10" Margin="0,4,0,0">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="15" ShadowDepth="4" Opacity="0.3" Color="#000000"/>
+                                        </Border.Effect>
+                                        <ScrollViewer SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="itemBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="itemBorder" Property="Background" Value="#1E1B4B"/>
+                                <Setter Property="Foreground" Value="#8B5CF6"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="itemBorder" Property="Background" Value="#8B5CF6"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Custom TextBox Style with Placeholder / Watermark -->
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#151B2C"/>
+            <Setter Property="BorderBrush" Value="#1E2538"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CaretBrush" Value="#8B5CF6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,14"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="12">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="0" 
+                                              VerticalAlignment="Center"/>
+                                <TextBlock x:Name="placeholderText" 
+                                           Text="{TemplateBinding Tag}" 
+                                           Foreground="#475569" 
+                                           IsHitTestVisible="False" 
+                                           Margin="16,0" 
+                                           VerticalAlignment="Center" 
+                                           Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="Text" Value=""/>
+                                    <Condition Property="IsFocused" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="placeholderText" Property="Visibility" Value="Visible"/>
+                            </MultiTrigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#8B5CF6"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#334155"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Primary Action Button (Iniciar Simulacro) -->
+        <Style x:Key="IniciarSimulacroButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#7C3AED"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#6D28D9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#5B21B6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
 
-    <!-- Fondo oscuro que cubre toda la ventana -->
+    <!-- Full backdrop darkening overlay -->
     <Grid>
-        <Rectangle Fill="#80000000" MouseDown="Overlay_MouseDown"/>
+        <Rectangle Fill="#A0000000" MouseDown="Overlay_MouseDown"/>
 
-        <!-- Tarjeta del modal -->
-        <Border Background="White" CornerRadius="16" Padding="36,32"
-                Width="480" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <!-- Dialog Container -->
+        <Border Background="{StaticResource ModalBackgroundBrush}" 
+                CornerRadius="24" 
+                Padding="36,36,36,36"
+                Width="600" 
+                HorizontalAlignment="Center" 
+                VerticalAlignment="Center"
+                BorderBrush="#1E2538"
+                BorderThickness="1">
             <Border.Effect>
-                <DropShadowEffect BlurRadius="40" ShadowDepth="8" Opacity="0.18" Color="#000000"/>
+                <DropShadowEffect BlurRadius="45" ShadowDepth="10" Opacity="0.45" Color="#000000"/>
             </Border.Effect>
 
             <StackPanel>
-                <TextBlock Text="Crear nuevo simulacro"
-                           FontSize="22" FontWeight="Bold" Foreground="#111827" Margin="0,0,0,8"/>
-                <TextBlock Text="Configura tu simulacro según lo que quieres practicar hoy."
-                           FontSize="13" Foreground="#6B7280" TextWrapping="Wrap" Margin="0,0,0,28"/>
-
-                <!-- Tipo -->
-                <TextBlock Text="Tipo de simulacro" FontSize="12" FontWeight="SemiBold"
-                           Foreground="#9C8455" Margin="0,0,0,8"/>
-                <ComboBox x:Name="TipoSimulacro" Height="44" FontSize="14"
-                          Padding="12,10" BorderBrush="#D1D5DB" Margin="0,0,0,24">
-                    <ComboBoxItem IsSelected="True">Completo — todas las áreas (90 preguntas)</ComboBoxItem>
-                    <ComboBoxItem>Parcial — Matemáticas (25 preguntas)</ComboBoxItem>
-                    <ComboBoxItem>Parcial — Lectura crítica (25 preguntas)</ComboBoxItem>
-                    <ComboBoxItem>Parcial — Ciencias naturales (20 preguntas)</ComboBoxItem>
-                    <ComboBoxItem>Parcial — C. sociales (20 preguntas)</ComboBoxItem>
-                    <ComboBoxItem>Parcial — Inglés (25 preguntas)</ComboBoxItem>
-                    <ComboBoxItem>Personalizado</ComboBoxItem>
-                </ComboBox>
-
-                <!-- Modo -->
-                <TextBlock Text="Modo" FontSize="12" FontWeight="SemiBold"
-                           Foreground="#9C8455" Margin="0,0,0,10"/>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,32">
-                    <Button x:Name="BtnTemporizador" Content="⏱  Con temporizador"
-                            Style="{StaticResource ModeButtonActive}"
-                            Click="BtnTemporizador_Click" Margin="0,0,10,0"/>
-                    <Button x:Name="BtnSinLimite" Content="📖  Sin límite de tiempo"
-                            Style="{StaticResource ModeButtonInactive}"
-                            Click="BtnSinLimite_Click"/>
-                </StackPanel>
-
-                <!-- Acciones -->
-                <Grid>
+                <!-- TIPO DE SIMULACRO -->
+                <TextBlock Text="TIPO DE SIMULACRO" 
+                           FontSize="11" 
+                           FontWeight="Bold" 
+                           Foreground="{StaticResource HeaderGrayBrush}" 
+                           Margin="0,0,0,12"/>
+                
+                <!-- 2x2 Cards Grid -->
+                <Grid Margin="0,0,0,24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="12"/>
-                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" Content="Cancelar"
-                            Style="{StaticResource OutlineButton}"
-                            HorizontalAlignment="Left"
-                            Click="Cancelar_Click"/>
-                    <Button Grid.Column="2" Content="Crear y revisar →"
-                            Style="{StaticResource GreenButton}"
-                            Click="CrearYRevisar_Click"/>
+
+                    <!-- Card 1: General -->
+                    <RadioButton x:Name="RbGeneral" Grid.Row="0" Grid.Column="0" 
+                                 GroupName="TipoSimulacro" IsChecked="True" 
+                                 Style="{StaticResource TipoSimulacroCardStyle}">
+                        <StackPanel>
+                            <!-- Lightning Icon Path -->
+                            <Path Data="M 10 0 L 0 11 L 9 11 L 8 20 L 18 9 L 9 9 Z" 
+                                  Fill="#F59E0B" 
+                                  Width="12" Height="18" 
+                                  Stretch="Fill" 
+                                  HorizontalAlignment="Left" 
+                                  Margin="0,0,0,10"/>
+                            <TextBlock Text="General" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,4"/>
+                            <TextBlock Text="Preguntas mixtas de todas las materias" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <!-- Card 2: Por materia -->
+                    <RadioButton x:Name="RbPorMateria" Grid.Row="0" Grid.Column="1" 
+                                 GroupName="TipoSimulacro" 
+                                 Style="{StaticResource TipoSimulacroCardStyle}">
+                        <StackPanel>
+                            <!-- Overlapping Colored Cards Icon -->
+                            <Grid Width="18" Height="18" HorizontalAlignment="Left" Margin="0,0,0,10">
+                                <Border Width="11" Height="11" CornerRadius="3" Background="#10B981" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                <Border Width="11" Height="11" CornerRadius="3" Background="#EC4899" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,0,0"/>
+                                <Border Width="11" Height="11" CornerRadius="3" Background="#3B82F6" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                            </Grid>
+                            <TextBlock Text="Por materia" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,4"/>
+                            <TextBlock Text="Enfócate en un área específica" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <!-- Card 3: Rápido -->
+                    <RadioButton x:Name="RbRapido" Grid.Row="1" Grid.Column="0" 
+                                 GroupName="TipoSimulacro" 
+                                 Style="{StaticResource TipoSimulacroCardStyle}">
+                        <StackPanel>
+                            <!-- Rocket Emoji -->
+                            <TextBlock Text="🚀" FontSize="18" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                            <TextBlock Text="Rápido" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,4"/>
+                            <TextBlock Text="10 preguntas, resultados inmediatos" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <!-- Card 4: Repaso -->
+                    <RadioButton x:Name="RbRepaso" Grid.Row="1" Grid.Column="1" 
+                                 GroupName="TipoSimulacro" 
+                                 Style="{StaticResource TipoSimulacroCardStyle}">
+                        <StackPanel>
+                            <!-- Sync Blue Card -->
+                            <Border Width="20" Height="20" CornerRadius="5" Background="#3B82F6" HorizontalAlignment="Left" Margin="0,0,0,10">
+                                <TextBlock Text="🔄" FontSize="11" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Repaso" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,4"/>
+                            <TextBlock Text="Solo preguntas fallidas anteriores" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </RadioButton>
                 </Grid>
+
+                <!-- QUESTIONS & TIMER ROW -->
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- COLUMN 1: NUMBER OF QUESTIONS -->
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock Text="NÚMERO DE PREGUNTAS" 
+                                   FontSize="11" 
+                                   FontWeight="Bold" 
+                                   Foreground="{StaticResource HeaderGrayBrush}" 
+                                   Margin="0,0,0,12"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="Chip10" Content="10" GroupName="NumPreguntas" Style="{StaticResource PreguntaChipStyle}"/>
+                            <RadioButton x:Name="Chip20" Content="20" GroupName="NumPreguntas" IsChecked="True" Style="{StaticResource PreguntaChipStyle}"/>
+                            <RadioButton x:Name="Chip30" Content="30" GroupName="NumPreguntas" Style="{StaticResource PreguntaChipStyle}"/>
+                            <RadioButton x:Name="Chip50" Content="50" GroupName="NumPreguntas" Style="{StaticResource PreguntaChipStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- COLUMN 2: TIMER -->
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                        <TextBlock Text="TEMPORIZADOR" 
+                                   FontSize="11" 
+                                   FontWeight="Bold" 
+                                   Foreground="{StaticResource HeaderGrayBrush}" 
+                                   Margin="0,0,0,12"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <CheckBox x:Name="SwitchTemporizador" IsChecked="True" 
+                                      Style="{StaticResource ModernToggleSwitchStyle}" 
+                                      VerticalAlignment="Center" 
+                                      Margin="0,0,12,0"
+                                      Checked="SwitchTemporizador_Checked"
+                                      Unchecked="SwitchTemporizador_Unchecked"/>
+                            <ComboBox x:Name="ComboDuracion" 
+                                      Style="{StaticResource ModernComboBoxStyle}" 
+                                      Width="120"
+                                      IsEnabled="{Binding IsChecked, ElementName=SwitchTemporizador}"
+                                      VerticalAlignment="Center">
+                                <ComboBoxItem IsSelected="True">1:30 min</ComboBoxItem>
+                                <ComboBoxItem>2:00 min</ComboBoxItem>
+                                <ComboBoxItem>3:00 min</ComboBoxItem>
+                                <ComboBoxItem>4:00 min</ComboBoxItem>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!-- MOCK EXAM NAME (OPTIONAL) -->
+                <TextBlock Text="NOMBRE DEL SIMULACRO (OPCIONAL)" 
+                           FontSize="11" 
+                           FontWeight="Bold" 
+                           Foreground="{StaticResource HeaderGrayBrush}" 
+                           Margin="0,0,0,12"/>
+                <TextBox x:Name="TxtNombreSimulacro" 
+                         Style="{StaticResource ModernTextBoxStyle}" 
+                         Tag="Ej. Repaso parcial de anatomía"
+                         Margin="0,0,0,32"/>
+
+                <!-- ACTION BUTTON -->
+                <Button Style="{StaticResource IniciarSimulacroButtonStyle}" 
+                        Click="CrearYRevisar_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <!-- Play outline triangle path -->
+                        <Path Data="M 0 0 L 10 6 L 0 12 Z" 
+                              Stroke="White" 
+                              StrokeThickness="1.5" 
+                              Fill="Transparent"
+                              Width="10" Height="12" 
+                              VerticalAlignment="Center" 
+                              Margin="0,0,10,0"/>
+                        <TextBlock Text="Iniciar Simulacro" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
     </Grid>

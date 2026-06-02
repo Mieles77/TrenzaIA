@@ -26,8 +26,8 @@ namespace TrenzaIA.Wpf.Converters
     {
         public object Convert(object value, Type t, object p, CultureInfo c)
             => value is true
-                ? new SolidColorBrush(Color.FromRgb(254, 249, 235))   // crema dorado al seleccionar
-                : new SolidColorBrush(Colors.White);
+                ? new SolidColorBrush(Color.FromArgb(204, 59, 40, 110))   // glassy active purple #CC3B286E
+                : new SolidColorBrush(Color.FromArgb(204, 19, 16, 30));    // glassy card dark #CC13101E
         public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotImplementedException();
     }
 
@@ -36,8 +36,8 @@ namespace TrenzaIA.Wpf.Converters
     {
         public object Convert(object value, Type t, object p, CultureInfo c)
             => value is true
-                ? new SolidColorBrush(Color.FromRgb(180, 130, 20))    // dorado oscuro
-                : new SolidColorBrush(Color.FromRgb(230, 222, 210));  // borde neutro
+                ? new SolidColorBrush(Color.FromRgb(124, 58, 237))    // vibrant purple #7C3AED
+                : new SolidColorBrush(Color.FromRgb(42, 34, 68));     // neutral dark purple border #2A2244
         public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotImplementedException();
     }
 
@@ -46,8 +46,8 @@ namespace TrenzaIA.Wpf.Converters
     {
         public object Convert(object value, Type t, object p, CultureInfo c)
             => value is true
-                ? new SolidColorBrush(Color.FromRgb(180, 130, 20))
-                : new SolidColorBrush(Color.FromRgb(230, 222, 210));
+                ? new SolidColorBrush(Color.FromRgb(124, 58, 237))
+                : new SolidColorBrush(Color.FromRgb(42, 34, 68));
         public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotImplementedException();
     }
 
@@ -57,20 +57,20 @@ namespace TrenzaIA.Wpf.Converters
         public object Convert(object value, Type t, object p, CultureInfo c)
             => value is true
                 ? new SolidColorBrush(Colors.White)
-                : new SolidColorBrush(Color.FromRgb(100, 80, 40));
+                : new SolidColorBrush(Color.FromRgb(165, 161, 184));  // light gray-purple
         public object ConvertBack(object v, Type t, object p, CultureInfo c) => throw new NotImplementedException();
     }
 
-    // Dot: Activo → negro, Respondida → dorado, nada → gris claro
+    // Dot: Activo → violet, Respondida → purple, nada → dark purple border
     public class DotColorConverter : IMultiValueConverter
     {
         public object Convert(object[] values, Type t, object p, CultureInfo c)
         {
             bool activo    = values[0] is true;
             bool respondida = values[1] is true;
-            if (activo)     return new SolidColorBrush(Color.FromRgb(30, 25, 15));
-            if (respondida) return new SolidColorBrush(Color.FromRgb(180, 130, 20));
-            return new SolidColorBrush(Color.FromRgb(210, 200, 185));
+            if (activo)     return new SolidColorBrush(Color.FromRgb(167, 139, 250)); // lavender
+            if (respondida) return new SolidColorBrush(Color.FromRgb(124, 58, 237)); // purple
+            return new SolidColorBrush(Color.FromRgb(42, 34, 68));                  // dark purple border
         }
         public object[] ConvertBack(object v, Type[] t, object p, CultureInfo c) => throw new NotImplementedException();
     }

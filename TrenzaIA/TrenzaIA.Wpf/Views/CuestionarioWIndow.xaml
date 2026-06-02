@@ -4,10 +4,20 @@
         xmlns:conv="clr-namespace:TrenzaIA.Wpf.Converters"
         Title="Simulacro" Height="760" Width="1100"
         WindowStartupLocation="CenterScreen"
-        Background="#F5F0E8"
         FontFamily="Segoe UI">
 
+    <Window.Background>
+        <RadialGradientBrush Center="0.8,0.8" GradientOrigin="0.8,0.8" RadiusX="0.9" RadiusY="0.9">
+            <GradientStop Color="#1A2F63" Offset="0"/> <!-- blue glow -->
+            <GradientStop Color="#0F2537" Offset="0.3"/> <!-- teal glow -->
+            <GradientStop Color="#25113B" Offset="0.6"/> <!-- purple glow -->
+            <GradientStop Color="#08050E" Offset="1"/> <!-- dark base -->
+        </RadialGradientBrush>
+    </Window.Background>
+
     <Window.Resources>
+        <SolidColorBrush x:Key="AccentGreenBrush" Color="#10B981"/>
+        <SolidColorBrush x:Key="LightGreenBrush" Color="#6EE7B7"/>
         <conv:OpcionBackgroundConverter         x:Key="OpcionBg"/>
         <conv:OpcionBorderConverter             x:Key="OpcionBorder"/>
         <conv:LetraCircleBackgroundConverter    x:Key="LetraBg"/>
@@ -27,14 +37,14 @@
 
         <!-- Botón navegación base -->
         <Style x:Key="NavBtn" TargetType="Button">
-            <Setter Property="Background"      Value="White"/>
-            <Setter Property="Foreground"      Value="#3D2B0A"/>
+            <Setter Property="Background"      Value="#1D1730"/>
+            <Setter Property="Foreground"      Value="White"/>
             <Setter Property="FontFamily"      Value="Segoe UI"/>
             <Setter Property="FontSize"        Value="13"/>
             <Setter Property="Height"          Value="42"/>
             <Setter Property="Padding"         Value="22,0"/>
             <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="BorderBrush"     Value="#D4C9B5"/>
+            <Setter Property="BorderBrush"     Value="#3B286E"/>
             <Setter Property="Cursor"          Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -51,7 +61,7 @@
                                 <Setter Property="Opacity" Value="0.35"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#F0EBE0"/>
+                                <Setter TargetName="bd" Property="Background" Value="#2C204B"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -61,26 +71,26 @@
 
         <!-- Botón Siguiente (dorado) -->
         <Style x:Key="SigBtn" TargetType="Button" BasedOn="{StaticResource NavBtn}">
-            <Setter Property="Background"  Value="#B48214"/>
+            <Setter Property="Background"  Value="{StaticResource AccentGreenBrush}"/>
             <Setter Property="Foreground"  Value="White"/>
-            <Setter Property="BorderBrush" Value="#B48214"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentGreenBrush}"/>
             <Setter Property="FontWeight"  Value="SemiBold"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#9A6E0E"/>
+                    <Setter Property="Background" Value="#6D28D9"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
 
         <!-- Salir -->
         <Style x:Key="SalirBtn" TargetType="Button">
-            <Setter Property="Background"      Value="#FEF2F1"/>
-            <Setter Property="Foreground"      Value="#C0392B"/>
+            <Setter Property="Background"      Value="#2B151C"/>
+            <Setter Property="Foreground"      Value="#EF4444"/>
             <Setter Property="FontSize"        Value="12"/>
             <Setter Property="Height"          Value="34"/>
             <Setter Property="Padding"         Value="14,0"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush"     Value="#F5C6C2"/>
+            <Setter Property="BorderBrush"     Value="#EF4444"/>
             <Setter Property="Cursor"          Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -94,7 +104,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#FCDBD9"/>
+                                <Setter TargetName="bd" Property="Background" Value="#4A1523"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -112,19 +122,19 @@
 
         <!-- ══ LOADING OVERLAY ══ -->
         <Border Grid.RowSpan="3" Panel.ZIndex="100"
-                Background="#F5F0E8"
+                Background="#08050E"
                 Visibility="{Binding EstaCargando, Converter={StaticResource BoolToVisibilityConverter}}">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <TextBlock Text="⏳" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,16"/>
                 <TextBlock Text="{Binding MensajeCarga}"
                            FontFamily="Segoe UI" FontSize="16"
-                           Foreground="#5C4420" HorizontalAlignment="Center"/>
+                           Foreground="White" HorizontalAlignment="Center"/>
             </StackPanel>
         </Border>
 
         <!-- ══ HEADER ══ -->
-        <Border Grid.Row="0" Background="White"
-                BorderBrush="#E8E0D0" BorderThickness="0,0,0,1"
+        <Border Grid.Row="0" Background="#E60C0A12"
+                BorderBrush="#2C263E" BorderThickness="0,0,0,1"
                 Padding="28,0">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -135,10 +145,10 @@
                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Titulo}"
                                FontFamily="Segoe UI Black" FontSize="17"
-                               Foreground="#1A1008"/>
+                               Foreground="White"/>
                     <TextBlock Text="{Binding Subtitulo}"
                                FontFamily="Segoe UI" FontSize="12"
-                               Foreground="#7A6845" Margin="0,1,0,0"/>
+                               Foreground="#8E8A9F" Margin="0,1,0,0"/>
                 </StackPanel>
 
                 <Button Grid.Column="1" Content="Salir"
@@ -149,9 +159,9 @@
         </Border>
 
         <!-- ══ BARRA PROGRESO ══ -->
-        <Grid Grid.Row="1" Background="#E8E0D0" x:Name="ProgressBarContainer">
+        <Grid Grid.Row="1" Background="#1B1630" x:Name="ProgressBarContainer">
             <Border HorizontalAlignment="Left" Height="6"
-                    Background="#B48214" CornerRadius="0,3,3,0">
+                    Background="{StaticResource AccentGreenBrush}" CornerRadius="0,3,3,0">
                 <Border.Width>
                     <MultiBinding Converter="{StaticResource ProgresoWidth}">
                         <Binding Path="Progreso"/>
@@ -162,7 +172,7 @@
         </Grid>
 
         <!-- ══ CONTENIDO ══ -->
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Background="#F5F0E8">
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Background="Transparent">
             <Grid MaxWidth="780" Margin="0,36,0,40"
                   HorizontalAlignment="Center">
                 <Grid.RowDefinitions>
@@ -184,28 +194,28 @@
                     </Grid.ColumnDefinitions>
 
                     <Border Grid.Column="0" CornerRadius="20"
-                            Background="#EDE5D4" Padding="14,6">
+                            Background="#CC3B286E" BorderBrush="#3B286E" BorderThickness="1" Padding="14,6">
                         <TextBlock Text="{Binding Materia}"
                                    FontFamily="Segoe UI" FontSize="13"
-                                   Foreground="#5C4420"/>
+                                   Foreground="White"/>
                     </Border>
 
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="⏱ " FontSize="20" Foreground="#7A6845" VerticalAlignment="Center"/>
+                        <TextBlock Text="⏱ " FontSize="20" Foreground="{StaticResource LightGreenBrush}" VerticalAlignment="Center"/>
                         <TextBlock Text="{Binding TiempoDisplay}"
                                    FontFamily="Segoe UI Black" FontSize="30"
-                                   Foreground="#1A1008"/>
+                                   Foreground="White"/>
                     </StackPanel>
                 </Grid>
 
                 <!-- Enunciado -->
                 <Border Grid.Row="2"
-                        Background="White"
-                        BorderBrush="#E0D8C8" BorderThickness="1"
+                        Background="#CC13101E"
+                        BorderBrush="#2A2244" BorderThickness="1"
                         CornerRadius="14" Padding="28,22">
                     <TextBlock Text="{Binding Enunciado}"
                                FontFamily="Segoe UI" FontSize="15.5"
-                               Foreground="#1A1008"
+                               Foreground="White"
                                TextWrapping="Wrap"
                                LineHeight="26"/>
                 </Border>
@@ -235,7 +245,7 @@
                                     </Border>
                                     <TextBlock Text="{Binding Texto}"
                                                FontFamily="Segoe UI" FontSize="14"
-                                               Foreground="#1A1008"
+                                               Foreground="White"
                                                VerticalAlignment="Center"
                                                TextWrapping="Wrap"
                                                MaxWidth="660"/>
@@ -284,11 +294,11 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <TextBlock HorizontalAlignment="Center" Margin="0,7,0,0"
-                                   FontFamily="Segoe UI" FontSize="12" Foreground="#7A6845">
+                                   FontFamily="Segoe UI" FontSize="12" Foreground="#8E8A9F">
                             <Run Text="Pregunta "/>
-                            <Run Text="{Binding PreguntaActual}" FontWeight="Bold" Foreground="#1A1008"/>
+                            <Run Text="{Binding PreguntaActual}" FontWeight="Bold" Foreground="White"/>
                             <Run Text=" de "/>
-                            <Run Text="{Binding TotalPreguntas}" FontWeight="Bold" Foreground="#1A1008"/>
+                            <Run Text="{Binding TotalPreguntas}" FontWeight="Bold" Foreground="White"/>
                         </TextBlock>
                     </StackPanel>
 

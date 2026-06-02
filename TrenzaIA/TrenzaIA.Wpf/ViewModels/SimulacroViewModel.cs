@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using TrenzaIA.Wpf.Commands;
@@ -93,10 +94,10 @@ namespace TrenzaIA.Wpf.ViewModels
         public ICommand SiguienteCommand { get; }
         public ICommand SeleccionarOpcionCommand { get; }
         public ICommand SalirCommand { get; }
-
         // ─── Delegados y Eventos de UI ────────────────────────────────────────
         public Action<string, string>? ShowMessageAction { get; set; }
         public Func<string, string, bool>? ConfirmAction { get; set; }
+        public Action<ResultadosViewModel>? ShowResultsAction { get; set; }
         public event EventHandler? RequestClose;
 
         // ─── Constructor ──────────────────────────────────────────────────────
@@ -139,14 +140,15 @@ namespace TrenzaIA.Wpf.ViewModels
 
                 foreach(var pregunta in preguntas)
                 {
+                    if (pregunta == null) continue;
                     var materia = await _subtemaService.ObtenerMateriaPorSubtemaId(pregunta.SubtemaId);
                     var opciones = await _opcionService.ObtenerOpcionesPorPreguntaId(pregunta.Id);
 
                     _preguntas.Add(new PreguntaCargada
                     {
                         Pregunta = pregunta,
-                        NombreMateria = materia.Nombre ?? "",
-                        Opciones = opciones
+                        NombreMateria = materia?.Nombre ?? "",
+                        Opciones = opciones ?? new List<Opcion>()
                     });
                 }
 
@@ -316,14 +318,98 @@ namespace TrenzaIA.Wpf.ViewModels
                 }
             }
 
-            ShowMessageAction?.Invoke(
-                $"Simulacro finalizado.\n\n" +
-                $"✅ Correctas: {correctas} de {TotalPreguntas}\n" +
-                $"📝 Respondidas: {respondidas} de {TotalPreguntas}\n" +
-                $"❌ Sin responder: {TotalPreguntas - respondidas}\n" +
-                $"💾 Respuestas guardadas: {enviadas}",
-                "Resultados");
-            RequestClose?.Invoke(this, EventArgs.Empty);
+            // Preparar revisión de preguntas
+            var letras = new[] { "A", "B", "C", "D", "E", "F" };
+            var revisiones = new List<PreguntaRevision>();
+
+            for (int i = 0; i < TotalPreguntas; i++)
+            {
+                var p = _preguntas[i];
+                
+                int correctIdx = -1;
+                for (int j = 0; j < p.Opciones.Count; j++)
+                {
+                    if (p.Opciones[j].EsCorrecta)
+                    {
+                        correctIdx = j;
+                        break;
+                    }
+                }
+                
+                string letraCorrecta = correctIdx >= 0 && correctIdx < letras.Length ? letras[correctIdx] : "";
+                string textoCorrecto = correctIdx >= 0 ? p.Opciones[correctIdx].Texto : "";
+
+                bool esCorrecta = false;
+                string respuestaEstudiante = "Tu respuesta: No respondida";
+
+                if (_respuestas.TryGetValue(i, out var ovm))
+                {
+                    esCorrecta = ovm.EsCorrecta;
+                    respuestaEstudiante = $"Tu respuesta: {ovm.Letra}) {ovm.Texto}";
+                }
+
+                revisiones.Add(new PreguntaRevision
+                {
+                    Numero = i + 1,
+                    Enunciado = p.Pregunta.Enunciado ?? "",
+                    RespuestaEstudiante = respuestaEstudiante,
+                    RespuestaCorrecta = $"Respuesta correcta: {letraCorrecta}) {textoCorrecto}",
+                    EsCorrecta = esCorrecta
+                });
+            }
+
+            // Crear el ViewModel para los resultados
+            var resultadosVM = new ResultadosViewModel(() =>
+            {
+                // Acción al presionar "Entendido" / cerrar
+            });
+
+            resultadosVM.PorcentajeAciertos = TotalPreguntas > 0 ? ((double)correctas / TotalPreguntas) * 100.0 : 0;
+            resultadosVM.CantidadCorrectas = correctas;
+            resultadosVM.CantidadIncorrectas = TotalPreguntas - correctas;
+            
+            // Tiempo promedio
+            int tiempoTotalSegundos = 5400 - _segundosRestantes;
+            int avgSeconds = TotalPreguntas > 0 ? tiempoTotalSegundos / TotalPreguntas : 0;
+            if (avgSeconds >= 60)
+            {
+                resultadosVM.TiempoPromedio = $"{avgSeconds / 60}m {avgSeconds % 60}s";
+            }
+            else
+            {
+                resultadosVM.TiempoPromedio = $"{avgSeconds}s";
+            }
+
+            resultadosVM.Puntuacion = $"{correctas * 10}pts";
+
+            if (resultadosVM.PorcentajeAciertos < 30)
+                resultadosVM.MensajeMotivacional = "¡Sigue practicando! 📚";
+            else if (resultadosVM.PorcentajeAciertos < 60)
+                resultadosVM.MensajeMotivacional = "¡Buen intento! ⚡";
+            else if (resultadosVM.PorcentajeAciertos < 85)
+                resultadosVM.MensajeMotivacional = "¡Excelente avance! 🚀";
+            else
+                resultadosVM.MensajeMotivacional = "¡Increíble trabajo! 🏆";
+
+            resultadosVM.DetalleMensaje = $"Respondiste {correctas} de {TotalPreguntas} preguntas correctamente.";
+            resultadosVM.PreguntasRevision = revisiones;
+
+            // Invocar el delegado de vista si está presente, de lo contrario fallback
+            if (ShowResultsAction != null)
+            {
+                ShowResultsAction.Invoke(resultadosVM);
+            }
+            else
+            {
+                ShowMessageAction?.Invoke(
+                    $"Simulacro finalizado.\n\n" +
+                    $"✅ Correctas: {correctas} de {TotalPreguntas}\n" +
+                    $"📝 Respondidas: {respondidas} de {TotalPreguntas}\n" +
+                    $"❌ Sin responder: {TotalPreguntas - respondidas}\n" +
+                    $"💾 Respuestas guardadas: {enviadas}",
+                    "Resultados");
+                RequestClose?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         private void Salir()

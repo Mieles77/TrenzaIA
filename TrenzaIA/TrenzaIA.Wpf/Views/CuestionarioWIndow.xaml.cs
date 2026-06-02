@@ -18,6 +18,14 @@ namespace TrenzaIA.Wpf.Views
             vm.ConfirmAction = (message, title) => 
                 MessageBox.Show(this, message, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 
+            vm.ShowResultsAction = (resultadosVM) =>
+            {
+                var resultadosWindow = new ResultadosWindow(resultadosVM);
+                this.Hide();
+                resultadosWindow.ShowDialog();
+                this.Close();
+            };
+
             vm.RequestClose += (s, e) => this.Close();
 
             DataContext = vm;

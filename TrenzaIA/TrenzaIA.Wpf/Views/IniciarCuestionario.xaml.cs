@@ -1,17 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace TrenzaIA.Wpf.Views
 {
@@ -39,11 +30,17 @@ namespace TrenzaIA.Wpf.Views
             Titulo.Text = $"Iniciar Simulacro #{_numero}";
 
             var modo = conTemporizador ? "temporizador activo" : "sin límite de tiempo";
+            
+            // Usamos colores y pesos específicos para que destaque en el tema oscuro
+            var boldColor = Brushes.White;
+
             Descripcion.Inlines.Clear();
             Descripcion.Inlines.Add(new Run("Este simulacro cubre "));
-            Descripcion.Inlines.Add(new Run("todas las áreas") { FontWeight = FontWeights.Bold });
-            Descripcion.Inlines.Add(new Run(" con 90 preguntas y una duración estimada de "));
-            Descripcion.Inlines.Add(new Run("90 minutos") { FontWeight = FontWeights.Bold });
+            Descripcion.Inlines.Add(new Run("todas las áreas") { FontWeight = FontWeights.Bold, Foreground = boldColor });
+            Descripcion.Inlines.Add(new Run(" con "));
+            Descripcion.Inlines.Add(new Run("90 preguntas") { FontWeight = FontWeights.Bold, Foreground = boldColor });
+            Descripcion.Inlines.Add(new Run(" y una duración estimada de "));
+            Descripcion.Inlines.Add(new Run("90 minutos") { FontWeight = FontWeights.Bold, Foreground = boldColor });
             Descripcion.Inlines.Add(new Run($" ({modo}). Una vez iniciado, el temporizador no se puede pausar. ¿Estás listo?"));
         }
 

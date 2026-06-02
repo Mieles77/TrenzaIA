@@ -1,0 +1,228 @@
+<Window x:Class="TrenzaIA.Wpf.Views.ResultadosWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Resultados del Cuestionario" 
+        Height="780" Width="820"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="Segoe UI">
+
+    <Border Background="#09090C" CornerRadius="16" BorderThickness="1.5" BorderBrush="#1F1F26" ClipToBounds="True">
+        <Grid>
+            <!-- ══ DEGRADADOS NEON DE FONDO (GLOWS) ══ -->
+            <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" IsHitTestVisible="False">
+                <!-- Resplandor violeta superior izquierdo -->
+                <Ellipse Width="600" Height="600" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-250,-250,0,0" Opacity="0.18">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#7C3AED" Offset="0"/>
+                            <GradientStop Color="#C084FC" Offset="0.3"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+
+                <!-- Resplandor azul inferior derecho -->
+                <Ellipse Width="650" Height="650" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-250,-250" Opacity="0.15">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#1D4ED8" Offset="0"/>
+                            <GradientStop Color="#3B82F6" Offset="0.4"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Grid>
+
+            <!-- ══ CONTENIDO PRINCIPAL ══ -->
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Header / Botón Cerrar -->
+                    <RowDefinition Height="*"/>    <!-- Scrollable content -->
+                </Grid.RowDefinitions>
+
+                <!-- Drag Area & Close Button -->
+                <Grid Grid.Row="0" Height="36" MouseDown="Header_MouseDown" Background="Transparent">
+                    <TextBlock Text="Resumen de Resultados" Foreground="#4B5563" FontSize="12.5" FontWeight="Medium" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                    <Button Click="Cerrar_Click" HorizontalAlignment="Right" Width="30" Height="30" Cursor="Hand" Background="Transparent" BorderThickness="0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="Transparent" CornerRadius="15" x:Name="border">
+                                    <TextBlock Text="✕" Foreground="#9CA3AF" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="border" Property="Background" Value="#1F1F27"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+
+                <!-- Scroll de contenido -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                    <StackPanel Orientation="Vertical" Margin="10,0,10,20">
+                        
+                        <!-- ══ INDICADOR CIRCULAR (GAUGE) ══ -->
+                        <Grid Width="120" Height="120" Margin="0,10,0,20" HorizontalAlignment="Center">
+                            <Canvas x:Name="ArcCanvas" Width="120" Height="120"/>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,6,0,0">
+                                <TextBlock Text="{Binding PorcentajeAciertosDisplay}" 
+                                           Foreground="White" FontSize="26" FontWeight="Black" 
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Aciertos" 
+                                           Foreground="#9CA3AF" FontSize="11" 
+                                           HorizontalAlignment="Center" Margin="0,-2,0,0"/>
+                                </StackPanel>
+                        </Grid>
+
+                        <!-- ══ TITULO Y SUBTITULO ══ -->
+                        <TextBlock Text="{Binding MensajeMotivacional}" 
+                                   Foreground="White" FontSize="24" FontWeight="Bold" 
+                                   HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,6"/>
+                        
+                        <TextBlock Text="{Binding DetalleMensaje}" 
+                                   Foreground="#9CA3AF" FontSize="13.5" 
+                                   HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,28"/>
+
+                        <!-- ══ TARJETA DE ESTADÍSTICAS ══ -->
+                        <Border Background="#121217" CornerRadius="16" BorderBrush="#1F1F26" BorderThickness="1.5" Padding="20,24" Margin="0,0,0,28">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Correctas -->
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                    <Border Background="#10B981" CornerRadius="6" Width="26" Height="26" Margin="0,0,0,8">
+                                        <TextBlock Text="✓" Foreground="White" FontWeight="Black" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding CantidadCorrectas}" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                                    <TextBlock Text="Correctas" Foreground="#6B7280" FontSize="11.5" HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- Incorrectas -->
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                    <Border Background="#EF4444" CornerRadius="6" Width="26" Height="26" Margin="0,0,0,8">
+                                        <TextBlock Text="✕" Foreground="White" FontWeight="Black" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding CantidadIncorrectas}" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                                    <TextBlock Text="Incorrectas" Foreground="#6B7280" FontSize="11.5" HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- Tiempo Promedio -->
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <Border Background="#8B5CF6" CornerRadius="6" Width="26" Height="26" Margin="0,0,0,8">
+                                        <TextBlock Text="⏱" Foreground="White" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding TiempoPromedio}" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                                    <TextBlock Text="Tiempo promedio" Foreground="#6B7280" FontSize="11.5" HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- Puntuación -->
+                                <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                                    <Border Background="#F59E0B" CornerRadius="6" Width="26" Height="26" Margin="0,0,0,8">
+                                        <TextBlock Text="🏅" Foreground="White" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding Puntuacion}" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                                    <TextBlock Text="Puntuación" Foreground="#6B7280" FontSize="11.5" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- ══ SECCIÓN REPASO DE PREGUNTAS ══ -->
+                        <TextBlock Text="REPASO DE PREGUNTAS" Foreground="#4B5563" FontSize="11.5" FontWeight="Bold" Margin="4,0,0,12"/>
+
+                        <!-- Listado de Preguntas -->
+                        <ItemsControl ItemsSource="{Binding PreguntasRevision}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#101014" CornerRadius="12" BorderBrush="#1C1C24" BorderThickness="1" Margin="0,0,0,12" ClipToBounds="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Borde de estado izquierdo -->
+                                            <Rectangle Grid.Column="0" Width="4.5" VerticalAlignment="Stretch" Fill="{Binding ColorIndicador}"/>
+
+                                            <!-- Contenido de la revisión -->
+                                            <Grid Grid.Column="1" Margin="14,14,18,14">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/> <!-- Icono de estado -->
+                                                    <ColumnDefinition Width="*"/>    <!-- Textos -->
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Icono ✕ o ✓ -->
+                                                <TextBlock Grid.Column="0" Text="{Binding Icono}" Foreground="{Binding ColorIndicador}" FontSize="16" FontWeight="Bold" Margin="0,0,12,0" VerticalAlignment="Top"/>
+
+                                                <!-- Textos de pregunta y respuesta -->
+                                                <StackPanel Grid.Column="1" Orientation="Vertical">
+                                                    <TextBlock Text="{Binding Enunciado}" Foreground="White" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8" LineHeight="20"/>
+                                                    
+                                                    <!-- Tu respuesta -->
+                                                    <TextBlock Text="{Binding RespuestaEstudiante}" Foreground="#FDA4AF" FontSize="12.5" FontStyle="Italic" Margin="0,0,0,4">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding EsCorrecta}" Value="True">
+                                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    
+                                                    <!-- Respuesta correcta (solo si es incorrecta) -->
+                                                    <TextBlock Text="{Binding RespuestaCorrecta}" Foreground="#10B981" FontSize="12.5" FontStyle="Italic">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding EsCorrecta}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Botón de finalizar y volver al inicio -->
+                        <Button Command="{Binding CerrarCommand}" HorizontalAlignment="Center" Width="200" Height="42" Margin="0,16,0,10" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="#A855F7" CornerRadius="21" x:Name="border">
+                                        <TextBlock Text="Entendido" Foreground="White" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="#9333EA"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

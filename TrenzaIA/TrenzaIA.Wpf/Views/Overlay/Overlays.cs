@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -112,16 +112,19 @@ namespace TrenzaIA.Wpf.Views.Overlay
             if (_adornerActual != null)
                 _layer?.Remove(_adornerActual);
 
-            var rootElement = ventana.Content as UIElement;
+            var win = ventana ?? Application.Current.MainWindow;
+            var rootElement = win?.Content as UIElement;
             if (rootElement == null) return;
 
             _adornerActual = new OverlayAdorner(rootElement, contenido);
-            _layer.Add(_adornerActual);
+            _layer?.Add(_adornerActual);
         }
 
         private static AdornerLayer ObtenerLayer(Window ventana)
         {
-            var rootElement = ventana.Content as UIElement;
+            var win = ventana ?? Application.Current.MainWindow;
+            if (win == null) return null;
+            var rootElement = win.Content as UIElement;
             return rootElement != null ? AdornerLayer.GetAdornerLayer(rootElement) : null;
         }
     }
