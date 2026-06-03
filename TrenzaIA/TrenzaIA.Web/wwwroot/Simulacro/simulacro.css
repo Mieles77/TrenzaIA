@@ -30,6 +30,7 @@ body {
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
+    overflow-y: auto;
 }
 
 /* ── ORBS (reutilizados de style.css) ── */
@@ -63,6 +64,7 @@ body {
     min-height: 100vh;
     position: relative;
     z-index: 1;
+    overflow-y: auto;
 }
 .sim-screen.active-screen { display: block; }
 
@@ -656,11 +658,14 @@ body {
    SCREEN 4: RESULTADOS
 ══════════════════════════════════════════ */
 #screen-results.active-screen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     padding: 32px 20px;
     min-height: 100vh;
+    overflow-y: auto;
+}
+
+#screen-results .results-layout {
+    margin: 0 auto;
 }
 .results-layout {
     display: flex;
@@ -671,6 +676,7 @@ body {
     width: 100%;
     position: relative;
     z-index: 2;
+    padding-bottom: 60px;
 }
 .results-hero { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .results-score-ring { position: relative; width: 150px; height: 150px; }
@@ -758,19 +764,227 @@ body {
 }
 
 /* ── RESPONSIVE ── */
+
+/* Tablet (≤ 900px) */
 @media (max-width: 900px) {
     .config-layout { grid-template-columns: 1fr; }
     .config-hero { padding: 40px 28px 24px; }
     .config-panel { margin: 0 16px 24px; }
     .hero-title { font-size: 36px; }
+    .hero-desc { max-width: 100%; }
 }
+
+/* Móvil (≤ 600px) */
 @media (max-width: 600px) {
-    .opciones-grid { grid-template-columns: 1fr; }
-    .results-stats { grid-template-columns: repeat(2, 1fr); }
-    .type-grid { grid-template-columns: 1fr 1fr; }
-    .exam-hud { padding: 10px 14px; }
-    .question-card { padding: 22px 18px; }
-    .q-text { font-size: 17px; }
+
+    /* --- Config screen --- */
+    .config-hero { padding: 32px 20px 20px; }
+    .hero-title { font-size: 30px; letter-spacing: -1px; }
+    .hero-desc { font-size: 15px; margin-bottom: 28px; }
+    .hero-stats { gap: 24px; }
+    .hstat-num { font-size: 26px; }
+
+    .config-panel {
+        margin: 0 12px 24px;
+        padding: 24px 16px;
+        gap: 24px;
+    }
     .config-row { flex-direction: column; }
-    .config-panel { padding: 28px 20px; }
+    .type-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .type-card { padding: 12px; }
+    .type-card strong { font-size: 13px; }
+    .type-card span { font-size: 11px; }
+    .num-selector { gap: 6px; }
+    .num-btn { padding: 10px 6px; font-size: 14px; }
+    .timer-toggle-wrap { flex-wrap: wrap; gap: 10px; }
+    .sim-select-sm { flex: 1; min-width: 0; }
+    .btn-iniciar { width: 100%; font-size: 15px; padding: 14px 20px; }
+
+    /* --- Nuevo usuario screen --- */
+    .nuevo-card { padding: 36px 24px; margin: 16px; }
+    .nuevo-emoji { font-size: 44px; }
+    .nuevo-title { font-size: 22px; }
+    .nuevo-desc { font-size: 14px; }
+
+    /* --- Exam HUD --- */
+    .exam-hud {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        margin: 10px 10px 0;
+        gap: 8px;
+        border-radius: 14px;
+        row-gap: 8px;
+    }
+    /* Fila 1: logo + nombre a la izquierda, timer + X a la derecha */
+    .hud-left {
+        min-width: 0;
+        flex: 1;
+        gap: 8px;
+    }
+    .hud-sim-name {
+        font-size: 12px;
+        max-width: 120px;
+    }
+    .hud-right {
+        min-width: 0;
+        gap: 8px;
+    }
+    .timer-display { font-size: 13px; padding: 5px 8px; }
+    /* Fila 2: barra de progreso ocupa todo el ancho */
+    .hud-center {
+        order: 3;
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    /* --- Exam main --- */
+    .exam-main { padding: 16px 12px 32px; gap: 14px; }
+    .q-dot { width: 8px; height: 8px; }
+    .question-card { padding: 20px 16px; gap: 18px; border-radius: 18px; }
+    .q-text { font-size: 16px; line-height: 1.5; }
+    .opciones-grid { grid-template-columns: 1fr; gap: 10px; }
+    .opcion-btn { padding: 14px 14px; font-size: 14px; }
+    .opcion-letter { width: 24px; height: 24px; font-size: 11px; }
+    .btn-siguiente {
+        align-self: stretch;
+        width: 100%;
+        min-width: 0;
+        font-size: 14px;
+        padding: 13px 16px;
+    }
+
+    /* --- Results screen --- */
+    #screen-results.active-screen { padding: 24px 12px; }
+    .results-panel { padding: 24px 16px; gap: 20px; }
+    .results-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .rstat-val { font-size: 18px; }
+    .results-title { font-size: 22px; }
+    .results-subtitle { font-size: 14px; }
+    .results-actions { gap: 10px; }
+    .results-actions .btn-iniciar { width: 100%; }
+    .review-item { padding: 12px 12px; gap: 8px; }
+    .ri-text { font-size: 13px; }
+
+    /* --- Panel desventaja --- */
+    .dsub-item {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 6px 8px;
+    }
+    .dsub-bar-wrap { display: none; }   /* ocultar barra en móvil muy pequeño */
+    .dsub-pct { font-size: 12px; }
+    .dsub-nivel { grid-column: 1 / -1; justify-self: start; }
+    .desventaja-panel { padding: 16px; }
+    .dsub-nombre { white-space: normal; }
+}
+
+/* Móvil muy pequeño (≤ 380px) */
+@media (max-width: 380px) {
+    .type-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 26px; }
+    .hud-sim-name { display: none; }   /* ocultar nombre en pantallas muy estrechas */
+    .logo-icon-sm { width: 28px; height: 28px; }
+}
+/* ══════════════════════════════════════════════════════════════════════════════
+   PANEL DE DESVENTAJA — Análisis Red Neuronal
+══════════════════════════════════════════════════════════════════════════════ */
+.desventaja-panel {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(37, 99, 235, 0.08));
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.desventaja-header {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+.desventaja-icon { font-size: 28px; flex-shrink: 0; }
+.desventaja-header h3 {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #c4b5fd;
+}
+.desventaja-header p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+.desventaja-subtemas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.dsub-item {
+    display: grid;
+    grid-template-columns: 1fr 120px 40px auto;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+.dsub-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dsub-nombre { font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsub-materia { font-size: 11px; color: var(--text-muted); }
+
+.dsub-bar-wrap {
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+}
+.dsub-bar { height: 100%; border-radius: 6px; transition: width 0.8s ease; }
+.dsub-pct { font-size: 13px; font-weight: 700; text-align: right; }
+
+.dsub-nivel {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    text-align: center;
+    white-space: nowrap;
+}
+.nivel-crítico  { background: rgba(239,68,68,0.2);  color: #ef4444; }
+.nivel-bajo     { background: rgba(249,115,22,0.2); color: #f97316; }
+.nivel-intermedio { background: rgba(245,158,11,0.2); color: #f59e0b; }
+.nivel-alto     { background: rgba(16,185,129,0.2); color: #10b981; }
+.nivel-dominado { background: rgba(59,130,246,0.2); color: #3b82f6; }
+
+.desventaja-tip {
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+.desventaja-tip strong { color: #fbbf24; }
+
+.btn-sim-adaptativo {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+.btn-sim-adaptativo:hover { opacity: 0.9; transform: translateY(-2px); }
+.btn-sim-adaptativo svg { width: 18px; height: 18px; }
+
+@media (max-width: 600px) {
+    .dsub-item { grid-template-columns: 1fr 80px 36px auto; gap: 6px; }
 }

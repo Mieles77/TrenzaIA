@@ -11,8 +11,4 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\TrenzaIA.Api\TrenzaIA.Api.csproj" />
-  </ItemGroup>
-
 </Project>

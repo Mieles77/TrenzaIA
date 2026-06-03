@@ -23,6 +23,8 @@ let simState = {
     materiaId:     null,
     numPreguntas:  20,
     abandonado:    false,
+    analisisDesventaja: null,  // Resultado del análisis de Red Neuronal
+    subtemaFocalizado:  null,  // Subtema con mayor desventaja detectado
 };
 
 // ── Screens ───────────────────────────────────────────────────────────────────
@@ -238,7 +240,7 @@ async function iniciarDesdeConfig() {
 }
 
 function labelTipo(tipo) {
-    return { general: 'Simulacro General', materia: 'Simulacro por Materia', rapido: 'Simulacro Rápido', repaso: 'Simulacro de Repaso' }[tipo] || 'Simulacro';
+    return { general: 'Simulacro General', materia: 'Simulacro por Materia', rapido: 'Simulacro Rápido', repaso: 'Simulacro de Repaso', desventaja: 'Simulacro Adaptativo' }[tipo] || 'Simulacro';
 }
 
 // ── Simulacro rápido para usuario nuevo ──────────────────────────────────────
@@ -331,10 +333,23 @@ async function fetchPreguntas() {
             // Usamos GET /api/Simulacro/usuario/{id} → luego por simulacro sus respuestas
             return await fetchPreguntasRepaso(n);
 
+        case 'desventaja':
+            // Simulacro enfocado en subtema con mayor desventaja (Red Neuronal)
+            return await fetchPreguntasAdaptativas(n);
+
         case 'rapido':
+            // Simulacro rápido: siempre aleatorio
+            return await apiFetch(`Pregunta/random/${n}`);
+
         case 'general':
         default:
-            // GET /api/Pregunta/random/{n}
+            // General: intentar adaptativo si hay historial, si no aleatorio
+            try {
+                const sims = await apiFetch(`Simulacro/usuario/${usuarioId}`);
+                if (sims && sims.length > 0) {
+                    return await fetchPreguntasAdaptativas(n);
+                }
+            } catch { /* sin historial */ }
             return await apiFetch(`Pregunta/random/${n}`);
     }
 }
@@ -727,6 +742,8 @@ function renderResultados(correctas, total, pct, puntaje, respuestas) {
             </div>`;
         reviewContainer.appendChild(item);
     });
+
+    renderPanelDesventaja();
 }
 
 // ── Utility: shuffle ──────────────────────────────────────────────────────────
@@ -752,5 +769,152 @@ function animateNumber(elementId, from, to, duration, format = v => v) {
     requestAnimationFrame(update);
 }
 
-// ── Dots wiring (no extra behavior, dots are visual-only) ────────────────────
 function wireDots() { /* dots se construyen en buildQuestionDots */ }
+// ══════════════════════════════════════════════════════════════════════════════
+//  MÓDULO DE APRENDIZAJE ADAPTATIVO — Red Neuronal TrenzaIA
+//  Integra el análisis de desventajas para priorizar preguntas débiles
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ── Obtener análisis de desventajas del usuario ───────────────────────────────
+async function obtenerDesventajas() {
+    try {
+        const analisis = await apiFetch(`RedNeuronal/redneuronal/estudiante/${usuarioId}/desventajas`);
+        return analisis;
+    } catch (err) {
+        console.warn('[Adaptativo] No se pudo obtener desventajas:', err.message);
+        return null;
+    }
+}
+
+// ── Fetch de preguntas priorizando subtemas con desventaja ────────────────────
+// Estrategia: 70% preguntas del subtema con mayor desventaja, 30% general
+async function fetchPreguntasAdaptativas(n) {
+    const analisis = await obtenerDesventajas();
+
+    if (!analisis || !analisis.desventajas || analisis.desventajas.length === 0) {
+        console.log('[Adaptativo] Sin desventajas detectadas, cargando preguntas generales.');
+        return await apiFetch(`Pregunta/random/${n}`);
+    }
+
+    // Ordenar desventajas de mayor a menor
+    const desventajas = analisis.desventajas.sort((a, b) => b.puntajeDesventaja - a.puntajeDesventaja);
+    const peorSubtema = desventajas[0];
+
+    console.log(`[Adaptativo] Peor subtema: "${peorSubtema.nombreSubtema}" (desventaja: ${(peorSubtema.puntajeDesventaja * 100).toFixed(0)}%)`);
+
+    // Guardar contexto para mostrarlo en resultados
+    simState.analisisDesventaja  = analisis;
+    simState.subtemaFocalizado   = peorSubtema;
+
+    // 70% preguntas del subtema con desventaja, 30% generales
+    const nDesventaja = Math.ceil(n * 0.7);
+    const nGeneral    = n - nDesventaja;
+
+    let preguntasDesventaja = [];
+    let preguntasGenerales  = [];
+
+    try {
+        preguntasDesventaja = await apiFetch(`Pregunta/subtema/${peorSubtema.subtemaId}/random/${nDesventaja}`);
+    } catch {
+        console.warn('[Adaptativo] No hay endpoint /Pregunta/subtema/{id}/random/{n}, intentando por materia...');
+        try {
+            const subtemaInfo = analisis.subtemasAnalizados.find(s => s.subtemaId === peorSubtema.subtemaId);
+            if (subtemaInfo) {
+                preguntasDesventaja = await apiFetch(`Pregunta/materia/${subtemaInfo.materiaId ?? 1}/random/${nDesventaja}`);
+            }
+        } catch {
+            preguntasDesventaja = [];
+        }
+    }
+
+    try {
+        preguntasGenerales = await apiFetch(`Pregunta/random/${nGeneral}`);
+    } catch {
+        preguntasGenerales = [];
+    }
+
+    const todasIds = new Set();
+    const todas = [...(preguntasDesventaja || []), ...(preguntasGenerales || [])].filter(p => {
+        const id = p.Id ?? p.id;
+        if (todasIds.has(id)) return false;
+        todasIds.add(id);
+        return true;
+    });
+
+    if (todas.length === 0) {
+        console.warn('[Adaptativo] Sin preguntas adaptativas, fallback a random.');
+        return await apiFetch(`Pregunta/random/${n}`);
+    }
+
+    return shuffleArray(todas).slice(0, n);
+}
+
+// ── Panel de desventaja en la pantalla de resultados ─────────────────────────
+function renderPanelDesventaja() {
+    const analisis = simState.analisisDesventaja;
+    const subtema  = simState.subtemaFocalizado;
+    if (!analisis || !subtema) return;
+
+    const reviewContainer = document.getElementById('results-review');
+
+    const panel = document.createElement('div');
+    panel.className = 'desventaja-panel';
+    panel.innerHTML = `
+        <div class="desventaja-header">
+            <span class="desventaja-icon">🧠</span>
+            <div>
+                <h3>Análisis de tu desventaja — Red Neuronal</h3>
+                <p>${analisis.resumen}</p>
+            </div>
+        </div>
+        <div class="desventaja-subtemas">
+            ${analisis.desventajas.slice(0, 4).map(d => `
+                <div class="dsub-item">
+                    <div class="dsub-info">
+                        <span class="dsub-nombre">${d.nombreSubtema}</span>
+                        <span class="dsub-materia">${d.nombreMateria}</span>
+                    </div>
+                    <div class="dsub-bar-wrap">
+                        <div class="dsub-bar" style="width:${Math.round(d.puntajeDesventaja * 100)}%; background:${colorDesventaja(d.puntajeDesventaja)};"></div>
+                    </div>
+                    <span class="dsub-pct" style="color:${colorDesventaja(d.puntajeDesventaja)};">${Math.round(d.puntajeDesventaja * 100)}%</span>
+                    <span class="dsub-nivel nivel-${d.nivelDominio.toLowerCase()}">${d.nivelDominio}</span>
+                </div>
+            `).join('')}
+        </div>
+        <div class="desventaja-tip">
+            💡 <strong>Recomendación:</strong> ${subtema.recomendacion}
+        </div>
+        <button class="btn-sim-adaptativo" id="btn-sim-adaptativo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Practicar mi punto débil: "${subtema.nombreSubtema}"
+        </button>
+    `;
+
+    reviewContainer.insertBefore(panel, reviewContainer.firstChild);
+
+    // Botón para lanzar simulacro enfocado en el subtema débil
+    document.getElementById('btn-sim-adaptativo')?.addEventListener('click', async () => {
+        simState.tipoSim      = 'desventaja';
+        simState.numPreguntas = 20;
+        simState.withTimer    = true;
+        simState.timerPerQ    = 90;
+        simState.nombre       = `Refuerzo: ${subtema.nombreSubtema}`;
+        simState.materiaId    = null;
+        simState.analisisDesventaja = null;
+        simState.subtemaFocalizado  = null;
+        try {
+            await cargarYEmpezarSimulacro();
+        } catch (err) {
+            alert('Error al iniciar simulacro de refuerzo: ' + err.message);
+        }
+    });
+}
+
+function colorDesventaja(pct) {
+    if (pct >= 0.75) return '#ef4444';
+    if (pct >= 0.55) return '#f97316';
+    if (pct >= 0.40) return '#f59e0b';
+    if (pct >= 0.20) return '#10b981';
+    return '#3b82f6';
+}

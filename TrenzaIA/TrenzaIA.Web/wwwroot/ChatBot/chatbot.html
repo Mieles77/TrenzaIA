@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrenzaIA – Asistente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="chat-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="chat-sidebar glass-panel">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h1 class="logo-text">Trenza<span class="highlight">IA</span></h1>
+            </div>
+
+            <p class="sidebar-section-label">ACCIONES RÁPIDAS</p>
+            <div class="quick-actions">
+                <button class="quick-btn" data-prompt="Quiero hacer un simulacro ahora">
+                    <span class="quick-icon">📝</span>
+                    <span>Nuevo simulacro</span>
+                </button>
+                <button class="quick-btn" data-prompt="Recomiéndame recursos educativos para estudiar mejor">
+                    <span class="quick-icon">📚</span>
+                    <span>Recursos educativos</span>
+                </button>
+                <button class="quick-btn" data-prompt="¿Cuáles son mis materias con mayor desventaja?">
+                    <span class="quick-icon">📊</span>
+                    <span>Ver mis desventajas</span>
+                </button>
+                <button class="quick-btn" data-prompt="Dame consejos para mejorar mi rendimiento académico">
+                    <span class="quick-icon">🧠</span>
+                    <span>Consejos académicos</span>
+                </button>
+                <button class="quick-btn" data-prompt="Explícame un subtema difícil de forma sencilla">
+                    <span class="quick-icon">💡</span>
+                    <span>Explicar subtema</span>
+                </button>
+            </div>
+
+            <p class="sidebar-section-label" style="margin-top: 24px;">SESIÓN ACTUAL</p>
+            <div class="session-info">
+                <div class="session-stat">
+                    <span id="stat-msgs">0</span>
+                    <small>mensajes</small>
+                </div>
+                <div class="session-stat">
+                    <span id="stat-simulacros-done">0</span>
+                    <small>simulacros</small>
+                </div>
+            </div>
+
+            <a href="../index.html" class="back-link">← Volver al panel</a>
+        </aside>
+
+        <!-- MAIN CHAT -->
+        <main class="chat-main">
+            <!-- HEADER -->
+            <header class="chat-header glass-panel">
+                <div class="chat-header-info">
+                    <div class="ai-avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg>
+                    </div>
+                    <div>
+                        <p class="chat-header-name">Asistente TrenzaIA</p>
+                        <p class="chat-header-status"><span class="status-dot"></span> En línea</p>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="icon-btn" id="clear-chat-btn" title="Limpiar chat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                    <button class="icon-btn mobile-sidebar-toggle" title="Menú">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- MESSAGES -->
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome message injected by JS -->
+            </div>
+
+            <!-- INPUT AREA -->
+            <div class="chat-input-wrap glass-panel">
+                <div class="chat-input-inner">
+                    <textarea
+                        id="chat-input"
+                        placeholder="Escribe tu pregunta, pide un simulacro, o explora recursos..."
+                        rows="1"
+                        maxlength="2000"
+                    ></textarea>
+                    <button id="send-btn" class="send-btn" title="Enviar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+                <p class="input-hint">Enter para enviar · Shift+Enter para nueva línea</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>

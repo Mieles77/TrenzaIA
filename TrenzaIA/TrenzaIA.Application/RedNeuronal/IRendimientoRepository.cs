@@ -4,7 +4,6 @@ namespace TrenzaIA.Application.RedNeuronal;
 
 public record InfoSubtema(int SubtemaId, string NombreSubtema, string NombreMateria, int MateriaId);
 
-/// Repositorio que proporciona los datos de rendimiento del estudiante para la red neuronal.
 public interface IRendimientoRepository
 {
     Task<EntradaRendimientoSubtema> ObtenerRendimientoSubtemaAsync(int estudianteId, int subtemaId);

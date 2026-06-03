@@ -5,6 +5,7 @@ using TrenzaIA.Application.Interfaces;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using System.Text;
+using TrenzaIA.Application.RedNeuronal;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +39,8 @@ builder.Services.AddScoped<IPreguntaRepository, PreguntaRepository>();
 builder.Services.AddScoped<IRespuestaEstudianteRepository, RespuestaEstudianteRepository>();
 builder.Services.AddScoped<ISimulacroRepository, SimulacroRepository>();
 builder.Services.AddScoped<ICarreraRepository, CarreraRepository>();
+builder.Services.AddScoped<IRendimientoRepository, RendimientoRepository>();
+builder.Services.AddScoped<IRedNeuronalService, RedNeuronalService>();
 
 // ── JWT Authentication ─────────────────────────────────────────────────────────
 var jwtSecret   = Environment.GetEnvironmentVariable("JWT_SECRET")   ?? throw new InvalidOperationException("JWT_SECRET is not set in .env");

@@ -47,5 +47,17 @@ namespace TrenzaIA.Api.Controllers
             }
             return Ok(preguntas);
         }
+
+        [HttpGet]
+        [Route("subtema/{id}/random/{n}")]
+        public async Task<IActionResult> GetRandomBySubtemaId(int subtemaId, int n)
+        {
+            var preguntas = await _repository.GetRandomBySubtemaId(subtemaId, n);
+            if(preguntas == null || !preguntas.Any())
+            {
+                return NotFound();
+            }
+            return Ok(preguntas);
+        }
     }
 }
