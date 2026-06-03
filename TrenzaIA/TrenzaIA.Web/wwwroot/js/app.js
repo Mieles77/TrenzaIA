@@ -198,11 +198,17 @@ document.addEventListener('DOMContentLoaded', () => {
         usuarioId = 0;
         viewLogin.style.display = 'flex';
         viewApp.style.display   = 'none';
+        // Ocultar el chatbot flotante al cerrar sesión
+        const wrapper = document.getElementById('chatbot-wrapper');
+        if (wrapper) wrapper.style.display = 'none';
     });
 
     function showApp() {
         viewLogin.style.display = 'none';
         viewApp.style.display   = 'flex';
+        // Mostrar el chatbot flotante al ingresar
+        const wrapper = document.getElementById('chatbot-wrapper');
+        if (wrapper) wrapper.style.display = 'block';
         loadDashboardStats();
     }
 
@@ -379,4 +385,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     return div;
 }
+});
+
+// ── CONTROL DE APERTURA Y CIERRE DEL CHATBOT FLOTANTE ──
+document.addEventListener('DOMContentLoaded', () => {
+    const launcher = document.getElementById('chatbot-launcher');
+    const container = document.getElementById('chatbot-container');
+    const wrapper = document.getElementById('chatbot-wrapper');
+
+    if (launcher && container) {
+        // Al hacer clic en el círculo flotante (Cerebro)
+        launcher.addEventListener('click', (e) => {
+            e.stopPropagation(); // Evita que el clic se propague al resto de la página
+            container.classList.toggle('open'); // Abre o cierra la mini-ventana
+            
+            // Oculta el punto verde de notificación la primera vez que se abre
+            const notification = launcher.querySelector('.launcher-notification');
+            if (notification) notification.style.display = 'none';
+        });
+
+        // Si la ventana está abierta y haces clic en cualquier otra parte del dashboard, se cierra
+        document.addEventListener('click', (e) => {
+            if (!container.contains(e.target) && e.target !== launcher) {
+                container.classList.remove('open');
+            }
+        });
+    }
+
+    // Validación por si el estudiante recarga la página y ya tiene token en el navegador
+    if (localStorage.getItem('trenza_token') && wrapper) {
+        wrapper.style.display = 'block';
+    }
 });

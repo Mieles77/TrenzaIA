@@ -176,27 +176,28 @@ Puedo ayudarte con:
         }
     }
 
-    // ── LLAMADA A ANTHROPIC API ───────────────────────────────────────────────
+    // ── LLAMADA A GROQ API ───────────────────────────────────────────────
     async function callAI(messages) {
-        const response = await fetch(ANTHROPIC_API, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                model: 'claude-sonnet-4-20250514',
-                max_tokens: 1800,
-                system: SYSTEM_PROMPT,
-                messages: messages
-            })
-        });
+    // Tomamos el último mensaje de texto que escribió el usuario
+    const ultimoMensaje = messages[messages.length - 1].content;
 
-        if (!response.ok) {
-            const err = await response.json().catch(() => ({}));
-            throw new Error(err.error?.message || `HTTP ${response.status}`);
-        }
+    const response = await fetch('http://localhost:5121/api/Chatbot/preguntar', {
+        method: 'POST',
+        headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}` // Enviamos el JWT para pasar el candado [Authorize]
+        },
+        body: JSON.stringify({ Texto: ultimoMensaje })
+    });
 
-        const data = await response.json();
-        return data.content.map(b => b.text || '').join('');
+    if (!response.ok) {
+        throw new Error(`Error en el servidor: ${response.status}`);
     }
+
+    // Como el controlador devuelve el string crudo (Ok(textoRespuesta)), leemos directamente .text()
+    const reply = await response.text();
+    return reply;
+}
 
     // ── PROCESAR RESPUESTA IA ─────────────────────────────────────────────────
     function processAIResponse(raw) {
