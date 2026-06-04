@@ -1,0 +1,152 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   TrenzaIA Animations — Micro-interactions & transitions
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Page Transitions ─────────────────────────────────────────────────────── */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide-up-leave-active {
+  transition: all 0.25s ease;
+}
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide-right-enter-from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+/* ─── Stagger Animations ───────────────────────────────────────────────────── */
+.stagger-enter {
+  animation: staggerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.stagger-enter:nth-child(1) { animation-delay: 0.05s; }
+.stagger-enter:nth-child(2) { animation-delay: 0.1s; }
+.stagger-enter:nth-child(3) { animation-delay: 0.15s; }
+.stagger-enter:nth-child(4) { animation-delay: 0.2s; }
+.stagger-enter:nth-child(5) { animation-delay: 0.25s; }
+.stagger-enter:nth-child(6) { animation-delay: 0.3s; }
+.stagger-enter:nth-child(7) { animation-delay: 0.35s; }
+.stagger-enter:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Pulse Glow ───────────────────────────────────────────────────────────── */
+.pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(124, 58, 237, 0.15); }
+  50%      { box-shadow: 0 0 30px rgba(124, 58, 237, 0.35); }
+}
+
+/* ─── Skeleton Loading ─────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--border-glass) 25%,
+    var(--bg-glass-hover) 37%,
+    var(--border-glass) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite ease-in-out;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Shake (error feedback) ───────────────────────────────────────────────── */
+.shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-3px); }
+  40%, 60% { transform: translateX(3px); }
+}
+
+/* ─── Scale Pop ────────────────────────────────────────────────────────────── */
+.scale-pop {
+  animation: scalePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes scalePop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ─── Spin ─────────────────────────────────────────────────────────────────── */
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Counter Number Animation ─────────────────────────────────────────────── */
+.count-up {
+  animation: countFade 0.6s ease-out;
+}
+@keyframes countFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Correct / Incorrect Flash ────────────────────────────────────────────── */
+.flash-correct {
+  animation: flashGreen 0.6s ease;
+}
+@keyframes flashGreen {
+  0%   { background-color: transparent; }
+  30%  { background-color: rgba(16, 185, 129, 0.2); }
+  100% { background-color: transparent; }
+}
+
+.flash-incorrect {
+  animation: flashRed 0.6s ease;
+}
+@keyframes flashRed {
+  0%   { background-color: transparent; }
+  30%  { background-color: rgba(239, 68, 68, 0.2); }
+  100% { background-color: transparent; }
+}
+
+/* ─── Progress Bar Fill ────────────────────────────────────────────────────── */
+.progress-fill {
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
