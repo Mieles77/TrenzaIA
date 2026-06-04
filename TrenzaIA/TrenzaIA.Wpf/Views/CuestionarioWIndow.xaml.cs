@@ -13,10 +13,10 @@ namespace TrenzaIA.Wpf.Views
 
             // Vincular delegados y eventos de UI
             vm.ShowMessageAction = (message, title) => 
-                MessageBox.Show(this, message, title, MessageBoxButton.OK, MessageBoxImage.Information);
+                TrenzaMessageBox.Show(this, message, title);
 
             vm.ConfirmAction = (message, title) => 
-                MessageBox.Show(this, message, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+                TrenzaMessageBox.Show(this, message, title, true);
 
             vm.ShowResultsAction = (resultadosVM) =>
             {

@@ -42,7 +42,7 @@ namespace TrenzaIA.Wpf.ViewModels
                 var history = ChatHistoryStore.LoadHistory();
                 foreach (var msg in history)
                 {
-                    AddMessageOrSplit(msg.Role, msg.Content, msg.Time);
+                    AddMessageOrSplit(msg.Role, msg.Content, msg.Time, msg.Timestamp);
                 }
             }
             catch (Exception)
@@ -51,11 +51,52 @@ namespace TrenzaIA.Wpf.ViewModels
             }
         }
 
-        private void AddMessageOrSplit(string role, string content, string time)
+        private void AddMessageOrSplit(string role, string content, string time, DateTime? timestamp = null)
         {
+            var actualTimestamp = timestamp ?? DateTime.Now;
+
             if (role == "assistant")
             {
-                var tempMsg = new ChatMessage { Role = role, Content = content, Time = time };
+                int startIndex = content.IndexOf("[SIMULADOR_PREGUNTA]");
+                int endIndex = content.IndexOf("[/SIMULADOR_PREGUNTA]");
+                if (startIndex >= 0 && endIndex > startIndex)
+                {
+                    var prefix = content.Substring(0, startIndex).Trim();
+                    var block = content.Substring(startIndex, endIndex + "[/SIMULADOR_PREGUNTA]".Length - startIndex);
+                    var suffix = content.Substring(endIndex + "[/SIMULADOR_PREGUNTA]".Length).Trim();
+
+                    if (!string.IsNullOrWhiteSpace(prefix))
+                    {
+                        _messages.Add(new ChatMessage
+                        {
+                            Role = "assistant",
+                            Content = prefix,
+                            Time = time,
+                            Timestamp = actualTimestamp
+                        });
+                    }
+
+                    var simulatorMsg = ChatMessage.ParseSimulatorBlock(block, time, actualTimestamp);
+                    simulatorMsg.AnswerSelected += (m) =>
+                    {
+                        ChatHistoryStore.SaveAllHistory(_messages);
+                    };
+                    _messages.Add(simulatorMsg);
+
+                    if (!string.IsNullOrWhiteSpace(suffix))
+                    {
+                        _messages.Add(new ChatMessage
+                        {
+                            Role = "assistant",
+                            Content = suffix,
+                            Time = time,
+                            Timestamp = actualTimestamp
+                        });
+                    }
+                    return;
+                }
+
+                var tempMsg = new ChatMessage { Role = role, Content = content, Time = time, Timestamp = actualTimestamp };
                 if (tempMsg.HasVideo)
                 {
                     var match = System.Text.RegularExpressions.Regex.Match(content, 
@@ -71,7 +112,8 @@ namespace TrenzaIA.Wpf.ViewModels
                         {
                             Role = "assistant",
                             Content = displayContent,
-                            Time = time
+                            Time = time,
+                            Timestamp = actualTimestamp
                         });
                     }
 
@@ -79,18 +121,30 @@ namespace TrenzaIA.Wpf.ViewModels
                     {
                         Role = "video",
                         Content = youtubeUrl,
-                        Time = time
+                        Time = time,
+                        Timestamp = actualTimestamp
                     });
                     return;
                 }
             }
 
-            _messages.Add(new ChatMessage
+            var newMsg = new ChatMessage
             {
                 Role = role,
                 Content = content,
-                Time = time
-            });
+                Time = time,
+                Timestamp = actualTimestamp
+            };
+
+            if (role == "question_simulator")
+            {
+                newMsg.AnswerSelected += (m) =>
+                {
+                    ChatHistoryStore.SaveAllHistory(_messages);
+                };
+            }
+
+            _messages.Add(newMsg);
         }
 
         public ObservableCollection<ChatMessage> Messages => _messages;
@@ -173,19 +227,20 @@ namespace TrenzaIA.Wpf.ViewModels
             {
                 Role = "user",
                 Content = text,
-                Time = userTimestamp.ToString("hh:mm tt")
+                Time = userTimestamp.ToString("hh:mm tt"),
+                Timestamp = userTimestamp
             });
             ChatHistoryStore.SaveMessage("user", text, userTimestamp);
 
             // Mostrar indicador de escritura
-            var typing = new ChatMessage { Role = "typing" };
+            var typing = new ChatMessage { Role = "typing", Timestamp = DateTime.Now };
             _messages.Add(typing);
 
             try
             {
-                // Historial para enviar a Gemini (sin el "typing", incluyendo video)
+                // Historial para enviar a Gemini (sin el "typing", incluyendo video y simulador)
                 var history = _messages
-                    .Where(m => m.Role == "user" || m.Role == "assistant" || m.Role == "video")
+                    .Where(m => m.Role == "user" || m.Role == "assistant" || m.Role == "video" || m.Role == "question_simulator")
                     .Select(m => new ApiMessage 
                     { 
                         role = m.Role == "user" ? "user" : "assistant", 
@@ -227,7 +282,7 @@ namespace TrenzaIA.Wpf.ViewModels
                 var replyTimestamp = DateTime.Now;
                 var replyTime = replyTimestamp.ToString("hh:mm tt");
 
-                AddMessageOrSplit("assistant", reply, replyTime);
+                AddMessageOrSplit("assistant", reply, replyTime, replyTimestamp);
                 ChatHistoryStore.SaveMessage("assistant", reply, replyTimestamp);
             }
             catch (Exception ex)
@@ -237,7 +292,8 @@ namespace TrenzaIA.Wpf.ViewModels
                 {
                     Role = "assistant",
                     Content = $"⚠️ Error al conectar: {ex.Message}",
-                    Time = DateTime.Now.ToString("hh:mm tt")
+                    Time = DateTime.Now.ToString("hh:mm tt"),
+                    Timestamp = DateTime.Now
                 });
             }
             finally

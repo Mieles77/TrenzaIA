@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -77,7 +77,6 @@ namespace TrenzaIA.Wpf.Views
             bool hasError = false;
 
             string firstName = RegFirstName.Text.Trim();
-            string lastName = RegLastName.Text.Trim();
             string email = RegEmail.Text.Trim();
             string password = RegPassword.Password;
             string confirm = RegConfirmPassword.Password;
@@ -88,9 +87,9 @@ namespace TrenzaIA.Wpf.Views
                 hasError = true;
             }
 
-            if (string.IsNullOrWhiteSpace(lastName))
+            if (RegCarrera.SelectedIndex <= 0)
             {
-                SetError(RegLastNameError, "Ingresa tu apellido.");
+                SetError(RegCarreraError, "Selecciona tu carrera universitaria.");
                 hasError = true;
             }
 
@@ -137,8 +136,7 @@ namespace TrenzaIA.Wpf.Views
             }
 
             // TODO: Enviar email de recuperación
-            MessageBox.Show($"Se envió un correo de recuperación a {email}.",
-                "Recuperar contraseña", MessageBoxButton.OK, MessageBoxImage.Information);
+            TrenzaMessageBox.Show(this, $"Se envió un correo de recuperación a {email}.", "Recuperar contraseña");
         }
 
         // ─── Helpers ─────────────────────────────────────────────────────────────
@@ -158,7 +156,7 @@ namespace TrenzaIA.Wpf.Views
         private void ClearRegisterErrors()
         {
             RegFirstNameError.Visibility = Visibility.Collapsed;
-            RegLastNameError.Visibility = Visibility.Collapsed;
+            RegCarreraError.Visibility = Visibility.Collapsed;
             RegEmailError.Visibility = Visibility.Collapsed;
             RegPasswordError.Visibility = Visibility.Collapsed;
             RegConfirmPasswordError.Visibility = Visibility.Collapsed;

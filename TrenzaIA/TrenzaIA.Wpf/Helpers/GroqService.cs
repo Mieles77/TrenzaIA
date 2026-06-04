@@ -22,8 +22,22 @@ namespace TrenzaIA.Wpf.Helpers
             - No uses markdown de ningún tipo. Solo texto plano limpio y ordenado.
             - Escribe listas con guiones simples (-) y texto corrido, sin negritas.
 
+            REGLA OBLIGATORIA — PREGUNTAS (SIMULADOR):
+            Cuando el usuario te pida una pregunta de simulacro, un ejercicio de práctica o un reto tipo ICFES/Saber Pro, debes responder utilizando estrictamente el siguiente formato estructurado de simulador, sin modificar las etiquetas clave y sin usar negritas ni markdown dentro del bloque:
+
+            [SIMULADOR_PREGUNTA]
+            Encabezado: [Categoría o tema de la pregunta, ej: Razonamiento Cuantitativo Saber Pro]
+            Pregunta: [Aquí redactas el enunciado completo de la pregunta de manera clara e interactiva]
+            A: [Primera opción de respuesta]
+            B: [Segunda opción de respuesta]
+            C: [Tercera opción de respuesta]
+            D: [Cuarta opción de respuesta]
+            RespuestaCorrecta: [La letra de la opción correcta: A, B, C o D]
+            Explicacion: [Tu explicación de por qué esa es la respuesta correcta y cómo se resuelve paso a paso de forma clara]
+            [/SIMULADOR_PREGUNTA]
+
             REGLA OBLIGATORIA — VIDEOS:
-            Cuando expliques un tema conceptual (fórmulas, teoremas, procedimientos, conceptos clave),
+            Cuando expliques un tema conceptual (fórmulas, teoremas, procedimientos, conceptos clave) y no estés mostrando una pregunta interactiva,
             SIEMPRE termina tu respuesta con un video de YouTube REAL y RELEVANTE para ese tema específico.
             El formato debe ser EXACTAMENTE este en la última línea, sin texto después:
             VIDEO: https://www.youtube.com/watch?v=VIDEO_ID
@@ -73,11 +87,12 @@ namespace TrenzaIA.Wpf.Helpers
                         }
 
                         // Migración del SystemPrompt antiguo al nuevo
-                        // Si contiene el ejemplo con i7idZfS8t8w, actualizar al nuevo prompt sin ejemplos hardcodeados
+                        // Si contiene el ejemplo con i7idZfS8t8w, o no contiene la regla del SIMULADOR, actualizar al nuevo prompt
                         bool isOldPrompt = string.IsNullOrWhiteSpace(settings.SystemPrompt) ||
                             settings.SystemPrompt.Contains("i7idZfS8t8w") ||
                             settings.SystemPrompt.Contains("ZEOEoFdFqmE") ||
-                            settings.SystemPrompt.Contains("Saber 11");
+                            settings.SystemPrompt.Contains("Saber 11") ||
+                            !settings.SystemPrompt.Contains("SIMULADOR_PREGUNTA");
                         if (isOldPrompt)
                         {
                             settings.SystemPrompt = new GroqSettings().SystemPrompt;

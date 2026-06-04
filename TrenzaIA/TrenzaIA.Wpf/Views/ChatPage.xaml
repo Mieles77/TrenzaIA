@@ -5,6 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TrenzaIA.Wpf.Views"
       xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+      xmlns:helpers="clr-namespace:TrenzaIA.Wpf.Helpers"
       mc:Ignorable="d" 
       d:DesignHeight="860" d:DesignWidth="1100"
       Title="ChatPage" Background="Transparent">
@@ -144,7 +145,7 @@
         <DataTemplate x:Key="UserMessageTemplate">
             <StackPanel Margin="0,0,0,16">
                 <Border Style="{StaticResource UserBubble}">
-                    <TextBlock Text="{Binding Content}"
+                    <TextBlock helpers:MarkdownHelper.Markdown="{Binding Content}"
                                TextWrapping="Wrap"
                                FontSize="14"
                                Foreground="White"
@@ -169,7 +170,7 @@
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <Border Style="{StaticResource BotBubble}">
-                        <TextBlock Text="{Binding Content}"
+                        <TextBlock helpers:MarkdownHelper.Markdown="{Binding Content}"
                                    TextWrapping="Wrap"
                                    FontSize="14"
                                    Foreground="White"
@@ -222,12 +223,477 @@
             </StackPanel>
         </DataTemplate>
 
+        <!-- ===== ESTILOS PARA LOS BOTONES DEL SIMULADOR DE PREGUNTAS ===== -->
+        <!-- Estilo base para las opciones de respuesta -->
+        <Style x:Key="BaseOptionStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="OptionBorder" 
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1.5"
+                                CornerRadius="12" 
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <!-- Letra de la opción -->
+                                <Border x:Name="LetterCircle"
+                                        Width="24" Height="24" CornerRadius="12"
+                                        Background="#3B286E" Margin="0,0,10,0"
+                                        VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="LetterText" 
+                                               Text="{TemplateBinding Tag}" 
+                                               FontSize="11" FontWeight="Bold"
+                                               Foreground="#A5A1B8"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                
+                                <!-- Texto de la opción -->
+                                <TextBlock Grid.Column="1" 
+                                           Text="{TemplateBinding Content}"
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"
+                                           Foreground="White"
+                                           FontSize="13"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="OptionBorder" Property="Background" Value="#CC2C204B"/>
+                                <Setter TargetName="OptionBorder" Property="BorderBrush" Value="{StaticResource AccentGreenBrush}"/>
+                                <Setter TargetName="LetterCircle" Property="Background" Value="{StaticResource AccentGreenBrush}"/>
+                                <Setter TargetName="LetterText" Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilo específico para la opción A -->
+        <Style x:Key="OptionAStyle" TargetType="Button" BasedOn="{StaticResource BaseOptionStyle}">
+            <Setter Property="Background" Value="#151026"/>
+            <Setter Property="BorderBrush" Value="#2D2254"/>
+            <Setter Property="Tag" Value="A"/>
+            <Style.Triggers>
+                <!-- Correcta -->
+                <DataTrigger Binding="{Binding IsOptionACorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#1A2E22" BorderBrush="#10B981" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#10B981" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✓" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <!-- Incorrecta seleccionada -->
+                <DataTrigger Binding="{Binding IsOptionAIncorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#2E1A1A" BorderBrush="#EF4444" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#EF4444" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✗" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <!-- Atenuada cuando ya se contestó y esta no fue la correcta ni la incorrecta seleccionada -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsAnswered}" Value="True"/>
+                        <Condition Binding="{Binding IsOptionACorrect}" Value="False"/>
+                        <Condition Binding="{Binding IsOptionAIncorrect}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="#0F0C1B"/>
+                    <Setter Property="BorderBrush" Value="#1A152E"/>
+                    <Setter Property="Opacity" Value="0.4"/>
+                    <Setter Property="IsEnabled" Value="False"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo específico para la opción B -->
+        <Style x:Key="OptionBStyle" TargetType="Button" BasedOn="{StaticResource BaseOptionStyle}">
+            <Setter Property="Background" Value="#151026"/>
+            <Setter Property="BorderBrush" Value="#2D2254"/>
+            <Setter Property="Tag" Value="B"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOptionBCorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#1A2E22" BorderBrush="#10B981" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#10B981" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✓" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsOptionBIncorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#2E1A1A" BorderBrush="#EF4444" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#EF4444" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✗" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsAnswered}" Value="True"/>
+                        <Condition Binding="{Binding IsOptionBCorrect}" Value="False"/>
+                        <Condition Binding="{Binding IsOptionBIncorrect}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="#0F0C1B"/>
+                    <Setter Property="BorderBrush" Value="#1A152E"/>
+                    <Setter Property="Opacity" Value="0.4"/>
+                    <Setter Property="IsEnabled" Value="False"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo específico para la opción C -->
+        <Style x:Key="OptionCStyle" TargetType="Button" BasedOn="{StaticResource BaseOptionStyle}">
+            <Setter Property="Background" Value="#151026"/>
+            <Setter Property="BorderBrush" Value="#2D2254"/>
+            <Setter Property="Tag" Value="C"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOptionCCorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#1A2E22" BorderBrush="#10B981" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#10B981" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✓" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsOptionCIncorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#2E1A1A" BorderBrush="#EF4444" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#EF4444" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✗" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsAnswered}" Value="True"/>
+                        <Condition Binding="{Binding IsOptionCCorrect}" Value="False"/>
+                        <Condition Binding="{Binding IsOptionCIncorrect}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="#0F0C1B"/>
+                    <Setter Property="BorderBrush" Value="#1A152E"/>
+                    <Setter Property="Opacity" Value="0.4"/>
+                    <Setter Property="IsEnabled" Value="False"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo específico para la opción D -->
+        <Style x:Key="OptionDStyle" TargetType="Button" BasedOn="{StaticResource BaseOptionStyle}">
+            <Setter Property="Background" Value="#151026"/>
+            <Setter Property="BorderBrush" Value="#2D2254"/>
+            <Setter Property="Tag" Value="D"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOptionDCorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#1A2E22" BorderBrush="#10B981" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#10B981" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✓" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsOptionDIncorrect}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#2E1A1A" BorderBrush="#EF4444" BorderThickness="2" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="#EF4444" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="✗" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsAnswered}" Value="True"/>
+                        <Condition Binding="{Binding IsOptionDCorrect}" Value="False"/>
+                        <Condition Binding="{Binding IsOptionDIncorrect}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="#0F0C1B"/>
+                    <Setter Property="BorderBrush" Value="#1A152E"/>
+                    <Setter Property="Opacity" Value="0.4"/>
+                    <Setter Property="IsEnabled" Value="False"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Mensaje de SIMULADOR DE PREGUNTA (bot) -->
+        <DataTemplate x:Key="QuestionSimulatorTemplate">
+            <StackPanel Margin="0,0,0,16" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <!-- Avatar ✦ -->
+                    <Border Width="28" Height="28" CornerRadius="14"
+                            Background="#CC3B286E" Margin="0,0,10,0"
+                            VerticalAlignment="Bottom" BorderBrush="#3B286E" BorderThickness="1">
+                        <TextBlock Text="✦" FontSize="12" Foreground="White"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    
+                    <!-- Tarjeta del simulador -->
+                    <Border Background="#120E22" BorderBrush="#3B286E" BorderThickness="1.5" CornerRadius="16" Width="560">
+                        <StackPanel>
+                            <!-- Barra de Encabezado Superior -->
+                            <Border CornerRadius="14,14,0,0" Padding="14,8">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#3B286E" Offset="0.0"/>
+                                        <GradientStop Color="#7C3AED" Offset="1.0"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Header}" 
+                                               FontSize="11" FontWeight="Bold" Foreground="White"
+                                               VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Background="#2A2244" CornerRadius="8" Padding="6,3">
+                                        <TextBlock Text="Simulador Saber Pro" FontSize="9" FontWeight="SemiBold" Foreground="#A78BFA"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Enunciado de la Pregunta -->
+                            <StackPanel Margin="16,14,16,12">
+                                <TextBlock Text="{Binding Question}"
+                                           TextWrapping="Wrap"
+                                           FontSize="14"
+                                           Foreground="White"
+                                           LineHeight="22"
+                                           Margin="0,0,0,14"/>
+
+                                <!-- Cuadrícula 2x2 para las Opciones de Respuesta -->
+                                <Grid Margin="-4,0,-4,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Opción A -->
+                                    <Button Grid.Row="0" Grid.Column="0"
+                                            Content="{Binding OptionA}"
+                                            Command="{Binding SelectAnswerCommand}"
+                                            CommandParameter="A"
+                                            Style="{StaticResource OptionAStyle}"/>
+
+                                    <!-- Opción B -->
+                                    <Button Grid.Row="0" Grid.Column="1"
+                                            Content="{Binding OptionB}"
+                                            Command="{Binding SelectAnswerCommand}"
+                                            CommandParameter="B"
+                                            Style="{StaticResource OptionBStyle}"/>
+
+                                    <!-- Opción C -->
+                                    <Button Grid.Row="1" Grid.Column="0"
+                                            Content="{Binding OptionC}"
+                                            Command="{Binding SelectAnswerCommand}"
+                                            CommandParameter="C"
+                                            Style="{StaticResource OptionCStyle}"/>
+
+                                    <!-- Opción D -->
+                                    <Button Grid.Row="1" Grid.Column="1"
+                                            Content="{Binding OptionD}"
+                                            Command="{Binding SelectAnswerCommand}"
+                                            CommandParameter="D"
+                                            Style="{StaticResource OptionDStyle}"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Panel de Retroalimentación y Explicación (se muestra cuando ya fue contestada) -->
+                            <Border BorderThickness="0,1,0,0" BorderBrush="#2C263E" Padding="16,14" CornerRadius="0,0,16,16"
+                                    Visibility="{Binding IsAnswered, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Border.Background>
+                                    <SolidColorBrush Color="#0B0816"/>
+                                </Border.Background>
+                                <StackPanel>
+                                    <!-- Acierto / Fallo -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Border Width="18" Height="18" CornerRadius="9" Margin="0,0,8,0">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsCorrect}" Value="True">
+                                                            <Setter Property="Background" Value="#10B981"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsCorrect}" Value="False">
+                                                            <Setter Property="Background" Value="#EF4444"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock FontSize="10" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsCorrect}" Value="True">
+                                                                <Setter Property="Text" Value="✓"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsCorrect}" Value="False">
+                                                                <Setter Property="Text" Value="✗"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                        
+                                        <TextBlock FontSize="13" FontWeight="Bold" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsCorrect}" Value="True">
+                                                            <Setter Property="Text" Value="¡Respuesta Correcta!"/>
+                                                            <Setter Property="Foreground" Value="#10B981"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsCorrect}" Value="False">
+                                                            <Setter Property="Text" Value="Respuesta Incorrecta"/>
+                                                            <Setter Property="Foreground" Value="#EF4444"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <!-- Explicación -->
+                                    <TextBlock Text="{Binding Explanation}"
+                                               TextWrapping="Wrap"
+                                               FontSize="12.5"
+                                               Foreground="#8E8A9F"
+                                               LineHeight="18"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                
+                <!-- Hora -->
+                <TextBlock Text="{Binding Time}"
+                           FontSize="10" Foreground="#8E8A9F"
+                           Margin="48,2,0,0"/>
+            </StackPanel>
+        </DataTemplate>
+
         <!-- Selector de template según Role -->
         <local:MessageTemplateSelector x:Key="MessageTemplateSelector"
             UserTemplate="{StaticResource UserMessageTemplate}"
             AssistantTemplate="{StaticResource AssistantMessageTemplate}"
             TypingTemplate="{StaticResource TypingMessageTemplate}"
-            VideoTemplate="{StaticResource VideoMessageTemplate}"/>
+            VideoTemplate="{StaticResource VideoMessageTemplate}"
+            QuestionSimulatorTemplate="{StaticResource QuestionSimulatorTemplate}"/>
 
     </Page.Resources>
 
@@ -286,7 +752,7 @@
                         <TextBlock Text="✦" FontSize="28" Foreground="White"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <TextBlock Text="¡Hola! Soy tu tutor de Matemáticas ICFES"
+                    <TextBlock Text="¡Hola! Soy tu tutor de Saber Pro"
                                FontSize="15" FontWeight="SemiBold" Foreground="White"
                                HorizontalAlignment="Center" Margin="0,0,0,6"/>
                     <TextBlock Text="Escribe una pregunta o usa los botones de abajo para empezar"
@@ -325,11 +791,6 @@
                     <Button Content="💡  Competencias ciudadanas"
                             Command="{Binding SendSuggestedMessageCommand}"
                             CommandParameter="💡 Hazme una pregunta de competencias ciudadanas"
-                            Style="{StaticResource ChipButton}"/>
-
-                    <Button Content="📈  Ver mis debilidades"
-                            Command="{Binding SendSuggestedMessageCommand}"
-                            CommandParameter="📈 Muéstrame mis debilidades"
                             Style="{StaticResource ChipButton}"/>
                 </StackPanel>
             </ScrollViewer>

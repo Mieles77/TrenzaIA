@@ -55,7 +55,8 @@ namespace TrenzaIA.Wpf.Helpers
                                 {
                                     Role = role,
                                     Content = content ?? string.Empty,
-                                    Time = parsedDate.ToString("hh:mm tt")
+                                    Time = parsedDate.ToString("hh:mm tt"),
+                                    Timestamp = parsedDate
                                 };
                                 messages.Add(currentMessage);
                                 continue;
@@ -99,6 +100,33 @@ namespace TrenzaIA.Wpf.Helpers
                 
                 var textToAppend = $"{header}{content}{Environment.NewLine}";
                 File.AppendAllText(FilePath, textToAppend, Encoding.UTF8);
+            }
+            catch
+            {
+                // Falla silenciosa
+            }
+        }
+
+        public static void SaveAllHistory(System.Collections.Generic.IEnumerable<ChatMessage> messages)
+        {
+            try
+            {
+                if (!Directory.Exists(FolderPath))
+                {
+                    Directory.CreateDirectory(FolderPath);
+                }
+
+                var sb = new StringBuilder();
+                foreach (var msg in messages)
+                {
+                    if (msg.Role == "typing") continue;
+
+                    var prefix = msg.Role == "user" ? "Usuario: " : "Bot: ";
+                    var header = $"[{msg.Timestamp:dd/MM/yyyy HH:mm:ss}] {prefix}";
+                    sb.AppendLine($"{header}{msg.Content}");
+                }
+
+                File.WriteAllText(FilePath, sb.ToString(), Encoding.UTF8);
             }
             catch
             {

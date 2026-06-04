@@ -4,6 +4,7 @@
         xmlns:conv="clr-namespace:TrenzaIA.Wpf.Converters"
         Title="Simulacro" Height="760" Width="1100"
         WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
         FontFamily="Segoe UI">
 
     <Window.Background>
@@ -125,10 +126,14 @@
                 Background="#08050E"
                 Visibility="{Binding EstaCargando, Converter={StaticResource BoolToVisibilityConverter}}">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock Text="⏳" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                <TextBlock Text="⏳" FontSize="48" HorizontalAlignment="Center" Foreground="White" Margin="0,0,0,16"/>
                 <TextBlock Text="{Binding MensajeCarga}"
                            FontFamily="Segoe UI" FontSize="16"
-                           Foreground="White" HorizontalAlignment="Center"/>
+                           Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+                <Button Content="Cancelar"
+                        Style="{StaticResource SalirBtn}"
+                        VerticalAlignment="Center"
+                        Command="{Binding SalirCommand}"/>
             </StackPanel>
         </Border>
 
