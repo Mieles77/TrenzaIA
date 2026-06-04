@@ -19,6 +19,16 @@
           </div>
         </div>
 
+        <div v-if="modeId === 'materia'" class="config-group">
+          <label>Selecciona una Materia</label>
+          <select v-model="selectedMateriaId" class="input-field select-field">
+            <option value="" disabled>Elige la materia a estudiar</option>
+            <option v-for="mat in availableMaterias" :key="mat.id" :value="mat.id">
+              {{ mat.nombre }}
+            </option>
+          </select>
+        </div>
+
         <div class="config-group">
           <label>Temporizador</label>
           <div class="options-row">
@@ -162,6 +172,8 @@ const isConfiguring = ref(true)
 
 const questionCount = ref(10)
 const timeLimit = ref(null)
+const selectedMateriaId = ref('')
+const availableMaterias = ref([])
 
 const modeId = computed(() => route.params.simulacroId)
 const modeName = computed(() => {
@@ -221,19 +233,37 @@ async function startQuizConfigured() {
       }
     } 
     
+    // Si es modo por materia
+    else if (modeId.value === 'materia' && selectedMateriaId.value) {
+      const allPreguntas = await api.get('Pregunta') || []
+      const subtemas = await api.get('Subtema') || []
+      const validSubtemas = subtemas.filter(s => s.materiaId === selectedMateriaId.value).map(s => s.id)
+      
+      const pFiltradas = allPreguntas.filter(p => validSubtemas.includes(p.subtemaId))
+      pFiltradas.sort(() => Math.random() - 0.5)
+      preguntas = pFiltradas.slice(0, questionCount.value)
+    }
+    
     // Fallback o si es modo rapido / repaso
     else if (modeId.value === 'rapido' || modeId.value === 'repaso') {
       const fetched = await api.getPreguntasByCarrera(auth.user.id, questionCount.value)
       if (fetched) preguntas = fetched
     }
 
-    // Mock Fallback si el backend está vacío
+    // Fallback inteligente si la IA o la materia fallaron
     if (!preguntas || preguntas.length === 0) {
-      preguntas = Array.from({ length: questionCount.value }).map((_, i) => ({
-        id: i + 1, 
-        enunciado: `Pregunta de prueba generada #${i + 1}. ¿Cómo resolverías este problema?`, 
-        subtema: { nombre: modeId.value === 'general' ? 'Subtema IA' : 'Aleatorio' }
-      }))
+      console.warn("Fallo el simulacro específico, recurriendo a preguntas aleatorias de la carrera.")
+      const fetched = await api.getPreguntasByCarrera(auth.user.id, questionCount.value)
+      
+      if (fetched && fetched.length > 0) {
+        preguntas = fetched
+      } else {
+        preguntas = Array.from({ length: questionCount.value }).map((_, i) => ({
+          id: i + 1, 
+          enunciado: `Pregunta de prueba generada #${i + 1}. Base de datos vacía.`, 
+          subtema: { nombre: 'Aleatorio' }
+        }))
+      }
     }
 
     // Cargar opciones para las preguntas
@@ -282,6 +312,27 @@ function handleNext() {
 // Watch for question changes
 watch(() => study.currentQuiz.currentIndex, () => {
   loadCurrentOpciones()
+})
+
+import { onMounted } from 'vue'
+
+onMounted(async () => {
+  if (modeId.value === 'materia') {
+    try {
+      const user = await api.getUsuario(auth.user?.id)
+      const materias = await api.get('Materia') || []
+      if (user && user.carreraId) {
+        availableMaterias.value = materias.filter(m => m.carreraId === user.carreraId || m.carreraId === 1)
+      } else {
+        availableMaterias.value = materias
+      }
+      if (availableMaterias.value.length > 0) {
+        selectedMateriaId.value = availableMaterias.value[0].id
+      }
+    } catch (e) {
+      console.error(e)
+    }
+  }
 })
 
 onUnmounted(() => {

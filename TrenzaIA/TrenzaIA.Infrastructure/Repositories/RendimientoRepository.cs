@@ -17,20 +17,16 @@ public class RendimientoRepository : IRendimientoRepository
 
     public async Task<EntradaRendimientoSubtema> ObtenerRendimientoSubtemaAsync(int estudianteId, int subtemaId)
     {        
-        var metricas = await _context.RespuestasEstudiantes
+        var respuestas = await _context.RespuestasEstudiantes
             .Where(r => r.UsuarioId == estudianteId && r.Pregunta.SubtemaId == subtemaId)
-            .GroupBy(r => new { r.UsuarioId, r.Pregunta.SubtemaId })
-            .Select(g => new
-            {
-                Total = g.Count(),
-                Correctas = g.Count(r => r.Opcion.EsCorrecta == true),
-                Incorrectas = g.Count(r => r.Opcion.EsCorrecta == false),
-                TiempoTotal = g.Sum(r => r.tiempoSegundos),
-                Simulacros = g.Select(r => r.SimulacroId).Distinct().Count()
+            .Select(r => new { 
+                r.Opcion.EsCorrecta, 
+                r.tiempoSegundos, 
+                r.SimulacroId 
             })
-            .FirstOrDefaultAsync();
+            .ToListAsync();
 
-        if (metricas == null || metricas.Total == 0)
+        if (respuestas == null || respuestas.Count == 0)
         {
             return new EntradaRendimientoSubtema
             {
@@ -43,15 +39,23 @@ public class RendimientoRepository : IRendimientoRepository
             };
         }
 
+        int total = respuestas.Count;
+        int correctas = respuestas.Count(r => r.EsCorrecta);
+        int incorrectas = total - correctas;
+        int tiempoTotal = respuestas.Sum(r => r.tiempoSegundos);
+        int simulacros = respuestas.Select(r => r.SimulacroId).Distinct().Count();
+
         return new EntradaRendimientoSubtema
         {
-            TotalPreguntas = metricas.Total,
-            RespuestasCorrectas = metricas.Correctas,
-            RespuestasIncorrectas = metricas.Incorrectas,
-            PorcentajeAcierto = Math.Round((double)metricas.Correctas / metricas.Total, 2),
-            TiempoPromedioRespuesta = (int)Math.Round((double)metricas.TiempoTotal / metricas.Total),
-            SimulacrosPresentados = metricas.Simulacros
+            TotalPreguntas = total,
+            RespuestasCorrectas = correctas,
+            RespuestasIncorrectas = incorrectas,
+            PorcentajeAcierto = Math.Round((double)correctas / total, 2),
+            TiempoPromedioRespuesta = (int)Math.Round((double)tiempoTotal / total),
+            SimulacrosPresentados = simulacros
         };
+
+
     }
 
     public async Task<InfoSubtema> ObtenerInfoSubtemaAsync(int subtemaId)
