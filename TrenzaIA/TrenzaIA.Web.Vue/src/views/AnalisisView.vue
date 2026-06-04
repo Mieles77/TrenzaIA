@@ -47,8 +47,8 @@
       <!-- Chart -->
       <div v-if="analisis.subtemasAnalizados?.length" class="chart-panel glass-panel stagger-enter">
         <h3>Puntaje de Desventaja por Subtema</h3>
-        <p class="chart-desc">El área cubierta por la telaraña representa tus debilidades actuales.</p>
-        <RadarChart :items="analisis.subtemasAnalizados" />
+        <p class="chart-desc">El área cubierta por la telaraña representa tus principales debilidades (Top {{ topDesventajasChart.length }}).</p>
+        <RadarChart :items="topDesventajasChart" />
       </div>
 
       <!-- Desventajas Detail -->
@@ -92,7 +92,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useApi } from '@/composables/useApi'
 import { useStudyStore } from '@/stores/studyStore'
 import { useAuthStore } from '@/stores/authStore'
@@ -106,6 +106,12 @@ const auth = useAuthStore()
 const loading = ref(false)
 const analisis = ref(null)
 const error = ref('')
+
+const topDesventajasChart = computed(() => {
+  if (!analisis.value?.subtemasAnalizados) return []
+  // Mostrar máximo 7 subtemas en la araña para evitar amontonamiento
+  return analisis.value.subtemasAnalizados.slice(0, 7)
+})
 
 onMounted(() => {
   if (auth.isAuthenticated) {
