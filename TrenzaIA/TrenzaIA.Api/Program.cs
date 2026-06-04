@@ -87,9 +87,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors("AllowWebClient");
 app.UseHttpsRedirection();
 
-app.UseCors("AllowWebClient");
 app.UseAuthentication();
 app.UseAuthorization();
 

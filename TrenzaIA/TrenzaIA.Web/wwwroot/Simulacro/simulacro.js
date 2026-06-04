@@ -2,7 +2,7 @@
 // Consume endpoints: Simulacro, Pregunta, Opcion, RespuestaEstudiante, Materia
 'use strict';
 
-const API_BASE = 'http://localhost:5121/api';
+const API_BASE = 'https://trenzaia.onrender.com/api';
 
 // ── Estado de sesión ──────────────────────────────────────────────────────────
 let authToken  = localStorage.getItem('trenza_token');

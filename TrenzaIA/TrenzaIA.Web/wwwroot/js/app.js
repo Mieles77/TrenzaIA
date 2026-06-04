@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ── CONFIGURACIÓN DE API ──────────────────────────────────────────────────
-    const API_BASE_URL = 'http://localhost:5121/api';
+    const API_BASE_URL = 'https://trenzaia.onrender.com/api';
     let authToken = localStorage.getItem('trenza_token');
     let usuarioId = parseInt(localStorage.getItem('trenza_usuario_id') || '0');
 

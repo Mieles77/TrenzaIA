@@ -4,7 +4,7 @@
 (function () {
 
     // ── CONFIGURACIÓN ─────────────────────────────────────────────────────────
-    const API_BASE = 'http://localhost:5121/api';
+    const API_BASE = 'https://trenzaia.onrender.com/api';
     const ANTHROPIC_API = 'https://api.anthropic.com/v1/messages';
     const authToken = localStorage.getItem('trenza_token');
     const usuarioId = parseInt(localStorage.getItem('trenza_usuario_id') || '0');
