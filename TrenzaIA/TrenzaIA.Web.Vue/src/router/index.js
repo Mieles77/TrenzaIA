@@ -40,6 +40,11 @@ const routes = [
         component: () => import('@/views/AnalisisView.vue')
       },
       {
+        path: 'historial',
+        name: 'Historial',
+        component: () => import('@/views/HistorialView.vue')
+      },
+      {
         path: 'chatbot',
         name: 'Chatbot',
         component: () => import('@/views/ChatbotView.vue')

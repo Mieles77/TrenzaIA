@@ -108,6 +108,7 @@ const navItems = [
   { route: '/', label: 'Inicio', icon: IconHome },
   { route: '/simulacros', label: 'Simulacros', icon: IconSimulacro },
   { route: '/analisis', label: 'Análisis IA', icon: IconAnalisis },
+  { route: '/historial', label: 'Historial', icon: IconAnalisis },
   { route: '/chatbot', label: 'Asistente IA', icon: IconChatbot },
   { route: '/config', label: 'Configuración', icon: IconConfig }
 ]

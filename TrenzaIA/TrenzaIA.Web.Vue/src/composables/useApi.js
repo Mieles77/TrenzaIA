@@ -82,6 +82,10 @@ export function useApi() {
     return await get('Simulacro')
   }
 
+  async function getSimulacrosByUsuario(usuarioId) {
+    return await get(`Simulacro/usuario/${usuarioId}`)
+  }
+
   async function getSubtemas() {
     return await get('Subtema')
   }
@@ -245,6 +249,7 @@ export function useApi() {
     login, register,
     getCarreras,
     getSimulacros,
+    getSimulacrosByUsuario,
     getSubtemas,
     getOpciones,
     getPreguntas,
