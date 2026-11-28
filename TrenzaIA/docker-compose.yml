@@ -1,0 +1,60 @@
+services:
+  trenzaia-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trenzaia-api
+    env_file:
+      - .env
+    ports:
+      - "5055:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - DATABASE_URL=Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=oracle-db)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=FREEPDB1)));User Id=Usuario;Password=Password;
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - trenzaia
+
+  oracle-db:
+    image: gvenzl/oracle-free:23-slim
+    container_name: trenzaia-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PASSWORD=Password51
+      - APP_USER=Usuario
+      - APP_USER_PASSWORD=Password
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - trenzaia
+
+  trenzaia-web:
+    build:
+      context: ./TrenzaIA.Web.Vue/
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:5055
+    container_name: trenzaia-web
+    ports:
+      - "3015:80"
+    depends_on:
+      - trenzaia-api
+    restart: unless-stopped
+    networks:
+      - trenzaia
+
+volumes:
+  oracle_data:
+
+networks:
+  trenzaia:
