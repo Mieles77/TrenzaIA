@@ -75,34 +75,31 @@ namespace TrenzaIA.Infrastructure.Migrations
 
                     b.HasIndex("CarreraId");
 
-                    b.ToTable("MATERIAS", (string)null);
+                    b.ToTable("CARRERAS", (string)null);
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            CarreraId = 0,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Nombre = "Inteligencia Artificial",
+                            Nombre = "Ingeniería de Sistemas",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 2,
-                            CarreraId = 0,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Nombre = "Programación en C#",
+                            Nombre = "Derecho",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 3,
-                            CarreraId = 0,
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Nombre = "Bases de Datos Oracle",
+                            Nombre = "Administración de Empresas",
                             UpdatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
-                });
+                    });
 
             modelBuilder.Entity("TrenzaIA.Domain.Entities.Opcion", b =>
                 {

@@ -10,10 +10,10 @@ export default defineConfig({
     }
   },
   server: {
-    port: 5173,
+    port: 5055,
     proxy: {
       '/api': {
-        target: 'https://trenzaia.onrender.com',
+        target: 'http://localhost:5055',
         changeOrigin: true
       }
     }

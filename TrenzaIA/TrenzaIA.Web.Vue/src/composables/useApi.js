@@ -1,7 +1,7 @@
 import { useAuthStore } from '@/stores/authStore'
 import router from '@/router'
 
-const API_BASE = 'https://trenzaia.onrender.com/api'
+const API_BASE = 'http://localhost:5055/api'
 
 /**
  * Composable para llamadas a la API REST del backend TrenzaIA.
@@ -124,7 +124,7 @@ export function useApi() {
     if (!data) {
       // Mock inteligente dinámico por carrera
       console.warn('[Mock IA] Usando datos simulados adaptados a la carrera del usuario.')
-      
+
       let mockSubtemas = [
         { nombreSubtema: 'Componente General', materia: 'Competencias Genéricas', porcentajeDesventaja: 85, subtemaId: 1 }
       ]
@@ -135,11 +135,11 @@ export function useApi() {
           const materias = await get('Materia') || []
           const materiasValidas = materias.filter(m => m.carreraId === user.carreraId || m.carreraId === 1)
           const validMateriaIds = materiasValidas.map(m => m.id)
-          
+
           if (validMateriaIds.length > 0) {
             const subtemas = await get('Subtema') || []
             let subtemasValidos = subtemas.filter(s => validMateriaIds.includes(s.materiaId))
-            
+
             // Garantizar que los subtemas seleccionados tengan preguntas reales en la BD
             const todasLasPreguntas = await get('Pregunta') || []
             const subtemasConPreguntas = new Set(todasLasPreguntas.map(p => p.subtemaId))

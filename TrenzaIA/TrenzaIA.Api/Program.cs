@@ -1,11 +1,13 @@
-using DotNetEnv;
-using TrenzaIA.Infrastructure;
-using TrenzaIA.Infrastructure.Repositories;
-using TrenzaIA.Application.Interfaces;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using System.Text;
+using DotNetEnv;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using TrenzaIA.Application.Interfaces;
 using TrenzaIA.Application.RedNeuronal;
+using TrenzaIA.Infrastructure;
+using TrenzaIA.Infrastructure.Persistencia;
+using TrenzaIA.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,52 +45,74 @@ builder.Services.AddScoped<IRendimientoRepository, RendimientoRepository>();
 builder.Services.AddScoped<IRedNeuronalService, RedNeuronalService>();
 
 // ── JWT Authentication ─────────────────────────────────────────────────────────
-var jwtSecret   = Environment.GetEnvironmentVariable("JWT_SECRET")   ?? throw new InvalidOperationException("JWT_SECRET is not set in .env");
-var jwtIssuer   = Environment.GetEnvironmentVariable("JWT_ISSUER")   ?? "trenzaIAApi";
-var jwtAudience = Environment.GetEnvironmentVariable("JWT_AUDIENCE") ?? "trenzaIAClient";
+var jwtSecret =
+    builder.Configuration["JWT_SECRET"]
+    ?? throw new InvalidOperationException("JWT_SECRET is not set");
+var jwtIssuer = builder.Configuration["JWT_ISSUER"] ?? "trenzaIAApi";
+var jwtAudience = builder.Configuration["JWT_AUDIENCE"] ?? "trenzaIAClient";
 
-builder.Services
-    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+builder
+    .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.TokenValidationParameters = new TokenValidationParameters
         {
-            ValidateIssuer           = true,
-            ValidateAudience         = true,
-            ValidateLifetime         = true,
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer              = jwtIssuer,
-            ValidAudience            = jwtAudience,
-            IssuerSigningKey         = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret))
+            ValidIssuer = jwtIssuer,
+            ValidAudience = jwtAudience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
         };
     });
 
 builder.Services.AddAuthorization();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHttpClient();
+
 // ── CORS ─────────────────────────────────────────────────────────
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowWebClient", policy =>
-    {
-        policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
-    });
+    options.AddPolicy(
+        "AllowWebClient",
+        policy =>
+        {
+            policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+        }
+    );
 });
 
-
 var app = builder.Build();
+
+// ── Migración Automática de Base de Datos ─────────────────────────────────────
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<TrenzaIADbContext>();
+        context.Database.Migrate();
+        Console.WriteLine("✅ Migraciones aplicadas correctamente en Oracle.");
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "❌ Error al aplicar las migraciones de la base de datos.");
+        throw; // Detiene el arranque si la BD no se pudo migrar
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseHttpsRedirection();
 }
 
 app.UseCors("AllowWebClient");
-app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
